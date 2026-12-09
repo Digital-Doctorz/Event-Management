@@ -703,6 +703,27 @@ body.fx-ready .hero-trust{animation-delay:.46s}
 .spy-link{transition:color .2s ease, transform .2s ease}
 .spy-link:hover{transform:translateY(-1px)}
 
+/* Packages — price cards: themed entrance + micro interactions */
+.pkg-card{position:relative;overflow:hidden;isolation:isolate}
+.pkg-card::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,77,126,.07),transparent 55%,rgba(139,92,246,.04));
+  opacity:0;transition:opacity .4s ease}
+.pkg-card:hover::before{opacity:1}
+.pkg-card .price{
+  position:relative;z-index:1;
+  background:linear-gradient(180deg,#fff 55%,var(--pink-hot));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  transition:transform .3s ease,filter .3s ease}
+.pkg-card:hover .price{transform:scale(1.06);filter:drop-shadow(0 0 12px rgba(255,175,46,.5))}
+.pkg-card .pname,.pkg-card .pdesc,.pkg-card .from,.pkg-card .ptag,.pkg-card .btn{position:relative;z-index:1}
+.pkg-card .pkg-feats li::before{transform:scale(.8);opacity:0;transition:transform .35s ease,opacity .35s ease}
+.pkg-card:hover .pkg-feats li::before{transform:scale(1);opacity:1}
+.pkg-card .ptag{animation:pkgTag 3s ease-in-out infinite alternate}
+@keyframes pkgTag{to{transform:translateX(-50%) translateY(-2px);filter:brightness(1.15)}}
+@keyframes pkgIn{to{opacity:1;transform:translateY(0) scale(1)}}
+.pkg-card.fx-in{animation:pkgIn .7s cubic-bezier(.2,.8,.2,1) both}
+
 /* Floating CTA pulse */
 @keyframes fx-pulse{
   0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.0),0 0 0 0 rgba(37,211,102,.0)}
@@ -1798,7 +1819,6 @@ function wireQuote(){
       q.id=data.id||("TVQ-"+Array.from({length:5},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]).join(""));
     }catch(e){
       // Fallback: keep working locally even if API is unavailable
-      console.warn("Enquiry API unavailable, saving locally.",e);
       q.id="TVQ-"+Array.from({length:5},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]).join("");
       const local=JSON.parse(store.get("tv_enquiries")||"[]");local.unshift({...payload,id:q.id,receivedAt:new Date().toISOString(),status:"local"});store.set("tv_enquiries",JSON.stringify(local.slice(0,50)));
     }
@@ -2137,13 +2157,6 @@ startGalleryAutoScroll(); // start gallery auto-scroll after gallery is rendered
       { boxShadow: '0 0 0 6px rgba(255,175,46,.18)' },
       { boxShadow: '0 0 0 0 rgba(255,175,46,0)' }
     ], { duration: 900, easing: 'ease-out' });
-  });
-
-  // Local API status hint in console
-  fetch('/api/health').then(r => r.ok ? r.json() : null).then((d) => {
-    if (d && d.ok) console.log('[Trivaan] Backend connected:', d);
-  }).catch(() => {
-    console.log('[Trivaan] Running in static mode (API not detected). Quote form will save locally.');
   });
 
   // Confetti burst when quote submission succeeds
