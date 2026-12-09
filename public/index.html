@@ -1566,9 +1566,11 @@ if(arc){
 }
 
 /* ============ gallery auto-scroll (starts AFTER renderGallery) ============ */
+let galleryAutoInit=false;
 function startGalleryAutoScroll(){
-  if(reduced)return;
+  if(reduced||galleryAutoInit)return;
   if(!arc||!arc.isConnected||!arcPeriod)return;
+  galleryAutoInit=true;
   let autoTimer=null,autoPaused=false;
   const AUTO_SPEED=0.45; // px per frame — slightly faster for visibility
   function autoStep(){
