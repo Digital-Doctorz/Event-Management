@@ -131,9 +131,9 @@ main,footer,header{position:relative;z-index:1}
 .hero-scrim{position:absolute;inset:0;z-index:1;
   background:radial-gradient(58% 48% at 50% 46%,rgba(13,9,18,.06),rgba(13,9,18,.42) 64%,rgba(13,9,18,.78) 100%),linear-gradient(180deg,rgba(13,9,18,.88) 0%,rgba(13,9,18,.24) 18%,rgba(13,9,18,.26) 48%,rgba(13,9,18,.9) 100%)}
 /* Rolling hero word — cycles Event → Occasions → Celebrations → Experiences, one at a time */
-.roll-wrap{position:relative;display:inline-block;vertical-align:bottom;overflow:hidden;height:1em;line-height:1.06;background:transparent !important;box-shadow:none !important;border:none !important}
-.roll-item{position:absolute;top:0;left:0;white-space:nowrap;opacity:0;transform:translateY(100%);transition:transform .7s cubic-bezier(.25,.46,.45,.94),opacity .7s cubic-bezier(.25,.46,.45,.94);will-change:transform,opacity;background:transparent !important;box-shadow:none !important;border:none !important;background-color:transparent !important}
-.roll-item.roll-active{opacity:1;transform:translateY(0);position:relative}
+.roll-wrap{display:grid;grid-template-areas:"roll";align-items:center;justify-items:center;gap:0;background:transparent !important;box-shadow:none !important;border:none !important}
+.roll-item{grid-area:roll;white-space:nowrap;opacity:0;transform:translateY(100%);transition:transform .7s cubic-bezier(.25,.46,.45,.94),opacity .7s cubic-bezier(.25,.46,.45,.94);will-change:transform,opacity;background:transparent !important;box-shadow:none !important;border:none !important;background-color:transparent !important}
+.roll-item.roll-active{opacity:1;transform:translateY(0)}
 .roll-item.roll-prev{opacity:0;transform:translateY(-100%)}
 @media (prefers-reduced-motion:reduce){.roll-item{transition:none;transform:none;opacity:1}.roll-item.roll-prev,.roll-item:not(.roll-active){opacity:0}}
 #heroInner{position:relative;z-index:2;text-align:center;padding:130px 24px 90px;max-width:940px;will-change:transform,opacity}
@@ -141,16 +141,13 @@ main,footer,header{position:relative;z-index:1}
 .hero-eyebrow::before,.hero-eyebrow::after{content:"";flex:0 0 48px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,77,126,.8),transparent);max-width:80px}
 .hero-eyebrow svg{height:24px;width:auto;filter:drop-shadow(0 0 10px rgba(255,77,126,.8)) drop-shadow(0 0 22px rgba(255,175,46,.42))}
 #hero h1{font-family:var(--serif);font-size:clamp(38px,6.8vw,76px);line-height:1.06;font-weight:700;margin:24px 0 16px;color:#fff;
-  background:linear-gradient(180deg,#fff 0%,#fff 40%,#FFE8F0 65%,#FFC96E 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   text-shadow:0 0 2px rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.45),0 0 32px rgba(255,77,126,.7),0 0 64px rgba(232,48,94,.55),0 0 100px rgba(139,92,246,.45),0 10px 50px rgba(0,0,0,.6);
   letter-spacing:-.015em}
-#hero h1 .roll-wrap{position:relative;padding-left:10px;background:transparent !important;box-shadow:none !important;border:none !important}
-/* Ensure rolling words inherit the EXACT same premium gradient glow as main h1 text */
-#hero h1 .roll-item{background:linear-gradient(180deg,#fff 0%,#fff 40%,#FFE8F0 65%,#FFC96E 100%) !important;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+#hero h1 .roll-wrap{display:grid;grid-template-areas:"roll";align-items:center;justify-items:center;gap:0;background:transparent !important;box-shadow:none !important;border:none !important}
+/* Rolling words — pure white with glow, perfectly centered via grid stack */
+#hero h1 .roll-item{grid-area:roll;white-space:nowrap;color:#fff;
   text-shadow:0 0 2px rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.45),0 0 32px rgba(255,77,126,.7),0 0 64px rgba(232,48,94,.55),0 0 100px rgba(139,92,246,.45),0 10px 50px rgba(0,0,0,.6);
-  background-color:transparent !important;box-shadow:none !important;border:none !important;}
+  background:transparent !important;box-shadow:none !important;border:none !important;background-color:transparent !important;}
 .hero-meta{color:#E6D6E0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-shadow:0 0 16px rgba(255,255,255,.22)}
 .hero-meta em{color:#FFC96E;font-style:normal;text-shadow:0 0 12px rgba(255,175,46,.95),0 0 32px rgba(255,175,46,.55)}
 .cd-title{margin-top:34px;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#C9B6C4;text-shadow:0 0 12px rgba(255,255,255,.14)}
@@ -598,8 +595,8 @@ a.fcontact:hover{color:#fff;transform:translateX(5px)}
 @media(max-width:1020px){.nav-links{display:none}#menuBtn{display:flex}.nav-cta{display:none}.foot-grid{grid-template-columns:1fr 1fr}.svc-grid{grid-template-columns:1fr 1fr}.testi-grid{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr;gap:34px}.process::before{display:none}.split-head{grid-template-columns:1fr}#heroInner{padding:100px 20px 70px}.hero-social{right:18px;gap:12px}.hero-social a{width:34px;height:34px}.hero-social svg{width:14px;height:14px}.scroll-hint{bottom:16px;font-size:9px}.scroll-hint svg{width:14px;height:14px}}
 /* 960px — tablet: events rows regrid, packages single column, hero social off */
 @media(max-width:960px){.row{grid-template-areas:"time thumb info" "time thumb venue";grid-template-columns:86px 124px 1fr;row-gap:8px}.r-venue{border-left:none;padding-left:0;border-top:1px dashed var(--line);padding-top:8px;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}.row.hl .r-venue{border-top-color:rgba(255,255,255,.35)}.pkg-grid{grid-template-columns:1fr;max-width:460px}.pkg-card.feat{transform:none}.pkg-card.feat:hover{transform:translateY(-8px)}.hero-social{display:none}.about-cred{font-size:11px}}
-/* 760px — portrait tablet: nav CTA off, cta band stacks left */
-@media(max-width:760px){.nav-cta{display:none}.cta-band .container{flex-direction:column;align-items:flex-start;text-align:left}.cta-actions{justify-content:flex-start;width:100%}.hero-reel{display:none}#packages{padding:80px 0}.pkg-note{flex-direction:column;align-items:flex-start;gap:12px;text-align:left}.pkg-note p{width:100%}}
+/* 760px — portrait tablet: nav CTA off, cta band stacks left, grids regrid */
+@media(max-width:760px){.nav-cta{display:none}.cta-band .container{flex-direction:column;align-items:flex-start;text-align:left}.cta-actions{justify-content:flex-start;width:100%}.hero-reel{display:none}#packages{padding:80px 0}.pkg-note{flex-direction:column;align-items:flex-start;gap:12px;text-align:left}.pkg-note p{width:100%}.row{grid-template-areas:"time thumb" "info info" "venue venue";grid-template-columns:80px 1fr;row-gap:8px}.r-venue{border-left:none;padding-left:0;border-top:1px dashed var(--line);padding-top:8px;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}.process{grid-template-columns:1fr 1fr;gap:30px}.process::before{left:8%;right:8%}.svc-grid{grid-template-columns:1fr}.testi-grid{grid-template-columns:1fr}}
 /* 640px — mobile: section padding, row stack, countdown compact, grids 1-col */
 @media(max-width:640px){.sec{padding:64px 0}#heroInner{padding:90px 16px 60px}#hero h1{font-size:clamp(34px,10vw,56px)}.row{grid-template-areas:"time thumb" "info info" "venue venue";grid-template-columns:78px 1fr;padding:12px 16px}.r-thumb{height:56px}.cd-tile{width:32px;height:44px;font-size:20px;border-radius:8px}.countdown{gap:8px}.cd-tiles{gap:4px}.cd-colon{font-size:18px;padding-bottom:10px}.cd-label{font-size:8px;letter-spacing:.2em}.sheet-pad{padding:28px 20px 30px}.q-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.svc-grid{grid-template-columns:1fr}.testi-grid{grid-template-columns:1fr}.process{grid-template-columns:1fr}.brand-txt b{font-size:14px;letter-spacing:.14em}.brand svg{height:34px}.brand-txt span{font-size:6.6px;letter-spacing:.32em}.sr-card svg{height:116px}.pl-head{padding-right:44px}.pl-time{min-width:64px}.stats{gap:clamp(28px,8vw,80px);margin:40px 0 36px}.stat b{font-size:clamp(34px,6vw,48px)}.video-wrap{aspect-ratio:16/9}.about-cred{font-size:10.5px;margin-top:18px}}
 /* 480px — small mobile: countdown tiles tighter, hero meta smaller */
@@ -1338,7 +1335,7 @@ let GALLERY=[
 {id:"photo-1506157786151-b8491531f063",cat:"festival",n:"Basant Utsav",y:2022,d:"Folk roots on a modern main stage in Shantiniketan."},
 {id:"photo-1517048676732-d65bc937f952",cat:"corporate",n:"Founders' Retreat",y:2023,d:"An intimate leadership offsite in Digha."}];
 const TESTI=[
-{q:"Trivaan turned our sangeet into a proper concert. The stage, the sound, the entry reveal — our guests still talk about it a year later.",n:"Ananya & Rohan",r:"Wedding · Udaipur",ava:"photo-1536766768598-e09213fdcf22"},
+{q:"Trivaan turned our sangeet into a proper concert. The stage, the sound, the entry reveal — our guests still talk about it a year later.",n:"Ananya & Rohan",r:"Wedding · Udaipur",ava:"/client-1.jpg"},
 {q:"4,000 delegates, three languages, zero glitches. Their crew reconfigured the keynote stage between sessions in 90 seconds. Remarkable.",n:"Vikram Shah",r:"TechSummit · Bengal",ava:"photo-1535270732370-dd3188bab1da"},
 {q:"They managed our college fest end-to-end — artists, crowd flow, safety. We just showed up and enjoyed it. Already booked them for next year.",n:"Debjani Roy",r:"College Festival · Kolkata",ava:"photo-1584367034980-8ba72c175f4f"},
 {q:"The Durga Puja pandal lighting and sound was city-scale. Professional from first call to final teardown.",n:"Sneha Mukherjee",r:"Durga Puja · Kolkata",ava:"photo-1616305798947-6cb245a84e18"},
@@ -1609,7 +1606,7 @@ function renderTesti(){
     card.innerHTML=`<div class="stars">${IC.star.repeat(5)}</div><blockquote>“${tt.q}”</blockquote>
       <div class="testi-who"><span class="testi-ava"><span class="ph"><span class="ava-initials">${initials(tt.n)}</span></span></span><span><b>${tt.n}</b><span>${tt.r}</span></span></div>`;
     g.appendChild(card);
-    photoFill($(".testi-ava .ph",card),tt.ava,"concert",{w:200,seed:400+i,dpr:1.5,alt:tt.n});
+    photoFill($(".testi-ava .ph",card),tt.ava,"concert",{w:200,seed:400+i,dpr:1.5,alt:tt.n,raw:tt.ava.startsWith("/")});
   });
   observeRv(g);
 }
@@ -1670,10 +1667,11 @@ function heroRoll(){
     wrap.appendChild(el);
     items.push(el);
   });
-  // Inline styles for absolute-positioned rolling words
-  wrap.style.display="inline-block";
-  wrap.style.overflow="hidden";
-  wrap.style.verticalAlign="bottom";
+  // Grid stack layout (CSS handles centering/stacking) — no inline styles needed
+  wrap.style.display="grid";
+  wrap.style.gridTemplateAreas='"roll"';
+  wrap.style.alignItems="center";
+  wrap.style.justifyItems="center";
   if(heroRollInterval) clearInterval(heroRollInterval);
   let idx=0;
   heroRollInterval=setInterval(()=>{
