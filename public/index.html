@@ -166,31 +166,25 @@ main,footer,header{position:relative;z-index:1}
 .hero-social{position:absolute;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:15px;z-index:2}
 
 /* Elegant Google Review pill — centered below CTAs, fully responsive */
-.hero-trust{margin-top:20px;text-align:center;animation:ent .9s cubic-bezier(.2,.7,.2,1) .8s both}
-.trust-summary{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;background:var(--card-bg,#111218);border:1px solid var(--line);border-radius:100px;font-size:clamp(11px,2vw,12px);letter-spacing:.02em;white-space:nowrap}
+.hero-trust{margin-top:20px;display:flex;justify-content:center;animation:ent .9s cubic-bezier(.2,.7,.2,1) .8s both}
+.trust-summary{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;background:var(--card-bg,#111218);border:1px solid var(--line);border-radius:100px;font-size:clamp(11px,2vw,12px);letter-spacing:.02em}
 .trust-icon{flex-shrink:0;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:#4285F4;color:#fff;font-weight:900;font-size:9px}
 .trust-stars{display:flex;gap:1px;color:#FBBC05;font-size:clamp(12px,2.2vw,14px);line-height:1}
 .trust-label{color:var(--muted);font-weight:600}
 .trust-label b{color:#fff;font-weight:800}
-.trust-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;padding:10px 24px;background:#FF4D7E;border:none;border-radius:100px;color:#fff;font-weight:800;font-size:clamp(10px,1.8vw,11px);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 16px rgba(255,77,126,.4);transition:transform .2s,box-shadow .2s,filter .2s}
-.trust-btn:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(255,77,126,.55);filter:brightness(1.05)}
-.trust-btn:active{transform:translateY(0);box-shadow:0 2px 10px rgba(255,77,126,.4)}
-.trust-btn svg{width:13px;height:13px;flex-shrink:0}
 
 /* Responsive breakpoints */
 @media (max-width:640px){
   .hero-trust{margin-top:16px}
   .trust-summary{gap:8px;padding:8px 14px}
-  .trust-btn{margin:10px auto 0;padding:10px 20px;width:calc(100% - 32px);max-width:280px}
 }
 @media (max-width:400px){
-  .trust-summary{flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px;border-radius:14px}
+  .trust-summary{flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px;border-radius:14px;font-size:11px}
   .trust-icon{width:16px;height:16px;font-size:8px}
   .trust-label{order:3;width:100%;text-align:center;padding-top:4px}
   .trust-stars{gap:0;font-size:12px}
-  .trust-btn{width:100%;max-width:none}
 }
-@media (prefers-reduced-motion:reduce){.trust-btn{transition:none}.hero-trust{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero-trust{animation:none;opacity:1}}
 .hero-social a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);transition:.22s;background:rgba(13,9,18,.4)}
 .hero-social a:hover{color:#fff;border-color:var(--pink-hot);background:var(--pink-deep);transform:translateX(-4px);box-shadow:0 0 22px rgba(255,77,126,.45)}
 .hero-social svg{width:16px;height:16px}
@@ -754,10 +748,6 @@ body.fx-ready .hero-trust{animation-delay:.46s}
         <span class="trust-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span>
         <span class="trust-label"><b>4.9</b> · <b>1,000+</b> reviews</span>
       </span>
-      <button class="trust-btn" id="trustReviewBtn" data-i18n="hero_review" aria-label="Write a review on Google">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 4L12 18l-8-4"/><circle cx="12" cy="10" r="2"/></svg>
-        Write a review
-      </button>
     </div>
   </div>
   <div class="hero-social ent" style="animation-delay:.9s">
@@ -785,6 +775,7 @@ body.fx-ready .hero-trust{animation-delay:.46s}
     </div>
     <div class="video-wrap rv" style="--d:.28s" id="videoWrap" role="button" tabindex="0" aria-label="Play the company showreel">
       <div class="ph" id="aboutPhoto"><span class="art-hint">Preview art</span></div>
+      <video id="showreelVid" src="/best-event-showreel.mp4" preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none"></video>
       <span class="vcap" data-i18n="video_cap">Company Showreel · 2026</span>
       <span class="vdur" id="vdur">0:32</span>
       <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.6 0-2.1L8.8 3.8C8 3.3 7 3.9 7 4.8z"/></svg></span>
@@ -984,7 +975,7 @@ pkg:"photo-1516450360452-9312f5e86fc7",
 svc:["photo-1501281668745-f7f57925c3b4","photo-1519741497674-611481863552","photo-1540575467063-178a50c2df87","photo-1492684223066-81342ee5ff30","photo-1508700115892-45ecd05ae2ad","photo-1470225620780-dba8ba36b745"],
 reel:["photo-1470229722913-7c0e2dbbafd3","photo-1519741497674-611481863552","photo-1540575467063-178a50c2df87","photo-1492684223066-81342ee5ff30","photo-1508700115892-45ecd05ae2ad","photo-1516450360452-9312f5e86fc7"]};
 /* Put your own hosted showreel URL here (or use the in-page "Use your showreel" button): */
-window.TRIVAAN_VIDEO = window.TRIVAAN_VIDEO || "";
+window.TRIVAAN_VIDEO = window.TRIVAAN_VIDEO || "/best-event-showreel.mp4";
 const REMOTE_VIDEOS=[
 "https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4",
 "https://videos.pexels.com/video-files/2747449/2747449-hd_1920_1080_24fps.mp4"];
@@ -996,7 +987,7 @@ hero_eyebrow:"Trivaan Entertainment · Event Management",hero_title:"We Design &
 hero_meta:"Concerts · Weddings · Corporate · Cultural Festivals — <em>Kolkata &amp; beyond</em>",
 cd_title:"Counting down to our next flagship production",cd_days:"Days",cd_hours:"Hours",cd_min:"Minutes",cd_sec:"Seconds",
 cd_event:"<b>Trivaan Utsav '27</b> · 23–25 April · Eco Park Grounds, Kolkata",live_now:"WE ARE LIVE!",
-hero_cta:"Plan Your Event",hero_reel:"Watch our showreel",hero_scroll:"Scroll",hero_review:"Write a review",
+hero_cta:"Plan Your Event",hero_reel:"Watch our showreel",hero_scroll:"Scroll",
 about_eyebrow:"About Us · Since 2016 · Kolkata",about_title:"The Story of Trivaan Entertainment",
 about_para:"Trivaan Entertainment began in 2016 with one stage in Kolkata and a simple belief — every celebration deserves world-class production. Today we are a full-stack event management house: we design, produce and deliver concerts, weddings, corporate summits and cultural festivals across Eastern India, with in-house sound, lighting, staging and artist management. One team, one contract, zero hand-offs — from the first mood-board to the final teardown.",
 stat_events:"Events Delivered",stat_years:"Years of Craft",stat_cities:"Cities Covered",video_cap:"Company Showreel · 2026",
@@ -1031,7 +1022,7 @@ hero_eyebrow:"ত্রিভান এন্টারটেইনমেন্�
 hero_meta:"কনসার্ট · বিয়ে · কর্পোরেট · সাংস্কৃতিক উৎসব — <em>কলকাতা ও তার বাইরে</em>",
 cd_title:"আমাদের পরবর্তী ফ্ল্যাগশিপ প্রযোজনার কাউন্টডাউন",cd_days:"দিন",cd_hours:"ঘণ্টা",cd_min:"মিনিট",cd_sec:"সেকেন্ড",
 cd_event:"<b>ত্রিভান উৎসব '27</b> · 23–25 এপ্রিল · ইকো পার্ক, কলকাতা",live_now:"আমরা লাইভ!",
-hero_cta:"আপনার ইভেন্ট প্ল্যান করুন",hero_reel:"শোরিল দেখুন",hero_scroll:"স্ক্রল",hero_review:"রিভিউ লিখুন",
+hero_cta:"আপনার ইভেন্ট প্ল্যান করুন",hero_reel:"শোরিল দেখুন",hero_scroll:"স্ক্রল",
 about_eyebrow:"আমাদের কথা · ২০১৬ থেকে · কলকাতা",about_title:"ত্রিভান এন্টারটেইনমেন্টের গল্প",
 about_para:"২০১৬ সালে কলকাতার একটি মঞ্চ দিয়ে ত্রিভানের শুরু — একটি বিশ্বাস নিয়ে: প্রতিটি উদযাপনই বিশ্বমানের প্রযোজনার দাবি রাখে। আজ আমরা একটি সম্পূর্ণ ইভেন্ট ম্যানেজমেন্ট হাউস: পূর্ব ভারতজুড়ে কনসার্ট, বিয়ে, কর্পোরেট সামিট ও সাংস্কৃতিক উৎসব ডিজাইন, প্রযোজনা ও ডেলিভার করি — নিজস্ব সাউন্ড, লাইট, স্টেজ ও শিল্পী ব্যবস্থাপনা সহ। এক টিম, এক চুক্তি, কোনো হ্যান্ড-অফ নেই।",
 stat_events:"ইভেন্ট ডেলিভার",stat_years:"বছরের অভিজ্ঞতা",stat_cities:"শহর",video_cap:"কোম্পানি শোরিল · 2026",
@@ -1787,7 +1778,6 @@ $("#videoWrap").addEventListener("click",openShowreel);
 $("#videoWrap").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openShowreel();}});
 $("#heroReel").addEventListener("click",openShowreel);
 $$(".lang-btn").forEach(b=>b.addEventListener("click",()=>{lang=lang==="en"?"bn":"en";store.set("tv_lang",lang);uiTick();applyLang();heroRoll();}));
-$("#trustReviewBtn").addEventListener("click",()=>{window.open("https://g.page/trivaanentertainment","_blank","noopener,noreferrer");});
 /* uploads */
 $("#upVideo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;userVideoURL=URL.createObjectURL(f);toast(t("toast_media"));});
 $("#upPhotos").addEventListener("change",e=>{
