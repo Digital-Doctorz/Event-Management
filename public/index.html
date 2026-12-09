@@ -1139,16 +1139,16 @@ stat_events:"Events Delivered",stat_years:"Years of Craft",stat_cities:"Cities C
 up_video:"Use your showreel (MP4)",up_photos:"Add your event photos",
 about_cta:"Start Planning With Us",about_cred:"In-house production · <em>400+ events</em> · trusted by families, brands &amp; institutions",
 svc_title:"What We Do,<br>End to End",svc_para:"Six specialist verticals, one production team. Pick the service that matches your event — we shape everything else around it.",svc_cta:"Get a quote",
-ev_title:"Upcoming Events<br>&amp; Productions",ev_para:"A live look at what our crew is building next. Public shows are open for passes; private productions are shown as capability previews.",
+ev_title:"Upcoming Events<br>&amp; Productions",ev_para:"What our crew is building next. Public shows are open for passes; private productions are shown as capability previews.",
 show_all:"Show All",show_less:"Show Less",venue:"Venue",enquire:"Enquire",
-pkg_eyebrow:"Transparent Starting Points",pkg_title:"Packages &amp; Pricing",pkg_para:"Every event is custom, but these starting points help you budget. Final quotes depend on scale, venue and production design.",
+pkg_eyebrow:"Transparent Starting Points",pkg_title:"Packages &amp; Pricing",pkg_para:"Every event is custom. These starting points help you budget — final quotes depend on scale, venue and production design.",
 pkg_from:"starting from",pkg_cta:"Get a quote",pkg_note:"<b>Something bigger in mind?</b> We produce multi-day, multi-venue festivals and broadcasts.",pkg_custom:"Talk to a producer",
-gal_title:"Event Gallery",gal_para:"A decade of productions we still hear in our sleep. Filter by category, tap any frame to view it full-size — or add your own photos above.",
+gal_title:"Event Gallery",gal_para:"Ten years of productions we still hear in our sleep. Filter by category, tap a frame to view it full-size — or upload your own photos.",
 gal_all:"All",gal_concert:"Concerts",gal_wedding:"Weddings",gal_corporate:"Corporate",gal_festival:"Festivals",gal_yours:"Your Uploads",gal_empty:"No frames in this category yet — add your own photos to start the reel.",
 testi_eyebrow:"Client Words",testi_title:"What Our Clients Say",testi_para:"The measure of an event is how it feels the morning after. Here's how ours felt.",
 proc_eyebrow:"How We Work",proc_title:"From First Call to Final Bow",
-cta_title:"Have an event in mind? Let's make it unforgettable.",cta_para:"Tell us the date and the dream — a producer will call you within 24 hours.",cta_btn:"Get a Free Quote",
-footer_title:"Bengal's Full-Stack Event Management House",footer_para:"Concerts, weddings, corporate &amp; cultural productions across Eastern India — designed, produced and delivered by one in-house team.",
+cta_title:"Have an event in mind? Let's make it unforgettable.",cta_para:"Tell us the date and the dream. A producer will call you within 24 hours.",cta_btn:"Get a Free Quote",
+footer_title:"Bengal's Full-Stack Event Management House",footer_para:"Concerts, weddings, corporate and cultural productions across Eastern India — designed, produced and delivered by one in-house team.",
 foot_badge:"KOLKATA · INDIA",f_book:"Plan Your Event",f_company:"Company",f_support:"Support",f_contacts:"Contacts",
 f_l_about:"About Us",f_l_services:"Services",f_l_gallery:"Event Gallery",f_l_packages:"Packages",f_l_privacy:"Privacy Policy",f_l_faq:"FAQs",f_l_contact:"Contact us",
 f_loc:"Gariahat, Kolkata · West Bengal, India",copyright:"© 2026 Trivaan Entertainment. All rights reserved.",back_top:"BACK TO TOP",
@@ -1563,6 +1563,29 @@ if(arc){
   const showArc=()=>arcShell.classList.add("arc-in");
   if(reduced||!("IntersectionObserver" in window))showArc();
   else new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){showArc();o.disconnect();}},{threshold:0.08}).observe(arcShell);
+
+  /* auto-scroll loop — pauses on hover/focus/drag, respects reduced motion */
+  if(!reduced){
+    let autoTimer=null,autoPaused=false;
+    const AUTO_SPEED=0.35; // px per frame
+    function autoStep(){
+      if(autoPaused||arc.classList.contains("dragging")||!arcPeriod)return;
+      arc.scrollLeft+=AUTO_SPEED;
+      arcWrap();
+      paintArc();
+      autoTimer=requestAnimationFrame(autoStep);
+    }
+    function startAuto(){autoPaused=false;if(!autoTimer)autoTimer=requestAnimationFrame(autoStep);}
+    function stopAuto(){autoPaused=true;if(autoTimer){cancelAnimationFrame(autoTimer);autoTimer=null;}}
+    arcShell.addEventListener("mouseenter",stopAuto);
+    arcShell.addEventListener("mouseleave",startAuto);
+    arcShell.addEventListener("focusin",stopAuto);
+    arcShell.addEventListener("focusout",startAuto);
+    arc.addEventListener("pointerdown",stopAuto,{passive:true});
+    document.addEventListener("pointerup",()=>{if(!autoPaused)startAuto();},{passive:true});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAuto();else startAuto();});
+    startAuto();
+  }
 }
 
 function renderGallery(){
