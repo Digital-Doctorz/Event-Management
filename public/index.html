@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trivaan Entertainment — Event Management & Production Company, Kolkata</title>
 <meta name="description" content="Trivaan Entertainment is a full-stack event management company in Kolkata. Concerts, weddings, corporate summits and cultural festivals — designed, produced and delivered end-to-end since 2016.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23B23A5C'/%3E%3Cstop offset='1' stop-color='%237C1F3A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='30' y='8' width='140' height='124' rx='26' fill='url(%23g)'/%3E%3Cpath d='M100 34 C96 64 80 88 56 100 L144 100 C120 88 104 64 100 34 Z' fill='%23fff'/%3E%3Crect x='93' y='52' width='14' height='22' rx='7' fill='%237C1F3A'/%3E%3Crect x='98.4' y='74' width='3.2' height='26' fill='%237C1F3A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 136'%3E%3Cdefs%3E%3ClinearGradient id='fg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23C42556'/%3E%3Cstop offset='.55' stop-color='%238E2242'/%3E%3Cstop offset='1' stop-color='%234A0F26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M25 28 Q100 4 173 28 L173 118 L25 118 Z' fill='%23FFAF2E' opacity='.75'/%3E%3Cpath d='M30 28 Q100 6 170 28 L170 118 L30 118 Z' fill='url(%23fg)'/%3E%3Cpath d='M100 25 C86 47 66 58 45 61 L64 118 L136 118 L155 61 C134 58 114 47 100 25 Z' fill='%23fff'/%3E%3Crect x='91.5' y='51' width='17' height='33' rx='8.5' fill='%23781838'/%3E%3Crect x='97.6' y='82' width='4.8' height='36' fill='%23781838'/%3E%3Crect x='91.5' y='60' width='5.6' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='102.9' y='60' width='5.6' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='91.5' y='65.5' width='5.6' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='102.9' y='65.5' width='5.6' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='91.5' y='71' width='5.6' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='102.9' y='71' width='5.6' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='14' y='117' width='172' height='7' rx='3.5' fill='%23E8305E'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#0D0912;--bg2:#140E1B;--surface:#1B1322;--surface2:#251831;
@@ -16,7 +16,7 @@
   --text:#F5EEF3;--muted:#BCA9B8;--faint:#93808F;
   --serif:Georgia,'Times New Roman','Noto Serif Bengali','Bangla MN','Nirmala UI',serif;
   --sans:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,'Noto Sans Bengali','Bangla MN','Nirmala UI','Vrinda',sans-serif;
-  --nav-h:72px;--gut:24px;--rad:16px;--shadow-pink:0 10px 34px rgba(232,48,94,.35);
+  --nav-h:72px;--gut:24px;--rad:16px;--shadow-pink:0 10px 34px rgba(232,48,94,.35);--trans-dur:0.9s;--trans-ease:cubic-bezier(.23,1,.32,1);
   --sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:40px;--sp-5:64px;--sp-6:96px;
 }
 html[lang="bn"] .serif,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3{font-family:'Noto Serif Bengali','Bangla MN','Nirmala UI',Georgia,serif}
@@ -79,14 +79,16 @@ main,footer,header{position:relative;z-index:1}
 #topnav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;display:flex;align-items:center;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 #topnav.scrolled{background:rgba(13,9,18,.9);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
 #topnav .container{width:100%;display:flex;align-items:center;gap:22px}
-.brand{display:flex;align-items:center;gap:11px;flex:none;animation:brandFloat 4s ease-in-out infinite}
-.brand svg{height:36px;width:auto;filter:drop-shadow(0 4px 12px rgba(232,48,94,.35))}
-.brand-txt{display:flex;flex-direction:column;line-height:1.05}
-.brand-txt b{font-family:Georgia,serif;font-size:17px;letter-spacing:.14em;color:#fff}
-.brand-txt span{font-size:7.6px;font-weight:700;letter-spacing:.4em;color:var(--amber)}
+.brand{display:flex;align-items:center;gap:12px;flex:none;animation:brandFloat 4.2s ease-in-out infinite;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.brand:hover{transform:translateY(-2px) scale(1.02);filter:drop-shadow(0 6px 20px rgba(255,175,46,.32)) drop-shadow(0 4px 16px rgba(232,48,94,.45))}
+.brand svg{height:40px;width:auto;filter:drop-shadow(0 4px 12px rgba(232,48,94,.42)) drop-shadow(-2px 0 8px rgba(255,175,46,.25))}
+.brand-txt{display:flex;flex-direction:column;align-items:center;line-height:1}
+.brand-rule{display:block;width:100%;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--maroon),var(--pink-hot) 50%,var(--maroon));box-shadow:0 0 8px rgba(255,77,126,.45)}
+.brand-txt b{font-family:var(--serif);font-size:16.5px;font-weight:700;letter-spacing:.17em;color:#fff;padding:3.5px 2px 3px;text-shadow:0 2px 6px rgba(0,0,0,.65),0 0 14px rgba(255,255,255,.2)}
+.brand-txt span{font-size:7.3px;font-weight:800;letter-spacing:.39em;color:var(--amber);margin-top:3.5px;text-shadow:0 0 10px rgba(255,175,46,.35)}
 @keyframes brandFloat{
   0%,100%{transform:translateY(0);filter:drop-shadow(0 4px 12px rgba(232,48,94,.35))}
-  50%{transform:translateY(-4px);filter:drop-shadow(0 8px 20px rgba(232,48,94,.55))}
+  50%{transform:translateY(-3px);filter:drop-shadow(0 8px 20px rgba(232,48,94,.52))}
 }
 .nav-links{display:flex;gap:24px;margin:0 auto}
 .spy-link{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:6px 2px;position:relative;transition:color .2s}
@@ -129,18 +131,28 @@ main,footer,header{position:relative;z-index:1}
 .hero-scrim{position:absolute;inset:0;z-index:1;
   background:radial-gradient(58% 48% at 50% 46%,rgba(13,9,18,.06),rgba(13,9,18,.42) 64%,rgba(13,9,18,.78) 100%),linear-gradient(180deg,rgba(13,9,18,.88) 0%,rgba(13,9,18,.24) 18%,rgba(13,9,18,.26) 48%,rgba(13,9,18,.9) 100%)}
 /* Rolling hero word — cycles Event → Occasions → Celebrations → Experiences, one at a time */
-.roll-wrap{display:inline-grid;overflow:hidden;vertical-align:bottom}
-.roll-item{display:block;grid-row:1;grid-column:1;white-space:nowrap;opacity:0;transform:translateY(120%) scale(.92);filter:blur(12px);transition:transform .8s cubic-bezier(.25,.46,.45,.94),opacity .8s cubic-bezier(.25,.46,.45,.94),filter .8s cubic-bezier(.25,.46,.45,.94)}
-.roll-item.roll-active{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-.roll-item.roll-prev{opacity:0;transform:translateY(-120%) scale(.92);filter:blur(12px)}
-@media (prefers-reduced-motion:reduce){.roll-item{transition:none}}
+.roll-wrap{position:relative;display:inline-block;vertical-align:bottom;overflow:hidden;height:1em;line-height:1.06;background:transparent !important;box-shadow:none !important;border:none !important}
+.roll-item{position:absolute;top:0;left:0;white-space:nowrap;opacity:0;transform:translateY(100%);transition:transform .7s cubic-bezier(.25,.46,.45,.94),opacity .7s cubic-bezier(.25,.46,.45,.94);will-change:transform,opacity;background:transparent !important;box-shadow:none !important;border:none !important;background-color:transparent !important}
+.roll-item.roll-active{opacity:1;transform:translateY(0);position:relative}
+.roll-item.roll-prev{opacity:0;transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.roll-item{transition:none;transform:none;opacity:1}.roll-item.roll-prev,.roll-item:not(.roll-active){opacity:0}}
 #heroInner{position:relative;z-index:2;text-align:center;padding:130px 24px 90px;max-width:940px;will-change:transform,opacity}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#FFD3E0;text-shadow:0 0 8px rgba(255,77,126,.85),0 0 26px rgba(232,48,94,.55)}
-.hero-eyebrow svg{height:22px;width:auto;filter:drop-shadow(0 0 7px rgba(255,77,126,.8)) drop-shadow(0 0 20px rgba(232,48,94,.45))}
-#hero h1{font-family:var(--serif);font-size:clamp(36px,6.6vw,70px);line-height:1.08;font-weight:700;margin:20px 0 14px;color:#fff;
-  text-shadow:0 0 2px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.38),0 0 28px rgba(255,77,126,.6),0 0 56px rgba(232,48,94,.5),0 0 96px rgba(139,92,246,.4),0 8px 44px rgba(0,0,0,.55)}
-.hero-meta{color:#E6D6E0;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;text-shadow:0 0 14px rgba(255,255,255,.18)}
-.hero-meta em{color:#FFC96E;font-style:normal;text-shadow:0 0 10px rgba(255,175,46,.9),0 0 28px rgba(255,175,46,.5)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11.5px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:#FFD3E0;text-shadow:0 0 10px rgba(255,77,126,.9),0 0 30px rgba(232,48,94,.6)}
+.hero-eyebrow::before,.hero-eyebrow::after{content:"";flex:0 0 48px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,77,126,.8),transparent);max-width:80px}
+.hero-eyebrow svg{height:24px;width:auto;filter:drop-shadow(0 0 10px rgba(255,77,126,.8)) drop-shadow(0 0 22px rgba(255,175,46,.42))}
+#hero h1{font-family:var(--serif);font-size:clamp(38px,6.8vw,76px);line-height:1.06;font-weight:700;margin:24px 0 16px;color:#fff;
+  background:linear-gradient(180deg,#fff 0%,#fff 40%,#FFE8F0 65%,#FFC96E 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:0 0 2px rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.45),0 0 32px rgba(255,77,126,.7),0 0 64px rgba(232,48,94,.55),0 0 100px rgba(139,92,246,.45),0 10px 50px rgba(0,0,0,.6);
+  letter-spacing:-.015em}
+#hero h1 .roll-wrap{position:relative;padding-left:10px;background:transparent !important;box-shadow:none !important;border:none !important}
+/* Ensure rolling words inherit the EXACT same premium gradient glow as main h1 text */
+#hero h1 .roll-item{background:linear-gradient(180deg,#fff 0%,#fff 40%,#FFE8F0 65%,#FFC96E 100%) !important;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:0 0 2px rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.45),0 0 32px rgba(255,77,126,.7),0 0 64px rgba(232,48,94,.55),0 0 100px rgba(139,92,246,.45),0 10px 50px rgba(0,0,0,.6);
+  background-color:transparent !important;box-shadow:none !important;border:none !important;}
+.hero-meta{color:#E6D6E0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-shadow:0 0 16px rgba(255,255,255,.22)}
+.hero-meta em{color:#FFC96E;font-style:normal;text-shadow:0 0 12px rgba(255,175,46,.95),0 0 32px rgba(255,175,46,.55)}
 .cd-title{margin-top:34px;font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#C9B6C4;text-shadow:0 0 12px rgba(255,255,255,.14)}
 .countdown{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:14px 0 8px}
 .cd-group{display:flex;flex-direction:column;align-items:center;gap:9px}
@@ -350,8 +362,11 @@ main,footer,header{position:relative;z-index:1}
 .stars svg{width:15px;height:15px;color:var(--amber)}
 .testi-card blockquote{font-size:13.5px;color:var(--text);line-height:1.7;font-style:italic;margin-bottom:20px;flex:1}
 .testi-who{display:flex;align-items:center;gap:13px}
-.testi-ava{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;border:1px solid var(--line2)}
-.testi-ava .ph{width:100%;height:100%}
+.testi-ava{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;border:1px solid var(--line2);display:grid;place-items:center;position:relative}
+.testi-ava .ph{width:100%;height:100%;position:relative}
+.ava-initials{font-size:15px;font-weight:700;letter-spacing:.06em;color:#E8E2EC;pointer-events:none}
+.testi-ava .ph.noimg .ph-img,.testi-ava .ph.noimg .ph-fb{display:none}
+.testi-ava .ph.noimg .ava-initials{display:block}
 .testi-who b{font-size:14px;display:block}
 .testi-who span{font-size:11.5px;color:var(--muted)}
 /* process */
@@ -363,7 +378,7 @@ main,footer,header{position:relative;z-index:1}
 .proc-step p{font-size:12.5px;color:var(--muted);line-height:1.65}
 /* cta band */
 .cta-band{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--maroon-deep),var(--maroon) 55%,var(--pink-deep));padding:var(--sp-5) 0}
-.cta-band::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='60'><path d='M45 6 C42 24 30 38 12 46 L78 46 C60 38 48 24 45 6 Z' fill='white'/></svg>");background-size:90px 60px}
+.cta-band::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='60'><path d='M45 6 C37 22 25 32 10 35 L23 54 L67 54 L80 35 C65 32 53 22 45 6 Z' fill='white'/></svg>");background-size:90px 60px}
 .cta-band .container{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
 .cta-band h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);line-height:1.2;max-width:560px}
 .cta-band p{color:rgba(255,255,255,.85);font-size:14px;margin-top:10px}
@@ -372,7 +387,7 @@ main,footer,header{position:relative;z-index:1}
 .cta-phone svg{width:17px;height:17px;color:var(--amber)}
 /* footer */
 #contacts{background:linear-gradient(135deg,#D2245C 0%,#A3123F 58%,#8E2242 100%);position:relative;overflow:hidden;padding:78px 0 0}
-#contacts::before{content:"";position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='60'><path d='M45 6 C42 24 30 38 12 46 L78 46 C60 38 48 24 45 6 Z' fill='white'/></svg>");background-size:90px 60px}
+#contacts::before{content:"";position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='60'><path d='M45 6 C37 22 25 32 10 35 L23 54 L67 54 L80 35 C65 32 53 22 45 6 Z' fill='white'/></svg>");background-size:90px 60px}
 .foot-watermark{position:absolute;right:-50px;bottom:-40px;width:360px;opacity:.09;pointer-events:none;transform:rotate(-8deg)}
 .foot-grid{position:relative;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.25fr;gap:var(--sp-4)}
 .foot-grid h4{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.92);margin-bottom:20px}
@@ -389,7 +404,7 @@ a.fcontact:hover{color:#fff;transform:translateX(5px)}
 .foot-bottom{position:relative;margin-top:60px;background:rgba(0,0,0,.24);padding:18px 0}
 .foot-bottom .container{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .fb-brand{display:flex;align-items:center;gap:16px;font-size:12.5px;color:rgba(255,255,255,.85);flex-wrap:wrap;justify-content:center}
-.fb-brand svg{height:26px;width:auto}
+.fb-brand svg{height:30px;width:auto}
 .fb-copy{font-size:12px;color:rgba(255,255,255,.8)}
 /* --- Animated brand wordmark — footer bottom (hover/reveal, vanilla SVG) --- */
 .brand-word{display:inline-block;position:relative}
@@ -436,7 +451,7 @@ a.fcontact:hover{color:#fff;transform:translateX(5px)}
 .pl-stage.paused .sr-media{animation-play-state:paused}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translate(1.5%,-1.5%)}}
 .sr-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#3a1226,#0D0912 75%);padding:20px}
-.sr-card svg{height:84px;width:auto;margin-bottom:18px;filter:drop-shadow(0 8px 30px rgba(232,48,94,.5))}
+.sr-card svg{height:164px;width:auto;margin-bottom:14px;filter:drop-shadow(0 12px 34px rgba(232,48,94,.45)) drop-shadow(-3px 0 18px rgba(255,175,46,.28))}
 .sr-card h4{font-family:var(--serif);font-size:clamp(22px,4vw,40px);color:#fff}
 .sr-card p{color:var(--amber);font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:800;margin-top:10px}
 .sr-cap{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:44px 26px 20px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.86));display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
@@ -521,10 +536,77 @@ a.fcontact:hover{color:#fff;transform:translateX(5px)}
 .rv.r{transform:translateX(46px)}
 .rv.z{transform:scale(.92) translateY(20px)}
 .rv.l.in,.rv.r.in,.rv.z.in{transform:none}
+
+/* ===== Section transitions (nav-click wipe + cinematic per-section entrances) ===== */
+#transOverlay{position:fixed;inset:0;z-index:140;pointer-events:none;opacity:0;visibility:hidden;background:var(--bg);transition:opacity .5s var(--trans-ease,cubic-bezier(.23,1,.32,1)),visibility .5s}
+#transOverlay.wiping{opacity:1;visibility:visible}
+.trans-layer{position:absolute;inset:0;background:linear-gradient(180deg,var(--sec-glow,rgba(142,34,66,.25)),transparent);opacity:0;transition:opacity .45s var(--trans-ease,cubic-bezier(.23,1,.32,1))}
+#transOverlay.wiping .trans-layer{opacity:1}
+
+/* Base entrance state — every animating section starts hidden */
+.sec.trans-in, #contacts.trans-in, #hero.trans-in, .cta-band.trans-in{opacity:0;filter:blur(14px);transform:translateY(34px)}
+.sec.trans-in.in, #contacts.trans-in.in, #hero.trans-in.in, .cta-band.trans-in.in{opacity:1;filter:blur(0);transform:none}
+
+/* Per-section entrance flavors (applied via the .in trigger; duration uses --trans-dur) */
+#about.trans-in{transform:translateY(34px)}
+#about.trans-in.in{animation:aboutEnter .9s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+@keyframes aboutEnter{to{opacity:1;filter:blur(0);transform:none}}
+
+#services.trans-in{transform:translateY(30px) rotateX(12deg)}
+#services.trans-in.in{animation:servicesEnter .9s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+@keyframes servicesEnter{to{opacity:1;filter:blur(0);transform:none}}
+
+#events.trans-in{transform:translateY(40px) scale(.96)}
+#events.trans-in.in{animation:eventsEnter .9s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+@keyframes eventsEnter{to{opacity:1;filter:blur(0);transform:none}}
+
+#packages.trans-in{transform:translateY(34px) scale(.93)}
+#packages.trans-in.in{animation:packagesEnter 1s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+@keyframes packagesEnter{to{opacity:1;filter:blur(0);transform:none}}
+
+#gallery.trans-in{transform:translateY(50px) rotate(-2deg)}
+#gallery.trans-in.in{animation:galleryEnter .9s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+@keyframes galleryEnter{to{opacity:1;filter:blur(0);transform:none}}
+
+#testimonials.trans-in{transform:translateX(-30px) translateY(34px)}
+#testimonials.trans-in.in{animation:testiEnter .9s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+@keyframes testiEnter{to{opacity:1;filter:blur(0);transform:none}}
+
+#process.trans-in{transform:translateY(34px) scale(.94)}
+#process.trans-in.in{animation:processEnter .9s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+@keyframes processEnter{to{opacity:1;filter:blur(0);transform:none}}
+
+.cta-band.trans-in{transform:translateY(40px)}
+.cta-band.trans-in.in{animation:ctaEnter .8s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+@keyframes ctaEnter{to{opacity:1;filter:blur(0);transform:none}}
+
+#contacts.trans-in{transform:translateY(34px)}
+#contacts.trans-in.in{animation:contactsEnter .9s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+@keyframes contactsEnter{to{opacity:1;filter:blur(0);transform:none}}
+
+#hero.trans-in{transform:translateY(34px)}
+#hero.trans-in.in{animation:heroEnter .9s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+@keyframes heroEnter{to{opacity:1;filter:blur(0);transform:none}}
+
+/* Stagger children within sections on entrance — use each section's existing --d delays */
+.sec.trans-in.in .rv,#contacts.trans-in.in .rv,#hero.trans-in.in .rv,.cta-band.trans-in.in .rv{opacity:0;transform:translateY(16px);animation:transChild .6s var(--trans-ease,cubic-bezier(.23,1,.32,1)) forwards}
+.sec.trans-in.in .rv:not([style*="--d"]),#contacts.trans-in.in .rv:not([style*="--d"]),#hero.trans-in.in .rv:not([style*="--d"]),.cta-band.trans-in.in .rv:not([style*="--d"]){animation-delay:.15s}
+@keyframes transChild{to{opacity:1;transform:none}}
 /* responsive */
-@media(max-width:1020px){.nav-links{display:none}#menuBtn{display:flex}.nav-cta{display:none}.foot-grid{grid-template-columns:1fr 1fr}.svc-grid{grid-template-columns:1fr 1fr}.testi-grid{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr;gap:34px}.process::before{display:none}.split-head{grid-template-columns:1fr}}
-@media(max-width:960px){.row{grid-template-areas:"time thumb info" "time thumb venue";grid-template-columns:92px 128px 1fr;row-gap:8px}.r-venue{border-left:none;padding-left:0;border-top:1px dashed var(--line);padding-top:8px;flex-direction:row;align-items:center;flex-wrap:wrap}.row.hl .r-venue{border-top-color:rgba(255,255,255,.35)}.pkg-grid{grid-template-columns:1fr;max-width:460px}.pkg-card.feat{transform:none}.pkg-card.feat:hover{transform:translateY(-8px)}.hero-social{display:none}}
-@media(max-width:640px){.sec{padding:72px 0}.row{grid-template-areas:"time thumb" "info info" "venue venue";grid-template-columns:80px 1fr;padding:14px 16px}.r-thumb{height:64px}.cd-tile{width:32px;height:44px;font-size:20px;border-radius:8px}.countdown{gap:8px}.cd-tiles{gap:4px}.cd-colon{font-size:18px;padding-bottom:10px}.cd-label{font-size:8px;letter-spacing:.2em}.sheet-pad{padding:28px 20px 30px}.q-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.svc-grid{grid-template-columns:1fr}.brand-txt b{font-size:15px}.brand svg{height:30px}.brand-txt span{font-size:7px;letter-spacing:.32em}.process{grid-template-columns:1fr}.pl-head{padding-right:56px}.pl-time{min-width:70px}}
+/* ===== Responsive breakpoints ===== */
+/* 1020px — tablet landscape: hide desktop nav, stack grids */
+@media(max-width:1020px){.nav-links{display:none}#menuBtn{display:flex}.nav-cta{display:none}.foot-grid{grid-template-columns:1fr 1fr}.svc-grid{grid-template-columns:1fr 1fr}.testi-grid{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr;gap:34px}.process::before{display:none}.split-head{grid-template-columns:1fr}#heroInner{padding:100px 20px 70px}.hero-social{right:18px;gap:12px}.hero-social a{width:34px;height:34px}.hero-social svg{width:14px;height:14px}.scroll-hint{bottom:16px;font-size:9px}.scroll-hint svg{width:14px;height:14px}}
+/* 960px — tablet: events rows regrid, packages single column, hero social off */
+@media(max-width:960px){.row{grid-template-areas:"time thumb info" "time thumb venue";grid-template-columns:86px 124px 1fr;row-gap:8px}.r-venue{border-left:none;padding-left:0;border-top:1px dashed var(--line);padding-top:8px;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}.row.hl .r-venue{border-top-color:rgba(255,255,255,.35)}.pkg-grid{grid-template-columns:1fr;max-width:460px}.pkg-card.feat{transform:none}.pkg-card.feat:hover{transform:translateY(-8px)}.hero-social{display:none}.about-cred{font-size:11px}}
+/* 760px — portrait tablet: nav CTA off, cta band stacks left */
+@media(max-width:760px){.nav-cta{display:none}.cta-band .container{flex-direction:column;align-items:flex-start;text-align:left}.cta-actions{justify-content:flex-start;width:100%}.hero-reel{display:none}#packages{padding:80px 0}.pkg-note{flex-direction:column;align-items:flex-start;gap:12px;text-align:left}.pkg-note p{width:100%}}
+/* 640px — mobile: section padding, row stack, countdown compact, grids 1-col */
+@media(max-width:640px){.sec{padding:64px 0}#heroInner{padding:90px 16px 60px}#hero h1{font-size:clamp(34px,10vw,56px)}.row{grid-template-areas:"time thumb" "info info" "venue venue";grid-template-columns:78px 1fr;padding:12px 16px}.r-thumb{height:56px}.cd-tile{width:32px;height:44px;font-size:20px;border-radius:8px}.countdown{gap:8px}.cd-tiles{gap:4px}.cd-colon{font-size:18px;padding-bottom:10px}.cd-label{font-size:8px;letter-spacing:.2em}.sheet-pad{padding:28px 20px 30px}.q-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.svc-grid{grid-template-columns:1fr}.testi-grid{grid-template-columns:1fr}.process{grid-template-columns:1fr}.brand-txt b{font-size:14px;letter-spacing:.14em}.brand svg{height:34px}.brand-txt span{font-size:6.6px;letter-spacing:.32em}.sr-card svg{height:116px}.pl-head{padding-right:44px}.pl-time{min-width:64px}.stats{gap:clamp(28px,8vw,80px);margin:40px 0 36px}.stat b{font-size:clamp(34px,6vw,48px)}.video-wrap{aspect-ratio:16/9}.about-cred{font-size:10.5px;margin-top:18px}}
+/* 480px — small mobile: countdown tiles tighter, hero meta smaller */
+@media(max-width:480px){.cd-tile{width:28px;height:38px;font-size:17px}.cd-colon{font-size:16px;padding-bottom:8px}#hero h1{font-size:clamp(32px,11vw,48px)}.cd-event{font-size:11px;margin-bottom:20px}.hero-ctas{flex-direction:column;align-items:center;width:100%}#hero .btn-pink{width:fit-content}.foot-badge{font-size:13px}.fcontact{font-size:13px}}
+/* 400px — smallest phones: trust pill wraps, hero trust compact */
+@media(max-width:400px){.trust-summary{flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px;border-radius:14px;font-size:11px}.trust-icon{width:16px;height:16px;font-size:8px}.trust-label{order:3;width:100%;text-align:center;padding-top:4px}.trust-stars{gap:0;font-size:12px}}
+/* reduced motion */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}.rv,.ent,.brand{opacity:1;transform:none}.brand{animation:none !important}.marquee-track{animation:mq 34s linear infinite !important}}
 </style>
 
@@ -668,11 +750,36 @@ body.fx-ready .hero-trust{animation-delay:.46s}
 <div class="aurora a1"></div><div class="aurora a2"></div><div class="grain"></div>
 <noscript><div style="padding:16px;text-align:center;background:#8E2242;color:#fff;font-weight:700">Please enable JavaScript to experience the Trivaan Entertainment site.</div></noscript>
 
+<!-- Section transition overlay — wipes in on nav clicks, target section fades in as it wipes out -->
+<div id="transOverlay" aria-hidden="true"><div class="trans-layer"></div></div>
+
 <header id="topnav">
   <div class="container">
     <a class="brand" href="#hero" aria-label="Trivaan Entertainment — home">
-      <svg viewBox="0 0 200 140" aria-hidden="true"><defs><linearGradient id="lgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B23A5C"/><stop offset="1" stop-color="#7C1F3A"/></linearGradient></defs><rect x="30" y="8" width="140" height="124" rx="26" fill="url(#lgN)"/><ellipse cx="76" cy="30" rx="58" ry="22" fill="#fff" opacity=".1"/><path d="M100 34 C96 64 80 88 56 100 L144 100 C120 88 104 64 100 34 Z" fill="#fff"/><rect x="93" y="52" width="14" height="22" rx="7" fill="#7C1F3A"/><path d="M94.5 58 h11 M94.5 63 h11 M94.5 68 h11" stroke="#fff" stroke-width="1.6"/><rect x="98.4" y="74" width="3.2" height="26" fill="#7C1F3A"/><rect x="93" y="98" width="14" height="3.4" rx="1.7" fill="#7C1F3A"/></svg>
-      <span class="brand-txt"><b>TRIVAAN</b><span>ENTERTAINMENT</span></span>
+      <svg viewBox="0 0 200 136" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgNavGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFC96E"/><stop offset="50%" stop-color="#FFAF2E"/><stop offset="100%" stop-color="#E8305E" stop-opacity=".3"/></linearGradient>
+          <linearGradient id="lgNavCrest" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0%" stop-color="#C42556"/><stop offset="50%" stop-color="#8E2242"/><stop offset="100%" stop-color="#4A0F26"/></linearGradient>
+          <linearGradient id="lgNavCanopy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#EFE4EC"/></linearGradient>
+          <linearGradient id="lgNavRail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9A1B44"/><stop offset="50%" stop-color="#FF4D7E"/><stop offset="100%" stop-color="#9A1B44"/></linearGradient>
+        </defs>
+        <path d="M24 28 Q100 4 173 28 L173 118 L24 118 Z" fill="url(#lgNavGlow)" opacity=".72"/>
+        <path d="M30 28 Q100 6 170 28 L170 118 L30 118 Z" fill="url(#lgNavCrest)"/>
+        <path d="M31 28.5 Q100 7 169 28.5" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.4"/>
+        <line x1="30.8" y1="28.5" x2="30.8" y2="117" stroke="rgba(255,201,110,.48)" stroke-width="1.5"/>
+        <path d="M100 25 C86 47 66 58 45 61 L64 118 L136 118 L155 61 C134 58 114 47 100 25 Z" fill="url(#lgNavCanopy)"/>
+        <rect x="91.5" y="51" width="17" height="33" rx="8.5" fill="#781838"/>
+        <rect x="97.6" y="82" width="4.8" height="36" fill="#781838"/>
+        <rect x="91.5" y="60" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="102.9" y="60" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="91.5" y="65.5" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="102.9" y="65.5" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="91.5" y="71" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="102.9" y="71" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="14" y="117" width="172" height="7" rx="3.5" fill="url(#lgNavRail)"/>
+        <line x1="17" y1="118.2" x2="183" y2="118.2" stroke="rgba(255,255,255,.35)" stroke-width=".9"/>
+      </svg>
+      <span class="brand-txt"><i class="brand-rule" aria-hidden="true"></i><b>TRIVAAN</b><i class="brand-rule" aria-hidden="true"></i><span>ENTERTAINMENT</span></span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a class="spy-link" href="#about" data-spy="about" data-i18n="nav_about">About Us</a>
@@ -718,10 +825,27 @@ body.fx-ready .hero-trust{animation-delay:.46s}
   <div class="hero-scrim" aria-hidden="true"></div>
   <div id="heroInner">
     <div class="hero-eyebrow ent" style="animation-delay:.1s">
-      <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="30" y="8" width="140" height="124" rx="26" fill="#E8305E"/><path d="M100 34 C96 64 80 88 56 100 L144 100 C120 88 104 64 100 34 Z" fill="#fff"/><rect x="93" y="52" width="14" height="22" rx="7" fill="#E8305E"/><rect x="98.4" y="74" width="3.2" height="26" fill="#E8305E"/></svg>
+      <svg viewBox="0 0 200 136" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgHeroCrest" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0%" stop-color="#FF4D7E"/><stop offset="55%" stop-color="#C21E4F"/><stop offset="100%" stop-color="#7C1F3A"/></linearGradient>
+          <linearGradient id="lgHeroRail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C21E4F"/><stop offset="50%" stop-color="#FF4D7E"/><stop offset="100%" stop-color="#C21E4F"/></linearGradient>
+        </defs>
+        <path d="M25 28 Q100 4 173 28 L173 118 L25 118 Z" fill="#FFAF2E" opacity=".68"/>
+        <path d="M30 28 Q100 6 170 28 L170 118 L30 118 Z" fill="url(#lgHeroCrest)"/>
+        <path d="M100 25 C86 47 66 58 45 61 L64 118 L136 118 L155 61 C134 58 114 47 100 25 Z" fill="#fff"/>
+        <rect x="91.5" y="51" width="17" height="33" rx="8.5" fill="#9A1B44"/>
+        <rect x="97.6" y="82" width="4.8" height="36" fill="#9A1B44"/>
+        <rect x="91.5" y="60" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="102.9" y="60" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="91.5" y="65.5" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="102.9" y="65.5" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="91.5" y="71" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="102.9" y="71" width="5.6" height="2.6" rx="1.3" fill="#fff"/>
+        <rect x="14" y="117" width="172" height="7" rx="3.5" fill="url(#lgHeroRail)"/>
+      </svg>
       <span data-i18n="hero_eyebrow">Trivaan Entertainment · Event Management</span>
     </div>
-    <h1 class="ent" style="animation-delay:.25s" data-i18n="hero_title">We Design &amp; Produce<br>Unforgettable <span class="roll-wrap" id="heroRollWrap"><span class="roll-item roll-active">Events</span></span></h1>
+    <h1 class="ent" style="animation-delay:.25s" data-i18n="hero_title">We Design &amp; Produce<br>Unforgettable<br><span class="roll-wrap" id="heroRollWrap"><span class="roll-item roll-active">Events</span></span></h1>
     <p class="hero-meta ent" style="animation-delay:.4s" data-i18n="hero_meta">Concerts · Weddings · Corporate · Cultural Festivals — <em>Kolkata &amp; beyond</em></p>
     <p class="cd-title ent" style="animation-delay:.5s" data-i18n="cd_title">Counting down to our next flagship production</p>
     <div class="countdown ent" style="animation-delay:.55s" role="timer" aria-label="Countdown to Trivaan Utsav 2027">
@@ -892,7 +1016,7 @@ body.fx-ready .hero-trust{animation-delay:.46s}
 
 <!-- FOOTER -->
 <footer id="contacts">
-  <svg class="foot-watermark" viewBox="0 0 200 140" aria-hidden="true"><rect x="30" y="8" width="140" height="124" rx="26" fill="#fff"/><path d="M100 34 C96 64 80 88 56 100 L144 100 C120 88 104 64 100 34 Z" fill="#8E2242"/><rect x="93" y="52" width="14" height="22" rx="7" fill="#fff"/><rect x="98.4" y="74" width="3.2" height="26" fill="#fff"/></svg>
+  <svg class="foot-watermark" viewBox="0 0 200 136" aria-hidden="true"><path d="M30 28 Q100 6 170 28 L170 118 L30 118 Z" fill="#fff"/><path d="M100 25 C86 47 66 58 45 61 L64 118 L136 118 L155 61 C134 58 114 47 100 25 Z" fill="#8E2242"/><rect x="91.5" y="51" width="17" height="33" rx="8.5" fill="#fff"/><rect x="97.6" y="82" width="4.8" height="36" fill="#fff"/><rect x="91.5" y="60" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/><rect x="102.9" y="60" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/><rect x="91.5" y="65.5" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/><rect x="102.9" y="65.5" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/><rect x="91.5" y="71" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/><rect x="102.9" y="71" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/><rect x="14" y="117" width="172" height="7" rx="3.5" fill="#fff"/></svg>
   <div class="container foot-grid">
     <div class="rv">
       <h3 class="foot-title" data-i18n="footer_title">Bengal's Full-Stack Event Management House</h3>
@@ -923,22 +1047,46 @@ body.fx-ready .hero-trust{animation-delay:.46s}
   <div class="foot-bottom rv" style="--d:.1s">
     <div class="container">
       <span class="fb-brand">
-        <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="30" y="8" width="140" height="124" rx="26" fill="#fff"/><path d="M100 34 C96 64 80 88 56 100 L144 100 C120 88 104 64 100 34 Z" fill="#A3123F"/><rect x="93" y="52" width="14" height="22" rx="7" fill="#fff"/><rect x="98.4" y="74" width="3.2" height="26" fill="#fff"/></svg>
+        <svg viewBox="0 0 200 136" aria-hidden="true">
+          <path d="M25 28 Q100 4 173 28 L173 118 L25 118 Z" fill="#FFAF2E" opacity=".75"/>
+          <path d="M30 28 Q100 6 170 28 L170 118 L30 118 Z" fill="#fff"/>
+          <path d="M100 25 C86 47 66 58 45 61 L64 118 L136 118 L155 61 C134 58 114 47 100 25 Z" fill="#8E2242"/>
+          <rect x="91.5" y="51" width="17" height="33" rx="8.5" fill="#fff"/>
+          <rect x="97.6" y="82" width="4.8" height="36" fill="#fff"/>
+          <rect x="91.5" y="60" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/>
+          <rect x="102.9" y="60" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/>
+          <rect x="91.5" y="65.5" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/>
+          <rect x="102.9" y="65.5" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/>
+          <rect x="91.5" y="71" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/>
+          <rect x="102.9" y="71" width="5.6" height="2.6" rx="1.3" fill="#8E2242"/>
+          <rect x="14" y="117" width="172" height="7" rx="3.5" fill="#FFAF2E"/>
+        </svg>
         <span class="brand-word rv" style="--d:.3s">
-          <svg class="brand-svg" viewBox="0 0 760 96" aria-hidden="true" focusable="false">
+          <svg class="brand-svg" viewBox="0 0 760 116" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#FF4D7E"/>
-                <stop offset="40%" stop-color="#FFAF2E"/>
-                <stop offset="100%" stop-color="#8B5CF6"/>
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="38%" stop-color="#FFAF2E"/>
+                <stop offset="72%" stop-color="#FF4D7E"/>
+                <stop offset="100%" stop-color="#FFC96E"/>
               </linearGradient>
-              <mask id="brandMask" x="0" y="0" width="760" height="96" maskUnits="userSpaceOnUse">
-                <rect width="760" height="96" fill="#000"/>
-                <circle class="reveal-eye" cx="380" cy="48" r="100" fill="#fff"/>
+              <mask id="brandMask" x="0" y="0" width="760" height="116" maskUnits="userSpaceOnUse">
+                <rect width="760" height="116" fill="#000"/>
+                <circle class="reveal-eye" cx="380" cy="58" r="100" fill="#fff"/>
               </mask>
             </defs>
-            <text class="brand-dim" text-anchor="middle" dominant-baseline="middle" x="50%" y="50%" font-size="42" fill="rgba(255,255,255,.12)">Trivaan Entertainment</text>
-            <text class="brand-bright" mask="url(#brandMask)" text-anchor="middle" dominant-baseline="middle" x="50%" y="50%" font-size="42" fill="url(#brandGrad)">Trivaan Entertainment</text>
+            <g fill="rgba(255,255,255,.16)">
+              <rect x="145" y="12" width="470" height="3" rx="1.5"/>
+              <text class="brand-dim" text-anchor="middle" x="380" y="62" font-size="48" letter-spacing="7">TRIVAAN</text>
+              <rect x="145" y="74" width="470" height="3" rx="1.5"/>
+              <text text-anchor="middle" x="380" y="100" font-family="'Segoe UI',system-ui,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="10">ENTERTAINMENT</text>
+            </g>
+            <g mask="url(#brandMask)">
+              <rect x="145" y="12" width="470" height="3" rx="1.5" fill="url(#brandGrad)"/>
+              <text class="brand-bright" text-anchor="middle" x="380" y="62" font-size="48" letter-spacing="7" fill="#fff">TRIVAAN</text>
+              <rect x="145" y="74" width="470" height="3" rx="1.5" fill="url(#brandGrad)"/>
+              <text text-anchor="middle" x="380" y="100" font-family="'Segoe UI',system-ui,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="10" fill="#FFC96E">ENTERTAINMENT</text>
+            </g>
           </svg>
         </span>
         <span class="fb-copy" data-i18n="copyright">© 2026 Trivaan Entertainment. All rights reserved.</span>
@@ -983,7 +1131,7 @@ const REMOTE_VIDEOS=[
 /* ============ i18n ============ */
 const I18N={
 en:{nav_about:"About Us",nav_services:"Services",nav_events:"Events",nav_packages:"Packages",nav_gallery:"Gallery",nav_contacts:"Contact",nav_cta:"Get a Quote",
-hero_eyebrow:"Trivaan Entertainment · Event Management",hero_title:"We Design &amp; Produce<br>Unforgettable <span class='roll-wrap' id='heroRollWrap'><span class='roll-item roll-active'>Events</span></span>",
+hero_eyebrow:"Trivaan Entertainment · Event Management",hero_title:"We Design &amp; Produce<br>Unforgettable<br><span class='roll-wrap' id='heroRollWrap'><span class='roll-item roll-active'>Events</span></span>",
 hero_meta:"Concerts · Weddings · Corporate · Cultural Festivals — <em>Kolkata &amp; beyond</em>",
 cd_title:"Counting down to our next flagship production",cd_days:"Days",cd_hours:"Hours",cd_min:"Minutes",cd_sec:"Seconds",
 cd_event:"<b>Trivaan Utsav '27</b> · 23–25 April · Eco Park Grounds, Kolkata",live_now:"WE ARE LIVE!",
@@ -1018,7 +1166,7 @@ pl_t:"Trivaan Entertainment — Showreel",pl_s:"2026 · sound on",pl_cap:"A deca
 privacy_t:"Privacy Policy",faq_t:"Frequently Asked Questions",
 type_concert:"Concert / Live Show",type_wedding:"Wedding / Sangeet",type_corporate:"Corporate / Conference",type_festival:"Cultural Festival",type_private:"Private Party",type_artist:"Artist Management",type_other:"Other"},
 bn:{nav_about:"আমাদের কথা",nav_services:"সেবা",nav_events:"ইভেন্ট",nav_packages:"প্যাকেজ",nav_gallery:"গ্যালারি",nav_contacts:"যোগাযোগ",nav_cta:"কোটেশন নিন",
-hero_eyebrow:"ত্রিভান এন্টারটেইনমেন্ট · ইভেন্ট ম্যানেজমেন্ট",hero_title:"আমরা ডিজাইন ও প্রযোজনা করি<br>অবিস্মরণীয় <span class='roll-wrap' id='heroRollWrap'><span class='roll-item roll-active'>ইবেন্ট</span></span>",
+hero_eyebrow:"ত্রিভান এন্টারটেইনমেন্ট · ইভেন্ট ম্যানেজমেন্ট",hero_title:"আমরা ডিজাইন ও প্রযোজনা করি<br>অবিস্মরণীয়<br><span class='roll-wrap' id='heroRollWrap'><span class='roll-item roll-active'>ইবেন্ট</span></span>",
 hero_meta:"কনসার্ট · বিয়ে · কর্পোরেট · সাংস্কৃতিক উৎসব — <em>কলকাতা ও তার বাইরে</em>",
 cd_title:"আমাদের পরবর্তী ফ্ল্যাগশিপ প্রযোজনার কাউন্টডাউন",cd_days:"দিন",cd_hours:"ঘণ্টা",cd_min:"মিনিট",cd_sec:"সেকেন্ড",
 cd_event:"<b>ত্রিভান উৎসব '27</b> · 23–25 এপ্রিল · ইকো পার্ক, কলকাতা",live_now:"আমরা লাইভ!",
@@ -1190,9 +1338,12 @@ let GALLERY=[
 {id:"photo-1506157786151-b8491531f063",cat:"festival",n:"Basant Utsav",y:2022,d:"Folk roots on a modern main stage in Shantiniketan."},
 {id:"photo-1517048676732-d65bc937f952",cat:"corporate",n:"Founders' Retreat",y:2023,d:"An intimate leadership offsite in Digha."}];
 const TESTI=[
-{q:"Trivaan turned our sangeet into a proper concert. The stage, the sound, the entry reveal — our guests still talk about it a year later.",n:"Ananya & Rohan",r:"Wedding · Udaipur",ava:"photo-1494790108377-be9c29b29330"},
-{q:"4,000 delegates, three languages, zero glitches. Their crew reconfigured the keynote stage between sessions in 90 seconds. Remarkable.",n:"Vikram Shah",r:"TechSummit Bengal",ava:"photo-1507003211169-0a1dd7228f2d"},
-{q:"They managed our college fest end-to-end — artists, crowd flow, safety. We just showed up and enjoyed it. Already booked them for next year.",n:"Debjani Roy",r:"College Festival · Kolkata",ava:"photo-1573496359142-b8d87734a5a2"}];
+{q:"Trivaan turned our sangeet into a proper concert. The stage, the sound, the entry reveal — our guests still talk about it a year later.",n:"Ananya & Rohan",r:"Wedding · Udaipur",ava:"photo-1536766768598-e09213fdcf22"},
+{q:"4,000 delegates, three languages, zero glitches. Their crew reconfigured the keynote stage between sessions in 90 seconds. Remarkable.",n:"Vikram Shah",r:"TechSummit · Bengal",ava:"photo-1535270732370-dd3188bab1da"},
+{q:"They managed our college fest end-to-end — artists, crowd flow, safety. We just showed up and enjoyed it. Already booked them for next year.",n:"Debjani Roy",r:"College Festival · Kolkata",ava:"photo-1584367034980-8ba72c175f4f"},
+{q:"The Durga Puja pandal lighting and sound was city-scale. Professional from first call to final teardown.",n:"Sneha Mukherjee",r:"Durga Puja · Kolkata",ava:"photo-1616305798947-6cb245a84e18"},
+{q:"Our corporate anniversary in Siliguri ran flawlessly — broadcast-grade streaming for 200 remote guests.",n:"Rajat Mehta",r:"Anniversary · Siliguri",ava:"photo-1651471239473-d46bb9202269"},
+{q:"Destination wedding at Udaipur, handled like a production house. The entry reveal had everyone in tears.",n:"Ishika & Arjun",r:"Wedding · Udaipur",ava:"photo-1699537347156-870215406540"}];
 const PROCESS=[
 {n:"Discover",bn:"ডিসকভার",d:"A call and a site visit. We learn the occasion, the guests and the feeling you're after."},
 {n:"Design",bn:"ডিজাইন",d:"Concept, 3D stage preview and a transparent budget — refined together until it's right."},
@@ -1448,12 +1599,15 @@ function renderGallery(){
   arc.scrollLeft=arcPivot;
   paintArc();
 }
+function initials(name){
+  return String(name).split(/\s+/).map(w=>w[0]).filter(Boolean).join("").slice(0,2).toUpperCase();
+}
 function renderTesti(){
   const g=$("#testiGrid");g.innerHTML="";
   TESTI.forEach((tt,i)=>{
     const card=document.createElement("div");card.className="testi-card rv";card.style.setProperty("--d",(i*0.08)+"s");
     card.innerHTML=`<div class="stars">${IC.star.repeat(5)}</div><blockquote>“${tt.q}”</blockquote>
-      <div class="testi-who"><span class="testi-ava"><span class="ph"></span></span><span><b>${tt.n}</b><span>${tt.r}</span></span></div>`;
+      <div class="testi-who"><span class="testi-ava"><span class="ph"><span class="ava-initials">${initials(tt.n)}</span></span></span><span><b>${tt.n}</b><span>${tt.r}</span></span></div>`;
     g.appendChild(card);
     photoFill($(".testi-ava .ph",card),tt.ava,"concert",{w:200,seed:400+i,dpr:1.5,alt:tt.n});
   });
@@ -1505,11 +1659,9 @@ function heroRoll(){
   const words=ROLL_WORDS[lang]||ROLL_WORDS.en;
   const h1=$("h1[data-i18n='hero_title']");
   if(!h1)return;
-  // Fill the existing roll-wrap slot inside the h1 (never rebuild the whole title - keeps i18n text)
   let wrap=h1.querySelector(".roll-wrap");
   if(!wrap){wrap=document.createElement("span");wrap.className="roll-wrap";wrap.id="heroRollWrap";h1.appendChild(wrap);}
   wrap.textContent="";
-  // Build word elements
   const items=[];
   words.forEach((w,i)=>{
     const el=document.createElement("span");
@@ -1518,11 +1670,10 @@ function heroRoll(){
     wrap.appendChild(el);
     items.push(el);
   });
-  // Lock the slot layout with inline styles - all words share ONE grid cell, they can never stack on separate lines
-  wrap.style.display="inline-grid";
+  // Inline styles for absolute-positioned rolling words
+  wrap.style.display="inline-block";
   wrap.style.overflow="hidden";
   wrap.style.verticalAlign="bottom";
-  items.forEach(el=>{el.style.gridRow="1";el.style.gridColumn="1";el.style.whiteSpace="nowrap";});
   if(heroRollInterval) clearInterval(heroRollInterval);
   let idx=0;
   heroRollInterval=setInterval(()=>{
@@ -1532,7 +1683,7 @@ function heroRoll(){
     cur.classList.add("roll-prev");
     nxt.classList.add("roll-active");
     idx=(idx+1)%words.length;
-    setTimeout(()=>cur.classList.remove("roll-prev"),800);
+    setTimeout(()=>cur.classList.remove("roll-prev"),700);
   },2600);
 }
 
@@ -1704,7 +1855,7 @@ function buildPlMedia(){
       pl.mode="canvas";pl.video=null;pl.total=REEL.length*pl.dur;pl.time=0;pl.idx=-1;
       REEL.forEach((s,i)=>{
         const sl=document.createElement("div");sl.className="sr-slide";sl.dataset.i=i;
-        if(s.card){sl.innerHTML=`<div class="sr-card"><svg viewBox="0 0 200 210"><defs><linearGradient id="srg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B23A5C"/><stop offset="1" stop-color="#7C1F3A"/></linearGradient></defs><rect x="30" y="8" width="140" height="124" rx="26" fill="url(#srg${i})"/><path d="M100 34 C96 64 80 88 56 100 L144 100 C120 88 104 64 100 34 Z" fill="#fff"/><rect x="93" y="52" width="14" height="22" rx="7" fill="#7C1F3A"/><rect x="98.4" y="74" width="3.2" height="26" fill="#7C1F3A"/><rect x="10" y="140" width="180" height="3" fill="#8E2242"/><rect x="16" y="145" width="168" height="34" rx="4" fill="#241F26"/><text x="100" y="169" font-family="Georgia,serif" font-size="25" font-weight="700" letter-spacing="3" fill="#fff" text-anchor="middle">TRIVAAN</text><rect x="10" y="181" width="180" height="3" fill="#8E2242"/><text x="100" y="201" font-family="Arial" font-size="12" font-weight="700" letter-spacing="4" fill="#F0932B" text-anchor="middle">ENTERTAINMENT</text></svg><h4>${s.h}</h4><p>${s.p}</p></div>`;}
+        if(s.card){sl.innerHTML=`<div class="sr-card"><svg viewBox="0 0 260 226" aria-hidden="true"><defs><radialGradient id="srgH${i}" cx="50%" cy="34%" r="50%"><stop offset="0%" stop-color="#FFAF2E" stop-opacity=".35"/><stop offset="50%" stop-color="#E8305E" stop-opacity=".24"/><stop offset="100%" stop-color="#0D0912" stop-opacity="0"/></radialGradient><linearGradient id="srgB${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFC96E"/><stop offset="48%" stop-color="#FFAF2E"/><stop offset="100%" stop-color="#E8305E" stop-opacity=".3"/></linearGradient><linearGradient id="srgC${i}" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0%" stop-color="#C42556"/><stop offset="50%" stop-color="#8E2242"/><stop offset="100%" stop-color="#4A0F26"/></linearGradient><linearGradient id="srgR${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9A1B44"/><stop offset="50%" stop-color="#FF4D7E"/><stop offset="100%" stop-color="#9A1B44"/></linearGradient><linearGradient id="srgW${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#E8D8E2"/></linearGradient><linearGradient id="srgA${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E8862A"/><stop offset="50%" stop-color="#FFC96E"/><stop offset="100%" stop-color="#E8862A"/></linearGradient></defs><circle cx="130" cy="76" r="96" fill="url(#srgH${i})"/><path d="M54 36 Q130 12 202 36 L202 126 L54 126 Z" fill="url(#srgB${i})" opacity=".65"/><path d="M60 36 Q130 14 200 36 L200 126 L60 126 Z" fill="url(#srgC${i})"/><path d="M61 36.5 Q130 15 199 36.5" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.3"/><line x1="60.8" y1="36.5" x2="60.8" y2="125" stroke="rgba(255,201,110,.48)" stroke-width="1.5"/><path d="M130 33 C116 55 96 66 75 69 L94 126 L166 126 L185 69 C164 66 144 55 130 33 Z" fill="#fff"/><rect x="121.5" y="59" width="17" height="33" rx="8.5" fill="#781838"/><rect x="127.6" y="90" width="4.8" height="36" fill="#781838"/><rect x="121.5" y="68" width="5.6" height="2.6" rx="1.3" fill="#fff"/><rect x="132.9" y="68" width="5.6" height="2.6" rx="1.3" fill="#fff"/><rect x="121.5" y="73.5" width="5.6" height="2.6" rx="1.3" fill="#fff"/><rect x="132.9" y="73.5" width="5.6" height="2.6" rx="1.3" fill="#fff"/><rect x="121.5" y="79" width="5.6" height="2.6" rx="1.3" fill="#fff"/><rect x="132.9" y="79" width="5.6" height="2.6" rx="1.3" fill="#fff"/><rect x="22" y="125" width="216" height="5.5" rx="2.75" fill="url(#srgR${i})"/><line x1="25" y1="126.1" x2="235" y2="126.1" stroke="rgba(255,255,255,.35)" stroke-width=".9"/><text x="130" y="169" text-anchor="middle" font-family="Georgia,serif" font-size="39" font-weight="700" letter-spacing="4" fill="rgba(13,9,18,.85)">TRIVAAN</text><text x="130" y="167" text-anchor="middle" font-family="Georgia,serif" font-size="39" font-weight="700" letter-spacing="4" fill="url(#srgW${i})">TRIVAAN</text><rect x="22" y="181" width="216" height="5.5" rx="2.75" fill="url(#srgR${i})"/><line x1="25" y1="182.1" x2="235" y2="182.1" stroke="rgba(255,255,255,.35)" stroke-width=".9"/><text x="130" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="13.5" font-weight="800" letter-spacing="6.2" fill="rgba(13,9,18,.75)">ENTERTAINMENT</text><text x="130" y="208.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13.5" font-weight="800" letter-spacing="6.2" fill="url(#srgA${i})">ENTERTAINMENT</text></svg><h4>${s.h}</h4><p>${s.p}</p></div>`;}
         else{sl.innerHTML=`<div class="sr-media"><div class="ph"></div></div><div class="sr-cap"><b>${s.h}</b><span>${s.p}</span></div>`;}
         stage.appendChild(sl);
         if(!s.card)photoFill($(".ph",sl),s.id,s.cat,{w:1600,seed:500+i,alt:s.h});
@@ -1756,6 +1907,29 @@ const nav=$("#topnav"),panel=$("#mobilePanel"),menuBtn=$("#menuBtn"),fab=$("#fab
 function toggleMenu(force){const open=force!==undefined?force:!panel.classList.contains("open");panel.classList.toggle("open",open);menuBtn.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",String(open));}
 menuBtn.addEventListener("click",()=>{toggleMenu();uiTick();});
 $$("#mobilePanel .spy-link").forEach(a=>a.addEventListener("click",()=>toggleMenu(false)));
+
+/* ============ section transition (nav click -> wipe -> scroll -> wipe-out) ============ */
+const trans=$("#transOverlay"),transDur=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--trans-dur"))||0.9)*1000;
+let transing=false;
+function goSection(targetId){
+  if(transing||reduced)return;
+  const target=document.getElementById(targetId);if(!target)return;
+  transing=true;
+  trans.classList.add("wiping");
+  setTimeout(()=>{
+    window.scrollTo({top:target.offsetTop-(parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h"))||0)-12,behavior:"smooth"});
+    target.classList.add("trans-in","in");
+    setActive(targetId);
+    setTimeout(()=>{trans.classList.remove("wiping");transing=false;},transDur);
+  },transDur/2);
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest(".spy-link:not(#mobilePanel .spy-link)");
+  if(!a||!a.dataset.spy)return;
+  e.preventDefault();
+  toggleMenu(false);
+  goSection(a.dataset.spy);
+});
 fab.addEventListener("click",(e)=>{e.stopPropagation();});
 function setActive(id){$$(".spy-link").forEach(a=>a.classList.toggle("active",a.dataset.spy===id));}
 const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id==="hero"?"":e.target.id);});},{rootMargin:"-38% 0px -55% 0px"});
@@ -1804,6 +1978,7 @@ document.addEventListener("visibilitychange",()=>{
 
 /* ============ init ============ */
 try{applyLang()}catch(e){}
+heroRoll(); // must run immediately after applyLang() to rebuild 4-word roll
 renderMarquee(); // explicit safety-call (applyLang() also calls it)
 photoFill($("#aboutPhoto"),PH.about,"concert",{w:1400,seed:2,alt:"Trivaan showreel"});
 photoFill($("#pkgPhoto"),PH.pkg,"concert",{w:1800,seed:3,dpr:1.2,alt:"Concert crowd"});
@@ -1812,9 +1987,6 @@ syncMuteUI();
 observeRv(document);
 bindTilt();
 $("#vdur").textContent="0:32";
-
-// Rolling hero word — runs after all other DOM writes so nothing overwrites it
-setTimeout(()=>{try{heroRoll()}catch(e){}},100);
 </script>
 
 <script id="enhancements-js">
@@ -1990,22 +2162,23 @@ setTimeout(()=>{try{heroRoll()}catch(e){}},100);
     if (!svg || !eye) return;
     function place(x, y, r) {
       eye.setAttribute('cx', String(Math.max(0, Math.min(760, Math.round(x)))));
-      eye.setAttribute('cy', String(Math.max(0, Math.min(96, Math.round(y)))));
+      eye.setAttribute('cy', String(Math.max(0, Math.min(116, Math.round(y)))));
       eye.setAttribute('r', String(Math.round(r)));
     }
     function center() {
-      const b = svg.getBoundingClientRect();
-      place(b.width / 2, b.height / 2, 70);
+      place(380, 58, 120);
     }
     let active = false;
     svg.addEventListener('mouseenter', () => { active = true; center(); });
     svg.addEventListener('mousemove', (e) => {
       if (!active) return;
       const b = svg.getBoundingClientRect();
-      place(e.clientX - b.left, e.clientY - b.top, 300);
+      const sx = b.width ? ((e.clientX - b.left) / b.width) * 760 : 380;
+      const sy = b.height ? ((e.clientY - b.top) / b.height) * 116 : 58;
+      place(sx, sy, 260);
     });
     svg.addEventListener('mouseleave', () => { active = false; center(); });
-    if (reduced) { place(380, 48, 760); } else { center(); }
+    if (reduced) { place(380, 58, 760); } else { center(); }
   })();
 })();
 
