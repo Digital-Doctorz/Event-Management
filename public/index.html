@@ -316,6 +316,7 @@ main,footer,header{position:relative;z-index:1}
   mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
 .arc-gallery::-webkit-scrollbar{display:none}
 .arc-gallery.dragging{cursor:grabbing;scroll-snap-type:none}
+.arc-gallery.auto-scroll{scroll-snap-type:none}
 .arc-gallery:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,77,126,.4);border-radius:20px}
 .arc-item{flex:0 0 var(--arc-w);width:var(--arc-w);scroll-snap-align:center;scroll-snap-stop:always;position:relative;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;transform-style:preserve-3d;will-change:transform,opacity;backface-visibility:hidden;-webkit-tap-highlight-color:transparent}
 .arc-inner{display:block;position:relative;opacity:0}
@@ -1580,8 +1581,8 @@ function startGalleryAutoScroll(){
     paintArc();
     autoTimer=requestAnimationFrame(autoStep);
   }
-  function startAuto(){autoPaused=false;if(!autoTimer)autoTimer=requestAnimationFrame(autoStep);}
-  function stopAuto(){autoPaused=true;if(autoTimer){cancelAnimationFrame(autoTimer);autoTimer=null;}}
+  function startAuto(){autoPaused=false;if(arc)arc.classList.add("auto-scroll");if(!autoTimer)autoTimer=requestAnimationFrame(autoStep);}
+  function stopAuto(){autoPaused=true;if(autoTimer){cancelAnimationFrame(autoTimer);autoTimer=null;}if(arc)arc.classList.remove("auto-scroll");}
   arcShell.addEventListener("mouseenter",stopAuto);
   arcShell.addEventListener("mouseleave",startAuto);
   arcShell.addEventListener("focusin",stopAuto);
