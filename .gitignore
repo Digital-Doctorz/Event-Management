@@ -1,0 +1,8 @@
+node_modules/
+data/enquiries.json
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example

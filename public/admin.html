@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trivaan — Enquiries (Local)</title>
+  <style>
+    :root{--bg:#0D0912;--surface:#1B1322;--line:rgba(255,255,255,.1);--text:#F5EEF3;--muted:#BCA9B8;--pink:#E8305E;--amber:#FFAF2E;--ok:#3ECF8E;}
+    *{box-sizing:border-box} body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:linear-gradient(180deg,#140E1B,#0D0912);color:var(--text);padding:28px;}
+    .wrap{max-width:1200px;margin:0 auto}
+    h1{margin:0 0 6px;font-size:28px} .sub{color:var(--muted);margin:0 0 20px}
+    .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+    button,a.btn{background:#fff;color:#7C1F3A;border:none;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none}
+    button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .stat{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--muted)}
+    .stat b{color:var(--text)}
+    .grid{display:grid;gap:14px}
+    .card{background:rgba(27,19,34,.9);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+    .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+    .id{font-weight:800;color:var(--amber);letter-spacing:.04em}
+    .time{color:var(--muted);font-size:13px}
+    .name{font-size:20px;font-weight:700;margin:0 0 4px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .pill{padding:5px 10px;border-radius:999px;background:rgba(232,48,94,.12);border:1px solid rgba(232,48,94,.25);font-size:12px;color:#ffd7e3}
+    .pill.ok{background:rgba(62,207,142,.1);border-color:rgba(62,207,142,.25);color:#c9f5e2}
+    .row{color:var(--muted);margin:4px 0;line-height:1.6}
+    .row b{color:var(--text)}
+    .msg{margin-top:10px;padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;white-space:pre-wrap}
+    .empty{padding:40px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+    .err{color:#ffb3b3}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Enquiry Submissions</h1>
+    <p class="sub">Local admin view for quote requests saved by the Trivaan landing page.</p>
+    <div class="bar">
+      <a class="btn" href="/">← Back to site</a>
+      <button id="refresh" class="ghost">Refresh</button>
+      <span class="stat">Total: <b id="count">0</b></span>
+      <span class="stat">Source: <b>/api/enquiries</b></span>
+    </div>
+    <div id="status" class="sub"></div>
+    <div id="list" class="grid"></div>
+  </div>
+  <script>
+    const listEl = document.getElementById('list');
+    const statusEl = document.getElementById('status');
+    const countEl = document.getElementById('count');
+    function esc(s){return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+    function fmtDate(s){ try { return new Date(s).toLocaleString(); } catch { return s || ''; } }
+    async function load(){
+      statusEl.textContent = 'Loading…';
+      statusEl.className = 'sub';
+      try {
+        const res = await fetch('/api/enquiries');
+        const data = await res.json();
+        const items = Array.isArray(data.enquiries) ? data.enquiries : [];
+        countEl.textContent = data.count ?? items.length;
+        statusEl.textContent = items.length ? '' : 'No enquiries yet. Submit the quote form on the landing page to see entries here.';
+        if (!items.length) { listEl.innerHTML = '<div class="empty">No enquiries yet.</div>'; return; }
+        listEl.innerHTML = items.map(e => `
+          <article class="card">
+            <div class="top">
+              <div>
+                <p class="name">${esc(e.name || 'Unnamed')}</p>
+                <div class="id">${esc(e.id || '')}</div>
+              </div>
+              <div class="time">${esc(fmtDate(e.receivedAt))}</div>
+            </div>
+            <div class="meta">
+              <span class="pill">${esc(e.type || 'event')}</span>
+              <span class="pill ok">${esc(e.status || 'new')}</span>
+              ${e.budget ? `<span class="pill">Budget: ${esc(e.budget)}</span>` : ''}
+            </div>
+            <div class="row"><b>Phone:</b> ${esc(e.phone || '')}</div>
+            <div class="row"><b>Email:</b> ${esc(e.email || '—')}</div>
+            <div class="row"><b>Date:</b> ${esc(e.date || '—')} &nbsp; <b>Guests:</b> ${esc(e.guests || '—')} &nbsp; <b>City:</b> ${esc(e.city || '—')}</div>
+            ${e.message ? `<div class="msg">${esc(e.message)}</div>` : ''}
+          </article>
+        `).join('');
+      } catch (err) {
+        statusEl.textContent = 'Could not load enquiries. Make sure the server is running (npm run dev).';
+        statusEl.className = 'sub err';
+        listEl.innerHTML = '';
+      }
+    }
+    document.getElementById('refresh').addEventListener('click', load);
+    load();
+  </script>
+</body>
+</html>
