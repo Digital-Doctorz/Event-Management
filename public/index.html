@@ -3188,7 +3188,7 @@
       background: linear-gradient(135deg, #D2245C 0%, #A3123F 58%, #8E2242 100%);
       position: relative;
       overflow: hidden;
-      padding: var(--sp-5) 0 var(--sp-6)
+      padding: var(--sp-4) 0 0
     }
 
     #contacts::before {
@@ -3238,7 +3238,7 @@
     .foot-grid .fpara {
       font-size: 13px;
       color: rgba(255, 255, 255, .86);
-      margin: 14px 0 24px;
+      margin: 12px 0 18px;
       max-width: 310px;
       line-height: 1.7
     }
@@ -3250,7 +3250,7 @@
       padding: 9px 16px;
       text-align: center;
       line-height: 1.15;
-      margin-bottom: 22px
+      margin-bottom: 16px
     }
 
     .foot-badge b {
@@ -3307,9 +3307,9 @@
 
     .foot-bottom {
       position: relative;
-      margin-top: 60px;
+      margin-top: var(--sp-4);
       background: rgba(0, 0, 0, .24);
-      padding: 18px 0
+      padding: 12px 0
     }
 
     .foot-bottom .container {
@@ -3340,38 +3340,31 @@
       color: rgba(255, 255, 255, .8)
     }
 
-    /* --- Animated brand wordmark — footer bottom (hover/reveal, vanilla SVG) --- */
-    .brand-word {
-      display: inline-block;
-      position: relative
+    /* --- Powered & Built by — slim credit strip --- */
+    .credit-strip {
+      position: relative;
+      text-align: center;
+      padding: 10px var(--gut) 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, .75);
+      background: rgba(0, 0, 0, .34);
+      border-top: 1px solid rgba(255, 255, 255, .12)
     }
 
-    .brand-svg {
-      display: block;
-      width: clamp(240px, 38vw, 520px);
-      height: auto;
-      max-width: 100%;
-      transition: transform .35s cubic-bezier(.2, .8, .2, 1);
-      will-change: transform
+    .credit-strip a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color .2s
     }
 
-    .brand-word:hover .brand-svg {
-      transform: scale(1.025)
+    .credit-strip a:hover {
+      color: var(--amber)
     }
 
-    .brand-svg text {
-      font-family: var(--serif);
-      font-weight: 900
-    }
-
-    @media(max-width:640px) {
-      .fb-brand {
-        gap: 12px
-      }
-
-      .brand-svg {
-        width: clamp(200px, 80vw, 420px)
-      }
+    .credit-strip .credit-phone {
+      white-space: nowrap
     }
 
     .foot-social {
@@ -5474,38 +5467,6 @@
             <rect x="102.9" y="71" width="5.6" height="2.6" rx="1.3" fill="#8E2242" />
             <rect x="14" y="117" width="172" height="7" rx="3.5" fill="#FFAF2E" />
           </svg>
-          <span class="brand-word rv" style="--d:.3s">
-            <svg class="brand-svg" viewBox="0 0 760 116" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#FFFFFF" />
-                  <stop offset="38%" stop-color="#FFAF2E" />
-                  <stop offset="72%" stop-color="#FF4D7E" />
-                  <stop offset="100%" stop-color="#FFC96E" />
-                </linearGradient>
-                <mask id="brandMask" x="0" y="0" width="760" height="116" maskUnits="userSpaceOnUse">
-                  <rect width="760" height="116" fill="#000" />
-                  <circle class="reveal-eye" cx="380" cy="58" r="100" fill="#fff" />
-                </mask>
-              </defs>
-              <g fill="rgba(255,255,255,.16)">
-                <rect x="145" y="12" width="470" height="3" rx="1.5" />
-                <text class="brand-dim" text-anchor="middle" x="380" y="62" font-size="48"
-                  letter-spacing="7">TRIVAAN</text>
-                <rect x="145" y="74" width="470" height="3" rx="1.5" />
-                <text text-anchor="middle" x="380" y="100" font-family="'Segoe UI',system-ui,Arial,sans-serif"
-                  font-size="14" font-weight="800" letter-spacing="10">ENTERTAINMENT</text>
-              </g>
-              <g mask="url(#brandMask)">
-                <rect x="145" y="12" width="470" height="3" rx="1.5" fill="url(#brandGrad)" />
-                <text class="brand-bright" text-anchor="middle" x="380" y="62" font-size="48" letter-spacing="7"
-                  fill="#fff">TRIVAAN</text>
-                <rect x="145" y="74" width="470" height="3" rx="1.5" fill="url(#brandGrad)" />
-                <text text-anchor="middle" x="380" y="100" font-family="'Segoe UI',system-ui,Arial,sans-serif"
-                  font-size="14" font-weight="800" letter-spacing="10" fill="#FFC96E">ENTERTAINMENT</text>
-              </g>
-            </svg>
-          </span>
           <span class="fb-copy" data-i18n="copyright">© 2026 Trivaan Entertainment. All rights reserved.</span>
         </span>
         <div class="foot-social">
@@ -5531,6 +5492,9 @@
             <path d="M12 19V5M6 11l6-6 6 6" />
           </svg></a>
       </div>
+    </div>
+    <div class="credit-strip">Powered &amp; Built by: <a href="mailto:digitaldoctors.sales@gmail.com">Digital
+        Doctors</a> · Help us build your business. <a class="credit-phone" href="tel:+919555955595">+91-9555-9555-95</a>
     </div>
   </footer>
 
@@ -6712,32 +6676,6 @@
         }
       });
       confettiObs.observe(document.body, { childList: true, subtree: true });
-
-      // Footer brand wordmark: cursor-following hover reveal (ports the motion hover effect to vanilla SVG/CSS)
-      (function brandReveal() {
-        const svg = $('.brand-svg');
-        const eye = svg ? svg.querySelector('.reveal-eye') : null;
-        if (!svg || !eye) return;
-        function place(x, y, r) {
-          eye.setAttribute('cx', String(Math.max(0, Math.min(760, Math.round(x)))));
-          eye.setAttribute('cy', String(Math.max(0, Math.min(116, Math.round(y)))));
-          eye.setAttribute('r', String(Math.round(r)));
-        }
-        function center() {
-          place(380, 58, 120);
-        }
-        let active = false;
-        svg.addEventListener('mouseenter', () => { active = true; center(); });
-        svg.addEventListener('mousemove', (e) => {
-          if (!active) return;
-          const b = svg.getBoundingClientRect();
-          const sx = b.width ? ((e.clientX - b.left) / b.width) * 760 : 380;
-          const sy = b.height ? ((e.clientY - b.top) / b.height) * 116 : 58;
-          place(sx, sy, 260);
-        });
-        svg.addEventListener('mouseleave', () => { active = false; center(); });
-        if (reduced) { place(380, 58, 760); } else { center(); }
-      })();
     })();
 
   </script>
