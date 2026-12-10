@@ -54,7 +54,8 @@
       statusEl.textContent = 'Loading…';
       statusEl.className = 'sub';
       try {
-        const res = await fetch('/api/enquiries');
+        const key = new URLSearchParams(location.search).get('key') || sessionStorage.getItem('tv_admin_key') || '';
+        const res = await fetch('/api/enquiries' + (key ? ('?key=' + encodeURIComponent(key)) : ''));
         const data = await res.json();
         const items = Array.isArray(data.enquiries) ? data.enquiries : [];
         countEl.textContent = data.count ?? items.length;
