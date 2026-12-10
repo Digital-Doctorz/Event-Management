@@ -181,6 +181,20 @@
       position: relative
     }
 
+    /* Extra breathing room for key sections */
+    #events.sec {
+      padding-top: var(--sp-6);
+      padding-bottom: calc(var(--sp-6) + 20px)
+    }
+
+    #services.sec {
+      padding-bottom: calc(var(--sp-6) + 20px)
+    }
+
+    #about.sec {
+      padding-bottom: calc(var(--sp-6) + 20px)
+    }
+
     .sec::before {
       content: "";
       position: absolute;
@@ -353,11 +367,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 10px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 14.5px;
       letter-spacing: .04em;
-      padding: 14px 30px;
+      padding: 16px 34px;
       border-radius: 999px;
       transition: transform .22s, box-shadow .22s, filter .22s, background .22s;
       white-space: nowrap
@@ -403,8 +417,8 @@
     }
 
     .btn-sm {
-      padding: 9px 20px;
-      font-size: 12.5px
+      padding: 11px 24px;
+      font-size: 13px
     }
 
     .icon-btn {
@@ -628,8 +642,8 @@
     }
 
     .nav-cta {
-      padding: 10px 20px;
-      font-size: 12.5px
+      padding: 12px 24px;
+      font-size: 13px
     }
 
     #scrollProgress {
@@ -905,7 +919,7 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      padding: 130px 24px 90px;
+      padding: 140px 24px 100px;
       max-width: 940px;
       will-change: transform, opacity
     }
@@ -942,7 +956,7 @@
       font-size: clamp(38px, 6.8vw, 76px);
       line-height: 1.06;
       font-weight: 450;
-      margin: 24px 0 16px;
+      margin: 28px 0 20px;
       color: #fff;
       text-shadow: 0 0 2px rgba(255, 255, 255, .9), 0 0 16px rgba(255, 255, 255, .45), 0 0 32px rgba(255, 77, 126, .7), 0 0 64px rgba(232, 48, 94, .55), 0 0 100px rgba(139, 92, 246, .45), 0 10px 50px rgba(0, 0, 0, .6);
       letter-spacing: -.015em
@@ -979,7 +993,8 @@
       letter-spacing: .14em;
       text-transform: uppercase;
       font-weight: 600;
-      text-shadow: 0 0 16px rgba(255, 255, 255, .22)
+      text-shadow: 0 0 16px rgba(255, 255, 255, .22);
+      margin-bottom: 4px
     }
 
     .hero-meta em {
@@ -990,10 +1005,11 @@
 
     .hero-ctas {
       display: flex;
-      gap: 14px;
+      gap: 20px;
       justify-content: center;
       align-items: center;
-      flex-wrap: wrap
+      flex-wrap: wrap;
+      margin-top: 8px
     }
 
     #hero .btn-pink {
@@ -1008,23 +1024,29 @@
     .hero-reel {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-size: 13px;
+      gap: 12px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text);
-      padding: 12px 6px;
+      padding: 16px 12px;
       transition: .2s;
-      text-shadow: 0 0 12px rgba(255, 255, 255, .2)
+      text-shadow: 0 0 12px rgba(255, 255, 255, .2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--line2)
     }
 
     .hero-reel:hover {
       color: #FFE1EA;
-      text-shadow: 0 0 14px rgba(255, 77, 126, .8)
+      text-shadow: 0 0 14px rgba(255, 77, 126, .8);
+      background: rgba(232, 48, 94, .1);
+      border-color: rgba(255, 77, 126, .5);
+      transform: translateY(-2px)
     }
 
     .hero-reel .pr {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1px solid rgba(255, 77, 126, .55);
       display: flex;
@@ -1032,17 +1054,19 @@
       justify-content: center;
       color: var(--pink-hot);
       box-shadow: 0 0 16px rgba(255, 77, 126, .35), inset 0 0 12px rgba(255, 77, 126, .2);
-      transition: .25s
+      transition: .25s;
+      background: rgba(255, 77, 126, .08)
     }
 
     .hero-reel:hover .pr {
       box-shadow: 0 0 26px rgba(255, 77, 126, .65), inset 0 0 14px rgba(255, 77, 126, .3);
-      border-color: var(--pink-hot)
+      border-color: var(--pink-hot);
+      background: rgba(255, 77, 126, .15)
     }
 
     .hero-reel svg {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       margin-left: 2px
     }
 
@@ -1059,7 +1083,7 @@
 
     /* Elegant Google Review pill — centered below CTAs, fully responsive */
     .hero-trust {
-      margin-top: 20px;
+      margin-top: 32px;
       display: flex;
       justify-content: center;
       animation: ent .9s cubic-bezier(.2, .7, .2, 1) .8s both
@@ -1068,33 +1092,34 @@
     .trust-summary {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 18px;
+      gap: 12px;
+      padding: 12px 24px;
       background: var(--card-bg, #111218);
       border: 1px solid var(--line);
       border-radius: 100px;
-      font-size: clamp(11px, 2vw, 12px);
-      letter-spacing: .02em
+      font-size: clamp(11.5px, 2vw, 13px);
+      letter-spacing: .02em;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, .3), 0 0 0 1px rgba(255, 255, 255, .05) inset
     }
 
     .trust-icon {
       flex-shrink: 0;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 6px;
       display: grid;
       place-items: center;
       background: #4285F4;
       color: #fff;
       font-weight: 900;
-      font-size: 9px
+      font-size: 9.5px
     }
 
     .trust-stars {
       display: flex;
-      gap: 1px;
+      gap: 2px;
       color: #FBBC05;
-      font-size: clamp(12px, 2.2vw, 14px);
+      font-size: clamp(12.5px, 2.2vw, 15px);
       line-height: 1
     }
 
@@ -1109,14 +1134,25 @@
     }
 
     /* Responsive breakpoints */
+    @media (max-width:960px) {
+      .hero-trust {
+        margin-top: 28px
+      }
+      
+      .trust-summary {
+        gap: 10px;
+        padding: 10px 20px
+      }
+    }
+
     @media (max-width:640px) {
       .hero-trust {
-        margin-top: 16px
+        margin-top: 24px
       }
 
       .trust-summary {
         gap: 8px;
-        padding: 8px 14px
+        padding: 10px 16px
       }
     }
 
@@ -1124,28 +1160,28 @@
       .trust-summary {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 6px;
-        padding: 8px 12px;
+        gap: 8px;
+        padding: 10px 14px;
         border-radius: 14px;
         font-size: 11px
       }
 
       .trust-icon {
-        width: 16px;
-        height: 16px;
-        font-size: 8px
+        width: 18px;
+        height: 18px;
+        font-size: 9px
       }
 
       .trust-label {
         order: 3;
         width: 100%;
         text-align: center;
-        padding-top: 4px
+        padding-top: 6px
       }
 
       .trust-stars {
         gap: 0;
-        font-size: 12px
+        font-size: 13px
       }
 
       #hero h1 {
@@ -1481,7 +1517,7 @@
       grid-template-columns: 1fr auto;
       align-items: end;
       gap: var(--sp-4);
-      margin-bottom: var(--sp-4)
+      margin-bottom: var(--sp-5)
     }
 
     .split-head .lead {
@@ -1609,54 +1645,59 @@
     .tabs {
       display: flex;
       justify-content: center;
-      gap: clamp(20px, 6vw, 64px);
-      border-bottom: 1px solid var(--line);
-      margin-bottom: var(--sp-3);
+      gap: clamp(16px, 3vw, 48px);
+      border-bottom: 2px solid var(--line);
+      margin-bottom: var(--sp-5);
       flex-wrap: wrap;
-      position: relative
+      position: relative;
+      padding: 0 12px 6px
     }
 
     .tabs::before {
       content: "";
       position: absolute;
-      bottom: -1px;
+      bottom: -2px;
       left: 0;
       right: 0;
-      height: 1px;
+      height: 2px;
       background: var(--line);
       z-index: 1
     }
 
     .tab {
-      padding: 8px 4px 16px;
+      padding: 16px 24px 20px;
       text-align: center;
       position: relative;
       transition: all .35s cubic-bezier(.2, .8, .2, 1);
       cursor: pointer;
       z-index: 2;
       background: transparent;
-      border: none
+      border: none;
+      border-radius: 16px 16px 0 0;
+      min-width: 130px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15)
     }
 
     .tab b {
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 600;
       display: block;
       font-family: var(--serif);
       color: var(--muted);
       transition: all .35s cubic-bezier(.2, .8, .2, 1);
       transform: translateY(0);
-      letter-spacing: -.01em
+      letter-spacing: -.01em;
+      line-height: 1.3
     }
 
     .tab span {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: .22em;
+      letter-spacing: .2em;
       text-transform: uppercase;
       color: var(--faint);
       display: block;
-      margin-top: 6px;
+      margin-top: 10px;
       transition: all .35s cubic-bezier(.2, .8, .2, 1);
       opacity: .7
     }
@@ -1664,15 +1705,15 @@
     .tab::after {
       content: "";
       position: absolute;
-      left: 50%;
-      right: 50%;
-      bottom: -1px;
+      left: 20px;
+      right: 20px;
+      bottom: -2px;
       height: 3px;
       background: linear-gradient(90deg, var(--pink-hot), var(--amber));
       border-radius: 3px 3px 0 0;
       transition: all .4s cubic-bezier(.2, .8, .2, 1);
-      transform: translateX(-50%) scaleX(0);
-      box-shadow: 0 0 12px rgba(232, 48, 94, .6), 0 0 24px rgba(255, 175, 46, .4);
+      transform: scaleX(0);
+      box-shadow: 0 0 16px rgba(232, 48, 94, .7), 0 0 32px rgba(255, 175, 46, .5);
       z-index: 3
     }
 
@@ -1680,20 +1721,20 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(232, 48, 94, .08), transparent);
-      border-radius: 8px 8px 0 0;
+      background: linear-gradient(180deg, rgba(232, 48, 94, .1), transparent 60%);
+      border-radius: 16px 16px 0 0;
       opacity: 0;
       transition: opacity .35s cubic-bezier(.2, .8, .2, 1);
       z-index: -1
     }
 
     .tab:hover {
-      transform: translateY(-2px)
+      transform: translateY(-4px)
     }
 
     .tab:hover b {
       color: #fff;
-      transform: translateY(-1px)
+      transform: translateY(-2px)
     }
 
     .tab:hover span {
@@ -1707,8 +1748,8 @@
 
     .tab.active b {
       color: #fff;
-      transform: translateY(-1px);
-      text-shadow: 0 0 20px rgba(255, 77, 126, .5), 0 0 40px rgba(232, 48, 94, .3)
+      transform: translateY(-2px);
+      text-shadow: 0 0 24px rgba(255, 77, 126, .6), 0 0 48px rgba(232, 48, 94, .4)
     }
 
     .tab.active span {
@@ -1718,38 +1759,151 @@
     }
 
     .tab.active::after {
-      left: 0;
-      right: 0;
-      transform: translateX(0) scaleX(1)
+      left: 20px;
+      right: 20px;
+      transform: scaleX(1)
     }
 
     .tab.active::before {
       opacity: 1
     }
 
+    /* Responsive tabs */
+    @media (max-width:960px) {
+      .tabs {
+        gap: clamp(12px, 2.5vw, 32px);
+        padding: 0 8px 4px;
+        margin-bottom: var(--sp-4)
+      }
+      
+      .tab {
+        padding: 14px 20px 18px;
+        min-width: 110px;
+        border-radius: 14px 14px 0 0
+      }
+      
+      .tab::after {
+        left: 16px;
+        right: 16px
+      }
+      
+      .tab.active::after {
+        left: 16px;
+        right: 16px
+      }
+    }
+
+    @media (max-width:640px) {
+      .tabs {
+        gap: clamp(8px, 2vw, 20px);
+        padding: 0 4px 4px;
+        margin-bottom: var(--sp-3)
+      }
+      
+      .tab {
+        padding: 12px 16px 16px;
+        min-width: 90px;
+        border-radius: 12px 12px 0 0
+      }
+      
+      .tab b {
+        font-size: 17px
+      }
+      
+      .tab span {
+        font-size: 10px;
+        margin-top: 8px
+      }
+      
+      .tab::after {
+        left: 12px;
+        right: 12px
+      }
+      
+      .tab.active::after {
+        left: 12px;
+        right: 12px
+      }
+    }
+
+    @media (max-width:400px) {
+      .tabs {
+        gap: 8px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 8px;
+        justify-content: flex-start
+      }
+      
+      .tabs::before {
+        width: max-content;
+        min-width: 100%
+      }
+      
+      .tab {
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+        min-width: 80px;
+        padding: 10px 14px 14px
+      }
+      
+      .tab b {
+        font-size: 16px
+      }
+    }
+
     .rows {
       display: flex;
       flex-direction: column;
-      gap: 12px
+      gap: 16px
     }
 
     .row {
       display: grid;
       grid-template-areas: "time thumb info venue";
-      grid-template-columns: 104px 152px 1fr 216px;
+      grid-template-columns: 110px 160px 1fr 230px;
       gap: var(--sp-3);
       align-items: center;
-      padding: 14px 20px;
-      border-radius: 14px;
+      padding: 18px 24px;
+      border-radius: 16px;
       background: rgba(27, 19, 34, .62);
       border: 1px solid var(--line);
-      transition: border-color .25s, transform .25s;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
       animation: rowIn .5s ease backwards
     }
 
     .row:hover {
       border-color: var(--line2);
-      transform: translateX(4px)
+      transform: translateX(6px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .3)
+    }
+
+    @media (max-width:960px) {
+      .row {
+        grid-template-columns: 96px 120px 1fr 180px;
+        gap: var(--sp-2);
+        padding: 16px 20px
+      }
+    }
+
+    @media (max-width:640px) {
+      .row {
+        grid-template-areas: "time thumb" "info info" "venue venue";
+        grid-template-columns: 80px 1fr;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 14px
+      }
+      
+      .r-venue {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 12px;
+        width: 100%;
+        grid-column: 1 / -1
+      }
     }
 
     @keyframes rowIn {
@@ -1882,7 +2036,7 @@
 
     .sched-cta {
       text-align: center;
-      margin-top: var(--sp-3)
+      margin-top: var(--sp-4)
     }
 
     /* packages */
@@ -2777,7 +2931,7 @@
       position: relative;
       overflow: hidden;
       background: linear-gradient(120deg, var(--maroon-deep), var(--maroon) 55%, var(--pink-deep));
-      padding: var(--sp-5) 0
+      padding: calc(var(--sp-5) + 16px) 0
     }
 
     .cta-band::before {
@@ -2813,7 +2967,7 @@
 
     .cta-actions {
       display: flex;
-      gap: 14px;
+      gap: 20px;
       align-items: center;
       flex-wrap: wrap
     }
@@ -5161,13 +5315,13 @@
               stroke-linecap="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg></button>
-          <button class="hero-reel" id="heroReel"><span class="pr"><svg viewBox="0 0 24 24" fill="currentColor">
+          <button class="hero-reel ent" style="animation-delay:.6s" id="heroReel"><span class="pr"><svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.6 0-2.1L8.8 3.8C8 3.3 7 3.9 7 4.8z" />
               </svg></span><span data-i18n="hero_reel">Watch our showreel</span></button>
         </div>
 
         <!-- Elegant Trust Pill — Google Reviews -->
-        <div class="hero-trust" role="region" aria-label="Google Reviews">
+        <div class="hero-trust ent" style="animation-delay:.7s" role="region" aria-label="Google Reviews">
           <span class="trust-summary">
             <span class="trust-icon">G</span>
             <span class="trust-stars"
