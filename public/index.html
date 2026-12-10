@@ -476,66 +476,32 @@
 
     .brand svg,
     .brand img {
-      height: 110px;
+      height: 140px;
       width: auto;
-      filter: drop-shadow(0 4px 12px rgba(232, 48, 94, .42)) drop-shadow(-2px 0 8px rgba(255, 175, 46, .25));
-      transition: filter .28s ease, transform .28s cubic-bezier(.2,.8,.2,1)
+      filter: drop-shadow(0 6px 16px rgba(232, 48, 94, .45)) drop-shadow(-3px 0 10px rgba(255, 175, 46, .3));
+      transition: filter .3s ease, transform .3s cubic-bezier(.2,.8,.2,1)
     }
 
     .brand-img {
       display: block;
-      height: 110px;
+      height: 140px;
       width: auto;
-      filter: drop-shadow(0 4px 14px rgba(232,48,94,.45)) drop-shadow(0 0 18px rgba(255,175,46,.35)) drop-shadow(0 2px 8px rgba(0,0,0,.5));
+      filter: drop-shadow(0 6px 18px rgba(232,48,94,.55)) drop-shadow(0 0 26px rgba(255,175,46,.5)) drop-shadow(0 3px 10px rgba(0,0,0,.6));
     }
     .brand-img:hover {
-      filter: drop-shadow(0 6px 20px rgba(255,175,46,.5)) drop-shadow(0 0 24px rgba(255,175,46,.45)) drop-shadow(0 4px 12px rgba(0,0,0,.55));
+      filter: drop-shadow(0 9px 28px rgba(255,175,46,.6)) drop-shadow(0 0 34px rgba(255,175,46,.55)) drop-shadow(0 6px 16px rgba(0,0,0,.65));
+      transform: scale(1.06);
     }
 
     @media (max-width: 768px) {
       .brand svg,
-      .brand img { height: 70px; }
-      .brand-img { height: 70px; }
+      .brand img { height: 95px; }
+      .brand-img { height: 95px; }
     }
     @media (max-width: 480px) {
       .brand svg,
-      .brand img { height: 55px; }
-      .brand-img { height: 55px; }
-    }
-
-    .brand-txt {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1
-    }
-
-    .brand-rule {
-      display: block;
-      width: 100%;
-      height: 2px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--maroon), var(--pink-hot) 50%, var(--maroon));
-      box-shadow: 0 0 8px rgba(255, 77, 126, .45)
-    }
-
-    .brand-txt b {
-      font-family: var(--serif);
-      font-size: 16.5px;
-      font-weight: 700;
-      letter-spacing: .17em;
-      color: #fff;
-      padding: 3.5px 2px 3px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px rgba(255, 255, 255, .2)
-    }
-
-    .brand-txt span {
-      font-size: 7.3px;
-      font-weight: 800;
-      letter-spacing: .39em;
-      color: var(--amber);
-      margin-top: 3.5px;
-      text-shadow: 0 0 10px rgba(255, 175, 46, .35)
+      .brand img { height: 75px; }
+      .brand-img { height: 75px; }
     }
 
     @keyframes brandFloat {
@@ -4640,19 +4606,8 @@
         grid-template-columns: 1fr
       }
 
-      .brand-txt b {
-        font-size: 14px;
-        letter-spacing: .14em
-      }
-
-      .brand svg {
-        height: 34px
-      }
-
-      .brand-txt span {
-        font-size: 6.6px;
-        letter-spacing: .32em
-      }
+      .brand svg,
+      .brand img { height: 90px; }
 
       .sr-card svg {
         height: 116px
@@ -5143,8 +5098,7 @@
     <div class="container">
       <a class="brand" href="#hero" aria-label="Trivaan Entertainment — home">
         <img src="/logo.png" alt="Trivaan Entertainment" class="brand-img" loading="lazy" width="260" height="226">
-        <span class="brand-txt"><i class="brand-rule" aria-hidden="true"></i><b>TRIVAAN</b><i class="brand-rule"
-            aria-hidden="true"></i><span>ENTERTAINMENT</span></span>
+
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="spy-link" href="#about" data-spy="about" data-i18n="nav_about">About Us</a>
