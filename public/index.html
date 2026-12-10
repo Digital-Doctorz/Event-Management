@@ -990,11 +990,34 @@
 
     .hero-ctas {
       display: flex;
-      gap: 20px;
+      gap: 16px;
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
       margin-top: 36px
+    }
+
+    /* Equal-height hero buttons: primary CTA + showreel pill */
+    .hero-ctas .btn,
+    .hero-ctas .hero-reel {
+      min-height: 58px;
+      border-radius: 999px
+    }
+
+    .hero-ctas .btn {
+      padding: 0 34px
+    }
+
+    .hero-ctas .hero-reel {
+      /* 42px icon + 7px top/bottom + 1px border = 58px, matching the primary CTA */
+      padding: 7px 26px 7px 7px;
+      gap: 12px
+    }
+
+    .hero-ctas .hero-reel .pr {
+      width: 42px;
+      height: 42px;
+      flex: none
     }
 
     #hero .btn-pink {
@@ -2154,8 +2177,9 @@
       cursor: pointer;
       text-shadow: 0 0 10px rgba(255, 77, 126, .55), 0 0 22px rgba(232, 48, 94, .35);
       transition: color .22s, text-shadow .22s, transform .22s;
-      animation: svcCtaBlink 1.4s ease-in-out infinite;
-      animation-delay: calc(var(--svc-i, 0) * .18s)
+      animation: svcCtaBlink 1.15s ease-in-out infinite;
+      animation-delay: calc(var(--svc-i, 0) * .18s);
+      will-change: opacity, color
     }
 
     .svc-link::after {
@@ -2168,7 +2192,7 @@
       border-radius: 2px;
       background: linear-gradient(90deg, var(--pink-hot), var(--amber));
       transform-origin: 0 50%;
-      animation: svcCtaLine 1.4s ease-in-out infinite;
+      animation: svcCtaLine 1.15s ease-in-out infinite;
       animation-delay: calc(var(--svc-i, 0) * .18s);
       pointer-events: none
     }
@@ -2177,13 +2201,13 @@
       0%, 100% {
         opacity: 1;
         color: var(--pink-hot);
-        text-shadow: 0 0 12px rgba(255, 77, 126, .65), 0 0 26px rgba(232, 48, 94, .4)
+        text-shadow: 0 0 12px rgba(255, 77, 126, .8), 0 0 28px rgba(232, 48, 94, .55)
       }
 
       50% {
-        opacity: .45;
+        opacity: .28;
         color: var(--amber);
-        text-shadow: 0 0 4px rgba(255, 175, 46, .3), 0 0 10px rgba(255, 175, 46, .18)
+        text-shadow: 0 0 3px rgba(255, 175, 46, .2), 0 0 8px rgba(255, 175, 46, .12)
       }
     }
 
@@ -2214,7 +2238,7 @@
       width: 14px;
       height: 14px;
       flex: 0 0 auto;
-      animation: svcCtaArrow 1.4s ease-in-out infinite;
+      animation: svcCtaArrow 1.15s ease-in-out infinite;
       animation-delay: calc(var(--svc-i, 0) * .18s)
     }
 
@@ -2229,7 +2253,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .svc-link,
+      /* Keep a gentle colour/opacity flash (no spatial motion) so the CTA still reads as live */
       .svc-link::after,
       .svc-link svg {
         animation: none !important
@@ -4662,8 +4686,10 @@
         width: 100%
       }
 
-      #hero .btn-pink {
-        width: fit-content
+      .hero-ctas .btn,
+      .hero-ctas .hero-reel {
+        width: fit-content;
+        max-width: 100%
       }
 
       /* roll-wrap responsive on small mobile */
@@ -5068,6 +5094,13 @@
       .btn-pink::after,
       .btn-white::after {
         display: none
+      }
+
+      /* Service "Get a quote" keeps a slow colour/opacity flash even in reduced-motion */
+      .svc-link {
+        animation: svcCtaBlink 2.2s ease-in-out infinite !important;
+        animation-delay: calc(var(--svc-i, 0) * .2s) !important;
+        animation-iteration-count: infinite !important
       }
     }
   </style>
@@ -6559,7 +6592,7 @@
     }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
     function observeRv(root) { $$(".rv", root).forEach(el => { if (reduced || !("IntersectionObserver" in window)) { el.classList.add("in"); } else { rvObs.observe(el); } }); }
     // Safety net: never leave .rv content hidden — reveal anything still pending after short delays / on load.
-    function revealStuckRv() { $$(".rv:not(.in)").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 1.15 && r.bottom > -80) { el.classList.add("in"); if (el.classList.contains("pkg-slot")) countPrice(el); } }); }
+    function revealStuckRv() { $$(".rv:not(.in)").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 1.15) { el.classList.add("in"); if (el.classList.contains("pkg-slot")) countPrice(el); } }); }
     addEventListener("scroll", () => { clearTimeout(window.__rvT); window.__rvT = setTimeout(revealStuckRv, 120); }, { passive: true });
     addEventListener("load", () => setTimeout(revealStuckRv, 400));
     setTimeout(revealStuckRv, 1200); setTimeout(revealStuckRv, 3000);
@@ -6674,7 +6707,7 @@
       function revealStuckFx() {
         document.querySelectorAll('.fx-reveal:not(.fx-in)').forEach((el) => {
           const r = el.getBoundingClientRect();
-          if (r.top < innerHeight * 1.15 && r.bottom > -80) el.classList.add('fx-in');
+          if (r.top < innerHeight * 1.15) el.classList.add('fx-in');
         });
       }
       setTimeout(revealStuckFx, 900); setTimeout(revealStuckFx, 2200);
