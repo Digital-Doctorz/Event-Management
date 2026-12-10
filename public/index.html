@@ -469,39 +469,39 @@
       transition: transform .28s cubic-bezier(.2, .8, .2, 1)
     }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex: none;
+      animation: brandFloat 4.2s ease-in-out infinite;
+      transition: transform .28s cubic-bezier(.2, .8, .2, 1)
+    }
     .brand:hover {
       transform: translateY(-2px) scale(1.02);
-      filter: drop-shadow(0 6px 20px rgba(255, 175, 46, .32)) drop-shadow(0 4px 16px rgba(232, 48, 94, .45))
+      filter: drop-shadow(0 6px 20px rgba(255, 175, 46, .35)) drop-shadow(0 4px 16px rgba(232, 48, 94, .45))
     }
 
-    .brand svg,
-    .brand img {
-      height: 140px;
+    .brand img,
+    .brand svg {
+      height: 110px;
       width: auto;
-      filter: drop-shadow(0 6px 16px rgba(232, 48, 94, .45)) drop-shadow(-3px 0 10px rgba(255, 175, 46, .3));
-      transition: filter .3s ease, transform .3s cubic-bezier(.2,.8,.2,1)
-    }
-
-    .brand-img {
       display: block;
-      height: 140px;
-      width: auto;
-      filter: drop-shadow(0 6px 18px rgba(232,48,94,.55)) drop-shadow(0 0 26px rgba(255,175,46,.5)) drop-shadow(0 3px 10px rgba(0,0,0,.6));
+      filter: drop-shadow(0 6px 16px rgba(232, 48, 94, .48)) drop-shadow(0 0 22px rgba(255, 175, 46, .5)) drop-shadow(0 3px 10px rgba(0, 0, 0, .55));
+      transition: filter .3s ease, transform .3s cubic-bezier(.2, .8, .2, 1)
     }
-    .brand-img:hover {
-      filter: drop-shadow(0 9px 28px rgba(255,175,46,.6)) drop-shadow(0 0 34px rgba(255,175,46,.55)) drop-shadow(0 6px 16px rgba(0,0,0,.65));
-      transform: scale(1.06);
+    .brand img:hover {
+      filter: drop-shadow(0 8px 22px rgba(255, 175, 46, .6)) drop-shadow(0 0 30px rgba(255, 175, 46, .55)) drop-shadow(0 5px 14px rgba(0, 0, 0, .6));
+      transform: scale(1.04)
     }
 
     @media (max-width: 768px) {
-      .brand svg,
-      .brand img { height: 95px; }
-      .brand-img { height: 95px; }
+      .brand img,
+      .brand svg { height: 75px; }
     }
     @media (max-width: 480px) {
-      .brand svg,
-      .brand img { height: 75px; }
-      .brand-img { height: 75px; }
+      .brand img,
+      .brand svg { height: 55px; }
     }
 
     @keyframes brandFloat {
@@ -4607,7 +4607,7 @@
       }
 
       .brand svg,
-      .brand img { height: 90px; }
+      .brand img { height: 70px; }
 
       .sr-card svg {
         height: 116px
@@ -5097,8 +5097,7 @@
   <header id="topnav">
     <div class="container">
       <a class="brand" href="#hero" aria-label="Trivaan Entertainment — home">
-        <img src="/logo.png" alt="Trivaan Entertainment" class="brand-img" loading="lazy" width="260" height="226">
-
+        <img src="/logo.png" alt="Trivaan Entertainment" loading="lazy" width="260" height="226">
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="spy-link" href="#about" data-spy="about" data-i18n="nav_about">About Us</a>
