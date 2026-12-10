@@ -949,17 +949,19 @@
     }
 
     #hero h1 .roll-wrap {
-      display: grid;
+      display: inline-grid;
       grid-template-areas: "roll";
       align-items: center;
       justify-items: center;
       gap: 0;
+      vertical-align: bottom;
       background: transparent !important;
       box-shadow: none !important;
-      border: none !important
+      border: none !important;
+      min-width: 0;
     }
 
-    /* Rolling words — pure white with glow, perfectly centered via grid stack */
+    /* Rolling words — pure white with glow, perfectly centered via inline grid stack */
     #hero h1 .roll-item {
       grid-area: roll;
       white-space: nowrap;
@@ -1261,6 +1263,19 @@
       .trust-stars {
         gap: 0;
         font-size: 12px
+      }
+
+      #hero h1 {
+        font-size: clamp(28px, 10vw, 40px);
+      }
+
+      #hero h1 .roll-wrap {
+        display: inline-grid;
+        min-width: 0;
+      }
+
+      #hero h1 .roll-item {
+        font-size: inherit;
       }
     }
 
@@ -4407,6 +4422,11 @@
         font-size: clamp(34px, 10vw, 56px)
       }
 
+      #hero h1 .roll-wrap {
+        display: inline-grid;
+        min-width: 0;
+      }
+
       .row {
         grid-template-areas: "time thumb" "info info" "venue venue";
         grid-template-columns: 78px 1fr;
@@ -5130,9 +5150,8 @@
           </svg>
           <span data-i18n="hero_eyebrow">Trivaan Entertainment · Event Management</span>
         </div>
-        <h1 class="ent" style="animation-delay:.25s" data-i18n="hero_title">We Design &amp;
-          Produce<br>Unforgettable<br><span class="roll-wrap" id="heroRollWrap"><span
-              class="roll-item roll-active">Events</span></span></h1>
+        <h1 class="ent" style="animation-delay:.25s" data-i18n="hero_title">We Make Events <span
+              class="roll-wrap" id="heroRollWrap"><span class="roll-item roll-active">UNFORGETTABLE</span></span></h1>
         <p class="hero-meta ent" style="animation-delay:.4s" data-i18n="hero_meta">Concerts · Weddings · Corporate ·
           Cultural Festivals — <em>Kolkata &amp; beyond</em></p>
         <p class="cd-title ent" style="animation-delay:.5s" data-i18n="cd_title">Counting down to our next flagship
@@ -5558,7 +5577,7 @@
     const I18N = {
       en: {
         nav_about: "About Us", nav_services: "Services", nav_events: "Events", nav_packages: "Packages", nav_gallery: "Gallery", nav_contacts: "Contact", nav_cta: "Get a Quote",
-        hero_eyebrow: "Trivaan Entertainment · Kolkata Event Management", hero_title: "We Design &amp; Produce<br>Unforgettable<br><span class='roll-wrap' id='heroRollWrap'><span class='roll-item roll-active'>Events</span></span>",
+        hero_eyebrow: "Trivaan Entertainment · Kolkata Event Management", hero_title: "We Make Events <span class='roll-wrap' id='heroRollWrap'><span class='roll-item roll-active'>UNFORGETTABLE</span></span>",
         hero_meta: "Concerts · Weddings · Corporate · Cultural Festivals — <em>Kolkata &amp; Eastern India</em>",
         cd_title: "Our next flagship production", cd_days: "Days", cd_hours: "Hours", cd_min: "Minutes", cd_sec: "Seconds",
         cd_event: "<b>Trivaan Utsav '27</b> · 23–25 April · Eco Park Grounds, Kolkata", live_now: "WE ARE LIVE!",
@@ -5595,7 +5614,7 @@
       },
       bn: {
         nav_about: "আমাদের কথা", nav_services: "সেবা", nav_events: "ইভেন্ট", nav_packages: "প্যাকেজ", nav_gallery: "গ্যালারি", nav_contacts: "যোগাযোগ", nav_cta: "কোটেশন নিন",
-        hero_eyebrow: "ত্রিভান এন্টারটেইনমেন্ট · ইভেন্ট ম্যানেজমেন্ট", hero_title: "আমরা ডিজাইন ও প্রযোজনা করি<br>অবিস্মরণীয়<br><span class='roll-wrap' id='heroRollWrap'><span class='roll-item roll-active'>ইবেন্ট</span></span>",
+        hero_eyebrow: "ত্রিভান এন্টারটেইনমেন্ট · ইভেন্ট ম্যানেজমেন্ট", hero_title: "আমরা ইভেন্ট বানাই <span class='roll-wrap' id='heroRollWrap'><span class='roll-item roll-active'>অবিস্মরণীয়</span></span>",
         hero_meta: "কনসার্ট · বিয়ে · কর্পোরেট · সাংস্কৃতিক উৎসব — <em>কলকাতা ও তার বাইরে</em>",
         cd_title: "আমাদের পরবর্তী ফ্ল্যাগশিপ প্রযোজনার কাউন্টডাউন", cd_days: "দিন", cd_hours: "ঘণ্টা", cd_min: "মিনিট", cd_sec: "সেকেন্ড",
         cd_event: "<b>ত্রিভান উৎসব '27</b> · 23–25 এপ্রিল · ইকো পার্ক, কলকাতা", live_now: "আমরা লাইভ!",
@@ -6126,7 +6145,7 @@
 
     /* ============ hero rolling word ============ */
     let heroRollInterval = null;
-    const ROLL_WORDS = { en: ["Events", "Occasions", "Celebrations", "Experiences"], bn: ["ইবেন্ট", "অনুষ্ঠান", "উৎসব", "অভিজ্ঞতা"] };
+    const ROLL_WORDS = { en: ["UNFORGETTABLE", "EXTRAORDINARY", "SPECTACULAR", "LEGENDARY", "MAGICAL", "ICONIC", "BREATHTAKING"], bn: ["অবিস্মরণীয়", "অসাধারণ", "বিস্ময়কর", "লেজেন্ডারি", "জাদুকরী", "আইকনিক", "শ্বাসরোধক"] };
     function heroRoll() {
       const words = ROLL_WORDS[lang] || ROLL_WORDS.en;
       const h1 = $("h1[data-i18n='hero_title']");
