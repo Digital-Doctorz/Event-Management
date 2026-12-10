@@ -35,8 +35,8 @@
       --faint: #93808F;
       --serif: Georgia, 'Times New Roman', 'Noto Serif Bengali', 'Bangla MN', 'Nirmala UI', serif;
       --sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, 'Noto Sans Bengali', 'Bangla MN', 'Nirmala UI', 'Vrinda', sans-serif;
-      --nav-h: 72px;
-      --nav-h-mobile: 58px;
+      --nav-h: 112px;
+      --nav-h-mobile: 74px;
       --gut: 24px;
       --rad: 16px;
       --shadow-pink: 0 10px 34px rgba(232, 48, 94, .35);
@@ -485,14 +485,13 @@
 
     .brand img,
     .brand svg {
-      /* fluid desktop logo: never taller than the nav bar minus safe padding */
-      height: calc(var(--nav-h) - 22px);
-      max-height: calc(var(--nav-h) - 22px);
+      /* Previous desktop size (90px). Nav bar is 112px so 11px safe space stays above/below — never cut off at the top. */
+      height: 90px;
       width: auto;
-      max-width: min(220px, 38vw);
+      max-width: 260px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 3px 8px rgba(232, 48, 94, .28)) drop-shadow(0 0 10px rgba(255, 175, 46, .28)) drop-shadow(0 1px 4px rgba(0, 0, 0, .35));
+      filter: drop-shadow(0 4px 10px rgba(232, 48, 94, .3)) drop-shadow(0 0 14px rgba(255, 175, 46, .3)) drop-shadow(0 1px 4px rgba(0, 0, 0, .35));
       transition: filter .3s ease, transform .3s cubic-bezier(.2, .8, .2, 1)
     }
 
@@ -502,59 +501,41 @@
 
     .brand img:hover,
     .brand:hover img {
-      filter: drop-shadow(0 5px 12px rgba(255, 175, 46, .38)) drop-shadow(0 0 16px rgba(255, 175, 46, .32)) drop-shadow(0 2px 6px rgba(0, 0, 0, .4));
+      filter: drop-shadow(0 6px 16px rgba(255, 175, 46, .4)) drop-shadow(0 0 22px rgba(255, 175, 46, .35)) drop-shadow(0 3px 8px rgba(0, 0, 0, .4));
       transform: translateY(-1px) scale(1.03)
     }
 
-    /* Tablet */
+    /* Tablet — previous size 70px; bar 92px keeps 11px safe space top/bottom */
     @media (max-width: 768px) {
-      :root { --nav-h: 64px; --gut: 18px; }
+      :root { --nav-h: 92px; --gut: 18px; }
       .brand img,
-      .brand svg {
-        height: calc(var(--nav-h) - 20px);
-        max-height: calc(var(--nav-h) - 20px);
-        max-width: min(150px, 36vw)
-      }
+      .brand svg { height: 70px; max-width: 210px }
       #topnav .container { gap: 14px }
     }
 
-    /* Phone — small logo, generous left/right space, fully inside header */
+    /* Phone — previous size ~55px; bar 74px keeps ~9.5px safe space top/bottom */
     @media (max-width: 640px) {
-      :root { --nav-h: 58px; --gut: 16px; }
+      :root { --nav-h: 74px; --gut: 16px; }
       .brand img,
-      .brand svg {
-        height: calc(var(--nav-h) - 16px);
-        max-height: calc(var(--nav-h) - 16px);
-        max-width: min(118px, 34vw)
-      }
+      .brand svg { height: 56px; max-width: 170px }
       #topnav .container { gap: 10px }
-      .brand { padding-top: 2px }
       .nav-right .lang-btn { padding: 7px 10px; font-size: 10.5px }
       .mute-btn { width: 34px; height: 34px }
       #menuBtn { width: 38px; height: 38px }
     }
 
     @media (max-width: 480px) {
-      :root { --nav-h: 58px; --gut: 16px; }
+      :root { --nav-h: 74px; --gut: 16px; }
       .brand img,
-      .brand svg {
-        height: calc(var(--nav-h) - 16px);
-        max-height: calc(var(--nav-h) - 16px);
-        max-width: min(120px, 34vw)
-      }
+      .brand svg { height: 55px; max-width: 168px }
       #topnav .container { gap: 10px }
-      .brand { padding-top: 2px }
     }
 
-    /* Very small phones */
+    /* Very small phones — previous size 48px; bar 66px keeps safe space */
     @media (max-width: 360px) {
-      :root { --gut: 14px; }
+      :root { --nav-h: 66px; --gut: 14px; }
       .brand img,
-      .brand svg {
-        height: 36px;
-        max-height: 36px;
-        max-width: 104px
-      }
+      .brand svg { height: 48px; max-width: 148px }
     }
 
     /* No float animation that pushed the logo off the top edge on scroll/mobile */
@@ -4585,8 +4566,8 @@
       }
 
       #heroInner {
-        /* Comfortable clearance below the fixed compact mobile nav */
-        padding: 104px 16px 60px
+        /* Clearance below the fixed 74px mobile nav */
+        padding: 118px 16px 60px
       }
 
       #hero h1 {
@@ -4664,12 +4645,11 @@
         grid-template-columns: 1fr
       }
 
-      /* Brand sizing is governed by the nav variable rules above — keep it inside the bar */
+      /* Logo keeps its previous phone size; the taller bar (74px) keeps it fully visible */
       .brand svg,
       .brand img {
-        height: calc(var(--nav-h) - 16px);
-        max-height: calc(var(--nav-h) - 16px);
-        max-width: min(120px, 34vw)
+        height: 55px;
+        max-width: 168px
       }
 
       .sr-card svg {
