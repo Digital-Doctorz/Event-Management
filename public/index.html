@@ -476,7 +476,7 @@
 
     .brand svg,
     .brand img {
-      height: 40px;
+      height: 110px;
       width: auto;
       filter: drop-shadow(0 4px 12px rgba(232, 48, 94, .42)) drop-shadow(-2px 0 8px rgba(255, 175, 46, .25));
       transition: filter .28s ease, transform .28s cubic-bezier(.2,.8,.2,1)
@@ -484,12 +484,23 @@
 
     .brand-img {
       display: block;
-      height: 40px;
+      height: 110px;
       width: auto;
       filter: drop-shadow(0 4px 14px rgba(232,48,94,.45)) drop-shadow(0 0 18px rgba(255,175,46,.35)) drop-shadow(0 2px 8px rgba(0,0,0,.5));
     }
     .brand-img:hover {
       filter: drop-shadow(0 6px 20px rgba(255,175,46,.5)) drop-shadow(0 0 24px rgba(255,175,46,.45)) drop-shadow(0 4px 12px rgba(0,0,0,.55));
+    }
+
+    @media (max-width: 768px) {
+      .brand svg,
+      .brand img { height: 70px; }
+      .brand-img { height: 70px; }
+    }
+    @media (max-width: 480px) {
+      .brand svg,
+      .brand img { height: 55px; }
+      .brand-img { height: 55px; }
     }
 
     .brand-txt {
