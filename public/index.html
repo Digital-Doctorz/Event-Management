@@ -3201,16 +3201,6 @@
       background-size: 90px 60px
     }
 
-    .foot-watermark {
-      position: absolute;
-      right: -50px;
-      bottom: -40px;
-      width: 360px;
-      opacity: .09;
-      pointer-events: none;
-      transform: rotate(-8deg)
-    }
-
     .foot-grid {
       position: relative;
       display: grid;
@@ -3340,15 +3330,41 @@
       color: rgba(255, 255, 255, .8)
     }
 
-    /* --- Powered & Built by — slim credit strip --- */
+    /* --- Powered & Built by — slim credit strip (last line of the page) --- */
     .credit-strip {
       position: relative;
-      text-align: center;
-      padding: 10px var(--gut) 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      padding: 9px 12px 10px;
       font-size: 12px;
+      line-height: 1.4;
       color: rgba(255, 255, 255, .75);
       background: rgba(0, 0, 0, .34);
       border-top: 1px solid rgba(255, 255, 255, .12)
+    }
+
+    .credit-main {
+      flex: none
+    }
+
+    .credit-label {
+      color: rgba(255, 255, 255, .75)
+    }
+
+    .credit-tag {
+      color: rgba(255, 255, 255, .75);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0
+    }
+
+    .credit-sep {
+      color: rgba(255, 255, 255, .45);
+      flex: none
     }
 
     .credit-strip a {
@@ -3364,7 +3380,35 @@
     }
 
     .credit-strip .credit-phone {
-      white-space: nowrap
+      white-space: nowrap;
+      flex: none
+    }
+
+    @media(max-width:640px) {
+      .credit-strip {
+        font-size: 11px;
+        gap: 6px;
+        padding: 8px 10px 9px
+      }
+
+      .credit-tag {
+        display: none
+      }
+
+      .credit-strip .credit-sep.credit-tag-sep {
+        display: none
+      }
+    }
+
+    @media(max-width:380px) {
+      .credit-strip {
+        font-size: 10.5px;
+        gap: 5px
+      }
+
+      .credit-tag {
+        display: none
+      }
     }
 
     .foot-social {
@@ -4457,7 +4501,7 @@
       }
 
       #contacts {
-        padding: var(--sp-4) 0 var(--sp-5)
+        padding: var(--sp-4) 0 0
       }
 
       .pkg-grid {
@@ -5092,7 +5136,7 @@
       </nav>
       <div class="nav-right">
         <button class="lang-btn" aria-label="Switch language"><span class="l-en on">EN</span> · <span
-            class="l-bn">বাং</span></button>
+            class="l-bn">বাং</span> · <span class="l-hi">हि</span></button>
         <button class="mute-btn" aria-label="Toggle sound" aria-pressed="true"></button>
         <button class="btn btn-pink nav-cta" data-quote data-i18n="nav_cta">Get a Quote</button>
         <button id="menuBtn" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -5109,7 +5153,7 @@
     <div class="mrow">
       <button class="btn btn-pink btn-sm" data-quote data-i18n="nav_cta">Get a Quote</button>
       <button class="lang-btn" aria-label="Switch language"><span class="l-en on">EN</span> · <span
-          class="l-bn">বাং</span></button>
+          class="l-bn">বাং</span> · <span class="l-hi">हि</span></button>
       <button class="mute-btn" aria-label="Toggle sound" aria-pressed="true"></button>
     </div>
   </div>
@@ -5398,19 +5442,6 @@
 
   <!-- FOOTER -->
   <footer id="contacts">
-    <svg class="foot-watermark" viewBox="0 0 200 136" aria-hidden="true">
-      <path d="M30 28 Q100 6 170 28 L170 118 L30 118 Z" fill="#fff" />
-      <path d="M100 25 C86 47 66 58 45 61 L64 118 L136 118 L155 61 C134 58 114 47 100 25 Z" fill="#8E2242" />
-      <rect x="91.5" y="51" width="17" height="33" rx="8.5" fill="#fff" />
-      <rect x="97.6" y="82" width="4.8" height="36" fill="#fff" />
-      <rect x="91.5" y="60" width="5.6" height="2.6" rx="1.3" fill="#8E2242" />
-      <rect x="102.9" y="60" width="5.6" height="2.6" rx="1.3" fill="#8E2242" />
-      <rect x="91.5" y="65.5" width="5.6" height="2.6" rx="1.3" fill="#8E2242" />
-      <rect x="102.9" y="65.5" width="5.6" height="2.6" rx="1.3" fill="#8E2242" />
-      <rect x="91.5" y="71" width="5.6" height="2.6" rx="1.3" fill="#8E2242" />
-      <rect x="102.9" y="71" width="5.6" height="2.6" rx="1.3" fill="#8E2242" />
-      <rect x="14" y="117" width="172" height="7" rx="3.5" fill="#fff" />
-    </svg>
     <div class="container foot-grid">
       <div class="rv">
         <h3 class="foot-title" data-i18n="footer_title">Bengal's Full-Stack Event Management House</h3>
@@ -5493,9 +5524,7 @@
           </svg></a>
       </div>
     </div>
-    <div class="credit-strip">Powered &amp; Built by: <a href="mailto:digitaldoctors.sales@gmail.com">Digital
-        Doctors</a> · Help us build your business. <a class="credit-phone" href="tel:+919555955595">+91-9555-9555-95</a>
-    </div>
+    <div class="credit-strip"><span class="credit-main"><span class="credit-label">Powered &amp; Built by:</span> <a class="credit-brand" href="mailto:digitaldoctors.sales@gmail.com">Digital Doctors</a></span><span class="credit-sep" aria-hidden="true">·</span><span class="credit-tag">Help us build your business.</span><span class="credit-sep credit-tag-sep" aria-hidden="true">·</span><a class="credit-phone" href="tel:+919555955595">+91-9555-9555-95</a></div>
   </footer>
 
   <button id="fab" aria-label="WhatsApp us"><a
@@ -5604,6 +5633,39 @@
         pl_t: "ত্রিভান এন্টারটেইনমেন্ট — শোরিল", pl_s: "2026 · সাউন্ড অন", pl_cap: "পূর্ব ভারতজুড়ে এক দশকের কনসার্ট, বিয়ে, কর্পোরেট ও সাংস্কৃতিক প্রযোজনা।",
         privacy_t: "প্রাইভেসি নীতি", faq_t: "সাধারণ প্রশ্নোত্তর",
         type_concert: "কনসার্ট / লাইভ শো", type_wedding: "বিয়ে / সangeet", type_corporate: "কর্পোরেট / কনফারেন্স", type_festival: "সাংস্কৃতিক উৎসব", type_private: "প্রাইভেট পার্টি", type_artist: "শিল্পী ব্যবস্থাপনা", type_other: "অন্যান্য"
+      },
+      hi: {
+        nav_about: "हमारे बारे में", nav_services: "सेवाएँ", nav_packages: "पैकेज", nav_gallery: "गैलरी", nav_contacts: "संपर्क", nav_cta: "कोटेशन लें",
+        hero_eyebrow: "त्रिवान एंटरटेनमेंट · कोलकाता इवेंट मैनेजमेंट", hero_title: "हम इवेंट बनाते हैं <span class=\'roll-wrap\' id=\'heroRollWrap\'><span class=\'roll-item roll-active\'>अविस्मरणीय</span></span>",
+        hero_meta: "कॉन्सर्ट · शादी · कॉर्पोरेट · सांस्कृतिक महोत्सव — <em>कोलकाता और पूर्वी भारत</em>",
+        hero_cta: "अपना इवेंट प्लान करें", hero_reel: "हमारा शो-reel देखें", hero_scroll: "स्क्रॉल",
+        about_eyebrow: "हमारे बारे में · 2016 से · कोलकाता, भारत", about_title: "त्रिवान एंटरटेनमेंट की कहानी",
+        about_para: "त्रिवान एंटरटेनमेंट की शुरुआत 2016 में कोलकाता के एक मंच से हुई — एक विश्वास के साथ: हर जश्न विश्वस्तरीय प्रोडक्शन का हकदार है। आज हम एक पूर्ण इवेंट हाउस हैं — पूर्वी भारत भर में कॉन्सर्ट, शादी, कॉर्पोरेट समिट और सांस्कृतिक महोत्सव डिज़ाइन, प्रोड्यूस और डिलीवर करते हैं, अपने इन-हाउस साउंड, लाइटिंग, स्टेज और आर्टिस्ट मैनेजमेंट के साथ। एक टीम। एक कॉन्ट्रैक्ट। कोई हैंड-ऑफ़ नहीं। पहले मूड-बोर्ड से आखिरी teardown तक।",
+        stat_events: "इवेंट डिलीवर", stat_years: "साल का अनुभव", stat_cities: "शहर", video_cap: "कंपनी शो-reel · 2026",
+        up_video: "अपना शो-reel (MP4) डालें", up_photos: "अपने इवेंट की तस्वीरें जोड़ें",
+        about_cta: "हमारे साथ प्लानिंग शुरू करें", about_cred: "इन-हाउस प्रोडक्शन · <em>400+ इवेंट</em> · परिवारों, ब्रांडों और संस्थानों का भरोसा",
+        svc_eyebrow: "हमारी सेवाएँ", svc_title: "हम क्या करते हैं,<br><span class=\'grad\'>शुरू से अंत तक</span>", svc_para: "छह विशेष verticals, एक प्रोडक्शन टीम। अपने इवेंट से मेल खाने वाली सेवा चुनें — बाकी सब हम उसी के इर्द-गिर्द आकार देंगे।", svc_cta: "कोटेशन लें",
+        pkg_eyebrow: "पारदर्शी शुरुआती दाम", pkg_title: "पैकेज और <span class=\'grad\'>कीमत</span>", pkg_para: "हर इवेंट कस्टम होता है। ये शुरुआती दाम बजट बनाने में मदद करते हैं — अंतिम कोटेशन स्केल, वेन्यू और प्रोडक्शन डिज़ाइन पर निर्भर करता है।",
+        pkg_from: "शुरुआत", pkg_cta: "कोटेशन लें", pkg_note: "<b>कुछ और बड़ा सोच रहे हैं?</b> हम मल्टी-डे, मल्टी-वेन्यू महोत्सव और ब्रॉडकास्ट प्रोड्यूस करते हैं।", pkg_custom: "प्रोड्यूसर से बात करें",
+        gal_eyebrow: "हमारा काम", gal_title: "इवेंट <span class=\'grad\'>गैलरी</span>", gal_para: "दस साल के प्रोडक्शन जो आज भी कानों में गूँजते हैं। श्रेणी से फ़िल्टर करें, किसी फ़्रेम को टैप करके बड़ी तस्वीर देखें — या अपनी तस्वीरें अपलोड करें।",
+        gal_all: "सभी", gal_concert: "कॉन्सर्ट", gal_wedding: "शादियाँ", gal_corporate: "कॉर्पोरेट", gal_festival: "महोत्सव", gal_yours: "आपके अपलोड", gal_empty: "इस श्रेणी में अभी कोई तस्वीर नहीं — रील शुरू करने के लिए अपनी तस्वीरें जोड़ें।",
+        testi_eyebrow: "क्लाइंट के शब्द", testi_title: "हमारे <span class=\'grad\'>क्लाइंट क्या कहते हैं</span>", testi_para: "किसी इवेंट की असली माप उसकी अगली सुबह की भावना है। हमारे इवेंट्स ने कैसा महसूस कराया, सुनिए।",
+        proc_eyebrow: "हम कैसे काम करते हैं", proc_title: "पहली कॉल से <span class=\'grad\'>अंतिम प्रणाम तक</span>",
+        cta_title: "कोई इवेंट मन में है? उसे <span class=\'grad\'>अविस्मरणीय</span> बनाते हैं।", cta_para: "तारीख़ और सपना बताइए। 24 घंटों के भीतर प्रोड्यूसर आपको कॉल करेगा।", cta_btn: "फ्री कोटेशन लें",
+        footer_title: "बंगाल का पूर्ण-सेवा इवेंट मैनेजमेंट हाउस", footer_para: "पूर्वी भारत भर में कॉन्सर्ट, शादी, कॉर्पोरेट और सांस्कृतिक प्रोडक्शन — एक ही इन-हाउस टीम द्वारा डिज़ाइन, प्रोड्यूस और डिलीवर किए जाते हैं।",
+        foot_badge: "कोलकाता · भारत", f_book: "अपना इवेंट प्लान करें", f_company: "कंपनी", f_support: "सहायता", f_contacts: "संपर्क",
+        f_l_about: "हमारे बारे में", f_l_services: "सेवाएँ", f_l_gallery: "इवेंट गैलरी", f_l_packages: "पैकेज", f_l_privacy: "गोपनीयता नीति", f_l_faq: "सामान्य प्रश्न", f_l_contact: "संपर्क करें",
+        f_loc: "शटपुर कोलकाता 712415, पश्चिम बंगाल", copyright: "© 2026 त्रिवान एंटरटेनमेंट। सर्वाधिकार सुरक्षित।", back_top: "ऊपर जाएँ",
+        q_title: "अपने इवेंट के बारे में बताइए", q_sub: "एक प्रोड्यूसर 24 घंटों के भीतर आइडिया और अनुमानित कोटेशन के साथ कॉल करेगा।",
+        q_name: "पूरा नाम", q_phone: "मोबाइल (10 अंक)", q_email: "ईमेल (वैकल्पिक)", q_type: "इवेंट का प्रकार", q_date: "इवेंट की तारीख़", q_guests: "मेहमानों की संख्या", q_city: "शहर / वेन्यू", q_budget: "बजट रेंज", q_msg: "और कुछ?",
+        q_submit: "मेरा फ्री कोटेशन भेजें", q_note: "अभी कोई भुगतान नहीं। हम कॉल करके आपके इवेंट को समझेंगे, फिर कस्टम प्रस्ताव भेजेंगे।",
+        q_done_t: "अनुरोध मिल गया!", q_done_p: "एक प्रोड्यूसर 24 घंटों के भीतर कॉल करेगा। तेज़ी चाहिए?",
+        q_wa: "अभी WhatsApp करें", q_done: "हो गया", q_summary: "आपकी जानकारी",
+        err_name: "कृपया अपना नाम डालें (कम से कम 2 अक्षर)।", err_phone: "कृपया सही 10-अंकीय मोबाइल नंबर डालें।", err_type: "कृपया इवेंट का प्रकार चुनें।",
+        toast_quote: "कोटेशन अनुरोध भेज दिया गया — हम संपर्क करेंगे!", toast_media: "आपका मीडिया इस पेज पर लाइव है (इस सत्र के लिए)।",
+        pl_t: "त्रिवान एंटरटेनमेंट — शो-reel", pl_s: "2026 · साउंड ऑन", pl_cap: "पूर्वी भारत भर में एक दशक के कॉन्सर्ट, शादी, कॉर्पोरेट और सांस्कृतिक प्रोडक्शन।",
+        privacy_t: "गोपनीयता नीति", faq_t: "अक्सर पूछे जाने वाले प्रश्न",
+        type_concert: "कॉन्सर्ट / लाइव शो", type_wedding: "शादी / संगीत", type_corporate: "कॉर्पोरेट / कॉन्फ़्रेंस", type_festival: "सांस्कृतिक महोत्सव", type_private: "प्राइवेट पार्टी", type_artist: "आर्टिस्ट मैनेजमेंट", type_other: "अन्य"
       }
     };
     let lang = store.get("tv_lang") || "en"; if (!I18N[lang]) lang = "en";
@@ -5705,16 +5767,16 @@
 
     /* ============ data ============ */
     const SERVICES = [
-      { k: "concert", ico: "concert", n: "Concerts & Live Shows", bn: "কনসার্ট ও লাইভ শো", d: "Festival-grade stages, line arrays and show direction for gigs, tours and ticketed concerts.", bd: "গিগ, ট্যুর ও টিকিটেড কনসার্টের জন্য ফেস্টিভাল-গ্রেড স্টেজ, লাইন অ্যারে ও শো ডিরেকশন।" },
-      { k: "wedding", ico: "wedding", n: "Weddings & Sangeet", bn: "বিয়ে ও সangeet", d: "Mandaps, sangeet nights, receptions and baraat reveals — designed like productions, felt like family.", bd: "মণ্ডপ, সangeet, রিসেপশন ও বরযাত্র রিভিল — প্রযোজনার মতো ডিজাইন, পরিবারের মতো অনুভূতি।" },
-      { k: "corporate", ico: "corporate", n: "Corporate & Conferences", bn: "কর্পোরেট ও কনফারেন্স", d: "Summits, product launches, award nights and AGMs with broadcast-grade streaming and translation.", bd: "সামিট, প্রোডাক্ট লঞ্চ, অ্যাওয়ার্ড নাইট ও AGM — ব্রডকাস্ট-গ্রেড স্ট্রিমিং ও অনুবাদ সহ।" },
-      { k: "festival", ico: "festival", n: "Cultural Festivals", bn: "সাংস্কৃতিক উৎসব", d: "Puja carnivals, Utsavs and city celebrations — crowd flow, installs, sound zones and finales.", bd: "পূজা কার্নিভাল, উৎসব ও শহরের উদযাপন — ক্রাউড ফ্লো, ইনস্টল, সাউন্ড জোন ও ফিনালে।" },
-      { k: "artist", ico: "artist", n: "Artist Management", bn: "শিল্পী ব্যবস্থাপনা", d: "Booking, riders, travel and stage management for domestic and international acts.", bd: "দেশি ও আন্তর্জাতিক শিল্পীদের বুকিং, রাইডার, ট্রাভেল ও স্টেজ ম্যানেজমেন্ট।" },
-      { k: "prod", ico: "prod", n: "Sound, Stage & Lighting", bn: "সাউন্ড, স্টেজ ও লাইটিং", d: "In-house rigs, trussing, LED walls and power — engineered, certified and crewed by us.", bd: "নিজস্ব রিগ, ট্রাস, LED ওয়াল ও পাওয়ার — আমাদের দ্বারা ইঞ্জিনিয়ারড, সার্টিফায়েড ও ক্রুড।" }];
+      { k: "concert", ico: "concert", n: "Concerts & Live Shows", bn: "কনসার্ট ও লাইভ শো", hi: "कॉन्सर्ट और लाइव शो", d: "Festival-grade stages, line arrays and show direction for gigs, tours and ticketed concerts.", bd: "গিগ, ট্যুর ও টিকিটেড কনসার্টের জন্য ফেস্টিভাল-গ্রেড স্টেজ, লাইন অ্যারে ও শো ডিরেকশন।", hd: "गिग्स, टूर्स और टिकटेड कॉन्सर्ट के लिए फेस्टिवल-ग्रेड स्टेज, लाइन अरे और शो डायरेक्शन।" },
+      { k: "wedding", ico: "wedding", n: "Weddings & Sangeet", bn: "বিয়ে ও সangeet", hi: "शादी और संगीत", d: "Mandaps, sangeet nights, receptions and baraat reveals — designed like productions, felt like family.", bd: "মণ্ডপ, সangeet, রিসেপশন ও বরযাত্র রিভিল — প্রযোজনার মতো ডিজাইন, পরিবারের মতো অনুভূতি।", hd: "मंडप, संगीत रातें, रिसेप्शन और बारात रिवील — प्रोडक्शन की तरह डिज़ाइन, परिवार की तरह महसूस।" },
+      { k: "corporate", ico: "corporate", n: "Corporate & Conferences", bn: "কর্পোরেট ও কনফারেন্স", hi: "कॉर्पोरेट और कॉन्फ़्रेंस", d: "Summits, product launches, award nights and AGMs with broadcast-grade streaming and translation.", bd: "সামিট, প্রোডাক্ট লঞ্চ, অ্যাওয়ার্ড নাইট ও AGM — ব্রডকাস্ট-গ্রেড স্ট্রিমিং ও অনুবাদ সহ।", hd: "समिट, प्रोडक्ट लॉन्च, अवॉर्ड नाइट्स और AGM — ब्रॉडकास्ट-ग्रेड स्ट्रीमिंग और अनुवाद के साथ।" },
+      { k: "festival", ico: "festival", n: "Cultural Festivals", bn: "সাংস্কৃতিক উৎসব", hi: "सांस्कृतिक महोत्सव", d: "Puja carnivals, Utsavs and city celebrations — crowd flow, installs, sound zones and finales.", bd: "পূজা কার্নিভাল, উৎসব ও শহরের উদযাপন — ক্রাউড ফ্লো, ইনস্টল, সাউন্ড জোন ও ফিনালে।", hd: "पूजा कार्निवल, उत्सव और शहर के जश्न — क्राउड फ्लो, इंस्टॉल, साउंड ज़ोन और फिनाले।" },
+      { k: "artist", ico: "artist", n: "Artist Management", bn: "শিল্পী ব্যবস্থাপনা", hi: "आर्टिस्ट मैनेजमेंट", d: "Booking, riders, travel and stage management for domestic and international acts.", bd: "দেশি ও আন্তর্জাতিক শিল্পীদের বুকিং, রাইডার, ট্রাভেল ও স্টেজ ম্যানেজমেন্ট।", hd: "देशी और अंतरराष्ट्रीय कलाकारों की बुकिंग, राइडर्स, यात्रा और स्टेज मैनेजमेंट।" },
+      { k: "prod", ico: "prod", n: "Sound, Stage & Lighting", bn: "সাউন্ড, স্টেজ ও লাইটিং", hi: "साउंड, स्टेज और लाइटिंग", d: "In-house rigs, trussing, LED walls and power — engineered, certified and crewed by us.", bd: "নিজস্ব রিগ, ট্রাস, LED ওয়াল ও পাওয়ার — আমাদের দ্বারা ইঞ্জিনিয়ারড, সার্টিফায়েড ও ক্রুড।", hd: "अपने रिग्स, ट्रसिंग, LED वॉल्स और पावर — हमारे द्वारा इंजीनियर, प्रमाणित और क्रूड।" }];
     const PACKAGES = [
-      { n: "Essential", bn: "এসেনশিয়াল", price: 49999, desc: "For private parties & intimate gatherings up to 100 guests.", bd: "১০০ অতিথি পর্যন্ত প্রাইভেট পার্টি ও ছোট সমাবেশ।", feats: ["Venue styling & décor", "Professional sound + DJ", "Day-of coordinator", "Basic lighting & mood"], fbn: ["ভেন্যু স্টাইলিং ও ডেকর", "প্রফেশনাল সাউন্ড + DJ", "ডে-অফ কোঅর্ডিনেটর", "বেসিক লাইটিং ও মুড"], budget: "<1" },
-      { n: "Signature", bn: "সিগনেচার", price: 149999, tag: "MOST BOOKED", desc: "Our most-booked wedding & corporate production, up to 300 guests.", bd: "৩০০ অতিথি পর্যন্ত আমাদের সর্বাধিক বুকড বিয়ে ও কর্পোরেট প্রযোজনা।", feats: ["Custom stage & lighting", "Artist / emcee management", "Photography + aftermovie", "Dedicated producer", "Guest experience & flow"], fbn: ["কাস্টম স্টেজ ও লাইটিং", "শিল্পী / এমসি ম্যানেজমেন্ট", "ফটোগ্রাফি + আফটারমুভি", "ডেডিকেটেড প্রযোজক", "গেস্ট এক্সপেরিয়েন্স ও ফ্লো"], budget: "1-3", feat: 1 },
-      { n: "Grand", bn: "গ্র্যান্ড", price: 399999, desc: "Large-scale, multi-day festivals & flagship productions.", bd: "বড় স্কেল, মাল্টি-ডে উৎসব ও ফ্ল্যাগশিপ প্রযোজনা।", feats: ["Full sound / light / stage build", "Multi-day & multi-venue", "Broadcast & live streaming", "On-site crew of 40+", "Crowd & safety management"], fbn: ["ফুল সাউন্ড / লাইট / স্টেজ", "মাল্টি-ডে ও মাল্টি-ভেন্যু", "ব্রডকাস্ট ও লাইভ স্ট্রিমিং", "৪০+ অন-সাইট ক্রু", "ক্রাউড ও সেফটি ম্যানেজমেন্ট"], budget: "8+" }];
+      { n: "Essential", bn: "এসেনশিয়াল", hi: "एसेंशियल", price: 49999, desc: "For private parties & intimate gatherings up to 100 guests.", bd: "১০০ অতিথি পর্যন্ত প্রাইভেট পার্টি ও ছোট সমাবেশ।", hd: "100 मेहमानों तक की प्राइवेट पार्टियाँ और intimate समारोह।", feats: ["Venue styling & décor", "Professional sound + DJ", "Day-of coordinator", "Basic lighting & mood"], fbn: ["ভেন্যু স্টাইলিং ও ডেকর", "প্রফেশনাল সাউন্ড + DJ", "ডে-অফ কোঅর্ডিনেটর", "বেসিক লাইটিং ও মুড"], fhi: ["वेन्यू स्टाइलिंग और décor", "प्रोफेशनल साउंड + DJ", "डे-ऑफ़ कोऑर्डिनेटर", "बेसिक लाइटिंग और मूड"], budget: "<1" },
+      { n: "Signature", bn: "সিগনেচার", hi: "सिग्नेचर", price: 149999, tag: "MOST BOOKED", desc: "Our most-booked wedding & corporate production, up to 300 guests.", bd: "৩০০ অতিথি পর্যন্ত আমাদের সর্বাধিক বুকড বিয়ে ও কর্পোরেট প্রযোজনা।", hd: "300 मेहमानों तक हमारी सबसे अधिक बुक की जाने वाली शादी और कॉर्पोरेट प्रोडक्शन।", feats: ["Custom stage & lighting", "Artist / emcee management", "Photography + aftermovie", "Dedicated producer", "Guest experience & flow"], fbn: ["কাস্টম স্টেজ ও লাইটিং", "শিল্পী / এমসি ম্যানেজমেন্ট", "ফটোগ্রাফি + আফটারমুভি", "ডেডিকেটেড প্রযোজক", "গেস্ট এক্সপেরিয়েন্স ও ফ্লো"], fhi: ["कस्टम स्टेज और लाइटिंग", "आर्टिस्ट / एमसी मैनेजमेंट", "फोटोग्राफी + आफ्टरमूवी", "समर्पित प्रोड्यूसर", "मेहमान अनुभव और व्यवस्था"], budget: "1-3", feat: 1 },
+      { n: "Grand", bn: "গ্র্যান্ড", hi: "ग्रैंड", price: 399999, desc: "Large-scale, multi-day festivals & flagship productions.", bd: "বড় স্কেল, মাল্টি-ডে উৎসব ও ফ্ল্যাগশিপ প্রযোজনা।", hd: "बड़े पैमाने के मल्टी-डे महोत्सव और फ़्लैगशिप प्रोडक्शन।", feats: ["Full sound / light / stage build", "Multi-day & multi-venue", "Broadcast & live streaming", "On-site crew of 40+", "Crowd & safety management"], fbn: ["ফুল সাউন্ড / লাইট / স্টেজ", "মাল্টি-ডে ও মাল্টি-ভেন্যু", "ব্রডকাস্ট ও লাইভ স্ট্রিমিং", "৪০+ অন-সাইট ক্রু", "ক্রাউড ও সেফটি ম্যানেজমেন্ট"], fhi: ["पूर्ण साउंड / लाइट / स्टेज निर्माण", "मल्टी-डे और मल्टी-वेन्यू", "ब्रॉडकास्ट और लाइव स्ट्रीमिंग", "40+ ऑन-साइट क्रू", "क्राउड और सुरक्षा प्रबंधन"], budget: "8+" }];
     let GALLERY = [
       { id: "photo-1470229722913-7c0e2dbbafd3", cat: "concert", n: "Trivaan Utsav '26", y: 2026, tall: 1, d: "40,000 guests across three nights and four stages at Eco Park." },
       { id: "photo-1519741497674-611481863552", cat: "wedding", n: "Sangeet Under the Stars", y: 2024, d: "A 900-guest wedding production in Udaipur." },
@@ -5736,10 +5798,10 @@
       { q: "Our corporate anniversary in Siliguri ran flawlessly — broadcast-grade streaming for 200 remote guests.", n: "Rajat Mehta", r: "Anniversary · Siliguri", ava: "/client-rajat-mehta-avatar.jpg" },
       { q: "Destination wedding at Udaipur, handled like a production house. The entry reveal had everyone in tears.", n: "Ishika & Arjun", r: "Wedding · Udaipur", ava: "/client-ishika-arjun-avatar.jpg" }];
     const PROCESS = [
-      { n: "Discover", bn: "ডিসকভার", d: "A call and a site visit. We learn the occasion, the guests and the feeling you're after." },
-      { n: "Design", bn: "ডিজাইন", d: "Concept, 3D stage preview and a transparent budget — refined together until it's right." },
-      { n: "Produce", bn: "প্রডিউস", d: "In-house sound, light and stage; vendors, artists and permits managed by one producer." },
-      { n: "Deliver", bn: "ডেলিভার", d: "Show-day direction, a calm crew, clean teardown — and an aftermovie to keep." }];
+      { n: "Discover", bn: "ডিসকভার", hi: "खोजें", d: "A call and a site visit. We learn the occasion, the guests and the feeling you're after.", hd: "एक कॉल और साइट विज़िट। हम occasion, मेहमानों और आपकी चाही गई भावना को समझते हैं।" },
+      { n: "Design", bn: "ডিজাইন", hi: "डिज़ाइन", d: "Concept, 3D stage preview and a transparent budget — refined together until it's right.", hd: "कॉन्सेप्ट, 3D स्टेज प्रीव्यू और पारदर्शी बजट — सही होने तक साथ में refined।" },
+      { n: "Produce", bn: "প্রডিউস", hi: "निर्माण", d: "In-house sound, light and stage; vendors, artists and permits managed by one producer.", hd: "इन-हाउस साउंड, लाइट और स्टेज; वेंडर्स, आर्टिस्ट्स और परमिट्स — एक ही प्रोड्यूसर द्वारा प्रबंधित।" },
+      { n: "Deliver", bn: "ডেলিভার", hi: "डिलीवरी", d: "Show-day direction, a calm crew, clean teardown — and an aftermovie to keep.", hd: "शो-दिन का निर्देशन, शांत क्रू, साफ़ teardown — और याद रखने के लिए एक आफ्टरमूवी।" }];
     const REEL = [
       { card: 1, h: "TRIVAAN", p: "Entertainment · Est. 2016" },
       { id: PH.reel[0], cat: "concert", h: "Concerts & Festivals", p: "40,000-strong crowds" },
@@ -5775,7 +5837,7 @@
       SERVICES.forEach((s, i) => {
         const card = document.createElement("article"); card.className = "svc-card rv"; card.style.setProperty("--d", (i * 0.06) + "s");
         card.innerHTML = `<div class="svc-img"><div class="ph"><span class="art-hint">Preview art</span></div><span class="svc-ico">${IC.svc[s.ico]}</span></div>
-      <div class="svc-body"><b>${lang === "bn" ? s.bn : s.n}</b><p>${lang === "bn" ? s.bd : s.d}</p>
+      <div class="svc-body"><b>${lang === "bn" ? s.bn : lang === "hi" ? s.hi : s.n}</b><p>${lang === "bn" ? s.bd : lang === "hi" ? s.hd : s.d}</p>
       <button class="svc-link" style="--svc-i:${i}" data-quote data-type="${s.k}">${t("svc_cta")} ${IC.arr}</button></div>`;
         g.appendChild(card);
         photoFill($(".svc-img .ph", card), PH.svc[i], s.k, { w: 800, seed: 20 + i, alt: s.n });
@@ -5789,15 +5851,15 @@
         const slot = document.createElement("div");
         slot.className = "pkg-slot rv";
         slot.style.setProperty("--d", (i * 0.13).toFixed(2) + "s");
-        const feats = (lang === "bn" ? p.fbn : p.feats).map((f, fi) => `<li style="--fi:${fi}">${f}</li>`).join("");
+        const feats = (lang === "bn" ? p.fbn : lang === "hi" ? p.fhi : p.feats).map((f, fi) => `<li style="--fi:${fi}">${f}</li>`).join("");
         slot.innerHTML = `<article class="pkg-card tilt${p.feat ? " feat" : ""}">
       <span class="pkg-sheen" aria-hidden="true"></span>
       ${p.tag ? `<span class="ptag">${p.tag}</span>` : ""}
       <div class="pkg-head">
-        <span class="pname">${lang === "bn" ? p.bn : p.n}</span>
+        <span class="pname">${lang === "bn" ? p.bn : lang === "hi" ? p.hi : p.n}</span>
         <div class="price"><sup>₹</sup><span class="pnum" data-target="${p.price}">${fmt.format(p.price)}</span></div>
         <span class="from">${t("pkg_from")}</span>
-        <p class="pdesc">${lang === "bn" ? p.bd : p.desc}</p>
+        <p class="pdesc">${lang === "bn" ? p.bd : lang === "hi" ? p.hd : p.desc}</p>
       </div>
       <ul class="pkg-feats">${feats}</ul>
       <button class="btn ${p.feat ? "btn-pink" : "btn-white"} pkg-btn" data-quote data-budget="${p.budget}" data-msg="Interested in the ${p.n} package">${t("pkg_cta")}</button>
@@ -6023,12 +6085,12 @@
       const g = $("#procGrid"); g.innerHTML = "";
       PROCESS.forEach((p, i) => {
         const s = document.createElement("div"); s.className = "proc-step rv"; s.style.setProperty("--d", `${i * 80}ms`);
-        s.innerHTML = `<div class="proc-num">${pad2(i + 1)}</div><b>${lang === "bn" ? p.bn : p.n}</b><p>${p.d}</p>`; g.appendChild(s);
+        s.innerHTML = `<div class="proc-num">${pad2(i + 1)}</div><b>${lang === "bn" ? p.bn : lang === "hi" ? p.hi : p.n}</b><p>${lang === "bn" ? p.d : lang === "hi" ? p.hd : p.d}</p>`; g.appendChild(s);
       });
       observeRv(g);
     }
     function renderMarquee() {
-      const words = lang === "bn" ? ["কনসার্ট", "বিয়ে", "কর্পোরেট ইভেন্ট", "সাংস্কৃতিক উৎসব", "শিল্পী ব্যবস্থাপনা", "সাউন্ড · স্টেজ · লাইট"] : ["Concerts", "Weddings", "Corporate Events", "Cultural Festivals", "Artist Management", "Sound · Stage · Light"];
+      const words = lang === "bn" ? ["কনসার্ট", "বিয়ে", "কর্পোরেট ইভেন্ট", "সাংস্কৃতিক উৎসব", "শিল্পী ব্যবস্থাপনা", "সাউন্ড · স্টেজ · লাইট"] : lang === "hi" ? ["कॉन्सर्ट", "शादियाँ", "कॉर्पोरेट इवेंट", "सांस्कृतिक महोत्सव", "आर्टिस्ट मैनेजमेंट", "साउंड · स्टेज · लाइट"] : ["Concerts", "Weddings", "Corporate Events", "Cultural Festivals", "Artist Management", "Sound · Stage · Light"];
       const html = words.map(w => `<span><i>✦</i>${w}</span>`).join("");
       $("#mqTrack").innerHTML = html + html + html + html;
     }
@@ -6039,7 +6101,7 @@
       const y = scrollY;
       document.documentElement.lang = lang;
       $$("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
-      $$(".lang-btn").forEach(b => { $(".l-en", b).classList.toggle("on", lang === "en"); $(".l-bn", b).classList.toggle("on", lang === "bn"); });
+      $(".lang-btn").forEach(b => { $(".l-en", b).classList.toggle("on", lang === "en"); $(".l-bn", b).classList.toggle("on", lang === "bn"); $(".l-hi", b).classList.toggle("on", lang === "hi"); });
       renderMarquee(); renderServices(); renderPackages(); renderGalFilters(); renderGallery(); renderTesti(); renderProcess(); startGalleryAutoScroll();
       if (modalType === "quote") renderQuote();
       if (modalType === "info") renderInfo(infoKey);
@@ -6059,7 +6121,7 @@
 
     /* ============ hero rolling word ============ */
     let heroRollInterval = null;
-    const ROLL_WORDS = { en: ["UNFORGETTABLE", "EXTRAORDINARY", "SPECTACULAR", "LEGENDARY", "MAGICAL", "ICONIC", "BREATHTAKING"], bn: ["অবিস্মরণীয়", "অসাধারণ", "বিস্ময়কর", "লেজেন্ডারি", "জাদুকরী", "আইকনিক", "শ্বাসরোধক"] };
+    const ROLL_WORDS = { en: ["UNFORGETTABLE", "EXTRAORDINARY", "SPECTACULAR", "LEGENDARY", "MAGICAL", "ICONIC", "BREATHTAKING"], bn: ["অবিস্মরণীয়", "অসাধারণ", "বিস্ময়কর", "লেজেন্ডারি", "জাদুকরী", "আইকনিক", "শ্বাসরোধক"], hi: ["अविस्मरणीय", "असाधारण", "शानदार", "दिग्गज", "जादुई", "आइकॉनिक", "साँस रोक देने वाला"] };
     function heroRoll() {
       const words = ROLL_WORDS[lang] || ROLL_WORDS.en;
       const h1 = $("h1[data-i18n='hero_title']");
@@ -6163,7 +6225,7 @@
         if (q.name.trim().length < 2) { err.textContent = t("err_name"); $("#qName").classList.add("err"); $("#qName").focus(); return; }
         if (!/^\d{10}$/.test(q.phone)) { err.textContent = t("err_phone"); $("#qPhone").classList.add("err"); $("#qPhone").focus(); return; }
         if (!q.type) { err.textContent = t("err_type"); $("#qType").classList.add("err"); $("#qType").focus(); return; }
-        const btn = $("#qSubmit"); btn.disabled = true; btn.textContent = (lang === "bn" ? "জমা হচ্ছে…" : "Sending…");
+        const btn = $("#qSubmit"); btn.disabled = true; btn.textContent = (lang === "bn" ? "জমা হচ্ছে…" : lang === "hi" ? "भेजा जा रहा है…" : "Sending…");
         err.textContent = "";
         const payload = { name: q.name.trim(), phone: q.phone.trim(), email: q.email.trim(), type: q.type, date: q.date, guests: q.guests, city: q.city, budget: q.budget, message: q.msg, source: "website" };
         try {
@@ -6439,7 +6501,7 @@
     $("#videoWrap").addEventListener("click", openShowreel);
     $("#videoWrap").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openShowreel(); } });
     $("#heroReel").addEventListener("click", openShowreel);
-    $$(".lang-btn").forEach(b => b.addEventListener("click", () => { lang = lang === "en" ? "bn" : "en"; store.set("tv_lang", lang); uiTick(); applyLang(); heroRoll(); }));
+    $(".lang-btn").forEach(b => b.addEventListener("click", () => { lang = lang === "en" ? "bn" : lang === "bn" ? "hi" : "en"; store.set("tv_lang", lang); uiTick(); applyLang(); heroRoll(); }));
     /* upload UI removed — video below uses the fixed /best-event-showreel.mp4 */
 
     /* ============ tilt ============ */
