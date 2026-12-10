@@ -5759,7 +5759,7 @@
       const src = opts.raw ? srcOrId : U(srcOrId, opts.w || 1200);
       const img = new Image(); img.alt = opts.alt || ""; img.loading = opts.eager ? "eager" : "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer"; img.className = "ph-img";
       img.addEventListener("load", () => { img.classList.add("on"); box.classList.remove("noimg"); if (opts.onLoad) opts.onLoad(); });
-      img.addEventListener("error", () => { img.remove(); box.classList.add("noimg"); });
+      img.addEventListener("error", () => { if (!img.dataset.retried) { img.dataset.retried = "1"; img.src = src; } else { img.remove(); box.classList.add("noimg"); } });
       box.appendChild(img); img.src = src;
       if (hadHint) box.appendChild(hadHint);
       return { img, repaint };
@@ -6050,7 +6050,7 @@
         b.setAttribute("aria-label", `${it.n} — ${t("gal_" + it.cat)}, ${it.y}`);
         b.innerHTML = `<span class="arc-inner"><span class="arc-media"><span class="ph"></span><span class="arc-year">${it.y}</span><span class="gal-zoom">${IC.zoom}</span></span><span class="arc-meta"><span class="arc-cat">${t("gal_" + it.cat)}</span><b>${it.n}</b></span></span>`;
         arc.appendChild(b);
-        photoFill($(".ph", b), it.id, it.cat, { w: 900, raw: !!it.raw, seed: 200 + idx, alt: it.n });
+        photoFill($(".ph", b), it.id, it.cat, { w: 900, raw: !!it.raw, seed: 200 + idx, alt: it.n, eager: true });
       };
       const n = galList.length;
       /* render one copy, measure it, then repeat enough copies that the viewport
@@ -6101,7 +6101,7 @@
       const y = scrollY;
       document.documentElement.lang = lang;
       $$("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
-      $(".lang-btn").forEach(b => { $(".l-en", b).classList.toggle("on", lang === "en"); $(".l-bn", b).classList.toggle("on", lang === "bn"); $(".l-hi", b).classList.toggle("on", lang === "hi"); });
+      $$(".lang-btn").forEach(b => { $(".l-en", b).classList.toggle("on", lang === "en"); $(".l-bn", b).classList.toggle("on", lang === "bn"); $(".l-hi", b).classList.toggle("on", lang === "hi"); });
       renderMarquee(); renderServices(); renderPackages(); renderGalFilters(); renderGallery(); renderTesti(); renderProcess(); startGalleryAutoScroll();
       if (modalType === "quote") renderQuote();
       if (modalType === "info") renderInfo(infoKey);
@@ -6257,7 +6257,7 @@
     }
     function wireLb() {
       const it = GALLERY[galList[galPos]];
-      photoFill($("#lbPh"), it.id, it.cat, { w: 1600, raw: !!it.raw, seed: 200 + galList[galPos], alt: it.n });
+      photoFill($("#lbPh"), it.id, it.cat, { w: 1600, raw: !!it.raw, seed: 200 + galList[galPos], alt: it.n, eager: true });
       $("#lbPrev").addEventListener("click", () => lbGo(-1));
       $("#lbNext").addEventListener("click", () => lbGo(1));
     }
@@ -6501,7 +6501,7 @@
     $("#videoWrap").addEventListener("click", openShowreel);
     $("#videoWrap").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openShowreel(); } });
     $("#heroReel").addEventListener("click", openShowreel);
-    $(".lang-btn").forEach(b => b.addEventListener("click", () => { lang = lang === "en" ? "bn" : lang === "bn" ? "hi" : "en"; store.set("tv_lang", lang); uiTick(); applyLang(); heroRoll(); }));
+    $$(".lang-btn").forEach(b => b.addEventListener("click", () => { lang = lang === "en" ? "bn" : lang === "bn" ? "hi" : "en"; store.set("tv_lang", lang); uiTick(); applyLang(); heroRoll(); }));
     /* upload UI removed — video below uses the fixed /best-event-showreel.mp4 */
 
     /* ============ tilt ============ */
@@ -6557,7 +6557,12 @@
         }
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
-    function observeRv(root) { $$(".rv", root).forEach(el => { if (reduced) { el.classList.add("in"); } else { rvObs.observe(el); } }); }
+    function observeRv(root) { $$(".rv", root).forEach(el => { if (reduced || !("IntersectionObserver" in window)) { el.classList.add("in"); } else { rvObs.observe(el); } }); }
+    // Safety net: never leave .rv content hidden — reveal anything still pending after short delays / on load.
+    function revealStuckRv() { $$(".rv:not(.in)").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 1.15 && r.bottom > -80) { el.classList.add("in"); if (el.classList.contains("pkg-slot")) countPrice(el); } }); }
+    addEventListener("scroll", () => { clearTimeout(window.__rvT); window.__rvT = setTimeout(revealStuckRv, 120); }, { passive: true });
+    addEventListener("load", () => setTimeout(revealStuckRv, 400));
+    setTimeout(revealStuckRv, 1200); setTimeout(revealStuckRv, 3000);
 
     /* ============ resize ============ */
     let rzTimer = null;
@@ -6665,6 +6670,15 @@
       observeReveals();
       setTimeout(observeReveals, 350);
       setTimeout(observeReveals, 1300);
+      // Safety net: reveal any .fx-reveal in/near viewport even if observer stalls
+      function revealStuckFx() {
+        document.querySelectorAll('.fx-reveal:not(.fx-in)').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < innerHeight * 1.15 && r.bottom > -80) el.classList.add('fx-in');
+        });
+      }
+      setTimeout(revealStuckFx, 900); setTimeout(revealStuckFx, 2200);
+      window.addEventListener('load', () => setTimeout(revealStuckFx, 500));
 
       // Watch for DOM changes (the page renders sections dynamically)
       const mo = new MutationObserver(() => {
