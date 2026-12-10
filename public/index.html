@@ -993,8 +993,9 @@
       letter-spacing: .14em;
       text-transform: uppercase;
       font-weight: 600;
+      line-height: 1.7;
       text-shadow: 0 0 16px rgba(255, 255, 255, .22);
-      margin-bottom: 4px
+      margin-bottom: 0
     }
 
     .hero-meta em {
@@ -1009,7 +1010,7 @@
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
-      margin-top: 8px
+      margin-top: 36px
     }
 
     #hero .btn-pink {
@@ -1083,7 +1084,7 @@
 
     /* Elegant Google Review pill — centered below CTAs, fully responsive */
     .hero-trust {
-      margin-top: 32px;
+      margin-top: 44px;
       display: flex;
       justify-content: center;
       animation: ent .9s cubic-bezier(.2, .7, .2, 1) .8s both
@@ -1135,8 +1136,16 @@
 
     /* Responsive breakpoints */
     @media (max-width:960px) {
+      .hero-ctas {
+        margin-top: 32px
+      }
+
+      .hero-meta {
+        margin-bottom: 0
+      }
+
       .hero-trust {
-        margin-top: 28px
+        margin-top: 38px
       }
       
       .trust-summary {
@@ -1146,8 +1155,12 @@
     }
 
     @media (max-width:640px) {
+      .hero-ctas {
+        margin-top: 28px
+      }
+
       .hero-trust {
-        margin-top: 24px
+        margin-top: 34px
       }
 
       .trust-summary {
@@ -5373,8 +5386,6 @@
 
         <p class="about-paragraph" style="font-size:16px;line-height:1.8;color:var(--text);margin-bottom:24px">At TRIVAAN ENTERTAINMENT, we are a new-age event management company powered by some of India's most creative, technologically driven and energetic young minds. We bring together fresh ideas, innovative thinking, professional expertise and passionate execution to transform your vision into spectacular experiences.</p>
 
-        <p class="about-paragraph" style="font-size:16px;line-height:1.8;color:var(--text);margin-bottom:24px">From extravagant celebrations and luxury weddings to corporate events and grand entertainment productions, our team takes care of everything — from concept and creative design to planning, production and flawless execution.</p>
-
         <p class="about-paragraph" style="font-size:16px;line-height:1.8;color:var(--text);margin-bottom:24px">What makes us different? We believe luxury shouldn't come with an unreasonable price tag. Our strength lies in delivering breathtaking experiences, premium aesthetics and exceptional attention to detail at budgets that genuinely surprise you. With us, you get more creativity, more value and more reasons to celebrate — without compromising on quality.</p>
 
         <div class="stats rv" style="--d:.24s;margin:0 auto 40px">
@@ -5408,6 +5419,7 @@
           <p class="lead rv" style="--d:.1s" data-i18n="svc_para">Six specialist verticals, one production team. Pick a
             service to tell us about your event — we'll shape the rest around it.</p>
         </div>
+        <p class="rv" style="--d:.14s;max-width:820px;font-size:16px;line-height:1.8;color:var(--text);margin:0 0 40px">From extravagant celebrations and luxury weddings to corporate events and grand entertainment productions, our team takes care of everything — from concept and creative design to planning, production and flawless execution.</p>
         <div class="svc-grid rv" id="svcGrid" style="--d:.06s"></div>
       </div>
     </section>
@@ -6526,19 +6538,27 @@
     const trans = $("#transOverlay"), transDur = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--trans-dur")) || 0.9) * 1000;
     let transing = false;
     function goSection(targetId) {
-      if (transing || reduced) return;
       const target = document.getElementById(targetId); if (!target) return;
+      const navOff = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 72) + 12;
+      const top = target.getBoundingClientRect().top + window.scrollY - navOff;
+      setActive(targetId);
+      if (!target.classList.contains("trans-in")) target.classList.add("trans-in", "in");
+      history.replaceState(null, "", "#" + targetId);
+      /* Reduced motion / overlay unavailable → jump straight to anchor (scroll-margin-top applies) */
+      if (reduced || !trans) { window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" }); return; }
+      /* If a wipe is already running, just retarget the scroll instead of dropping the click */
+      if (transing) { window.scrollTo({ top, behavior: "smooth" }); return; }
       transing = true;
       trans.classList.add("wiping");
       setTimeout(() => {
-        window.scrollTo({ top: target.offsetTop - (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 0) - 12, behavior: "smooth" });
-        target.classList.add("trans-in", "in");
-        setActive(targetId);
+        window.scrollTo({ top, behavior: "smooth" });
         setTimeout(() => { trans.classList.remove("wiping"); transing = false; }, transDur);
-      }, transDur / 2);
+      }, Math.min(transDur / 2, 450));
+      /* Safety net: never leave the overlay covering the page */
+      setTimeout(() => { trans.classList.remove("wiping"); transing = false; }, transDur + 800);
     }
     document.addEventListener("click", e => {
-      const a = e.target.closest(".spy-link:not(#mobilePanel .spy-link)");
+      const a = e.target.closest(".spy-link");
       if (!a || !a.dataset.spy) return;
       e.preventDefault();
       toggleMenu(false);
