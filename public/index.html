@@ -36,7 +36,7 @@
       --serif: Georgia, 'Times New Roman', 'Noto Serif Bengali', 'Bangla MN', 'Nirmala UI', serif;
       --sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, 'Noto Sans Bengali', 'Bangla MN', 'Nirmala UI', 'Vrinda', sans-serif;
       --nav-h: 112px;
-      --nav-h-mobile: 74px;
+      --nav-h-mobile: 92px;
       --gut: 24px;
       --rad: 16px;
       --shadow-pink: 0 10px 34px rgba(232, 48, 94, .35);
@@ -456,6 +456,10 @@
       border-bottom-color: var(--line)
     }
 
+    /* Header layout: logo pinned left, controls pinned right, links centered.
+       `.nav-right { margin-left: auto }` guarantees the right group stays flush
+       right at every width — even below 1020px where .nav-links is hidden
+       (its old `margin: 0 auto` centering used to break this). */
     #topnav .container {
       width: 100%;
       height: 100%;
@@ -470,72 +474,72 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      gap: 0;
-      flex: 0 1 auto;
+      flex: 0 0 auto;
       min-width: 0;
       overflow: visible;
       padding: 0;
-      line-height: 0
+      line-height: 0;
+      transform-origin: left center;
+      transition: transform .25s ease, filter .25s ease
     }
 
     .brand:hover {
-      transform: translateY(-1px) scale(1.02);
+      transform: scale(1.02);
       filter: drop-shadow(0 6px 20px rgba(255, 175, 46, .35)) drop-shadow(0 4px 16px rgba(232, 48, 94, .45))
     }
 
     .brand img,
     .brand svg {
-      /* Previous desktop size (90px). Nav bar is 112px so 11px safe space stays above/below — never cut off at the top. */
-      height: 90px;
+      /* Desktop 92px in a 112px bar = 10px clearance above/below, never clipped at top.
+         logo.png is pre-trimmed of its transparent padding, so this height is the
+         actual visible crest height. */
+      height: 92px;
       width: auto;
-      max-width: 260px;
+      max-width: 280px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 4px 10px rgba(232, 48, 94, .3)) drop-shadow(0 0 14px rgba(255, 175, 46, .3)) drop-shadow(0 1px 4px rgba(0, 0, 0, .35));
       transition: filter .3s ease, transform .3s cubic-bezier(.2, .8, .2, 1)
     }
 
-    .brand svg {
-      width: auto
-    }
-
     .brand img:hover,
     .brand:hover img {
       filter: drop-shadow(0 6px 16px rgba(255, 175, 46, .4)) drop-shadow(0 0 22px rgba(255, 175, 46, .35)) drop-shadow(0 3px 8px rgba(0, 0, 0, .4));
-      transform: translateY(-1px) scale(1.03)
+      transform: scale(1.03);
+      transform-origin: left center
     }
 
-    /* Tablet — previous size 70px; bar 92px keeps 11px safe space top/bottom */
+    /* Tablet — logo 80px in a 100px bar (10px clearance top/bottom) */
     @media (max-width: 768px) {
-      :root { --nav-h: 92px; --gut: 18px; }
+      :root { --nav-h: 100px; --gut: 18px; }
       .brand img,
-      .brand svg { height: 70px; max-width: 210px }
+      .brand svg { height: 80px; max-width: 240px }
+    }
+
+    /* Phone — logo 72px in a 92px bar (10px clearance top/bottom).
+       ≥280px wide at 72px tall: it reads big but never collides with the
+       right-side controls thanks to margin-left:auto on .nav-right. */
+    @media (max-width: 640px) {
+      :root { --nav-h: 92px; --gut: 16px; }
+      .brand img,
+      .brand svg { height: 72px; max-width: 240px }
       #topnav .container { gap: 14px }
     }
 
-    /* Phone — previous size ~55px; bar 74px keeps ~9.5px safe space top/bottom */
-    @media (max-width: 640px) {
-      :root { --nav-h: 74px; --gut: 16px; }
-      .brand img,
-      .brand svg { height: 56px; max-width: 170px }
-      #topnav .container { gap: 10px }
-      .nav-right .lang-btn { padding: 7px 10px; font-size: 10.5px }
-      .mute-btn { width: 34px; height: 34px }
-      #menuBtn { width: 38px; height: 38px }
-    }
-
     @media (max-width: 480px) {
-      :root { --nav-h: 74px; --gut: 16px; }
+      :root { --nav-h: 88px; }
       .brand img,
-      .brand svg { height: 55px; max-width: 168px }
-      #topnav .container { gap: 10px }
+      .brand svg { height: 68px; max-width: 200px }
+      #topnav .container { gap: 12px }
     }
 
-    /* Very small phones — previous size 48px; bar 66px keeps safe space */
+    /* Very small phones — logo 60px in a 80px bar; max-width keeps it from
+       crowding the controls on a 320px screen */
     @media (max-width: 360px) {
-      :root { --nav-h: 66px; --gut: 14px; }
+      :root { --nav-h: 80px; --gut: 14px; }
       .brand img,
-      .brand svg { height: 48px; max-width: 148px }
+      .brand svg { height: 60px; max-width: 150px }
+      #topnav .container { gap: 10px }
     }
 
     /* No float animation that pushed the logo off the top edge on scroll/mobile */
@@ -560,7 +564,8 @@
     .nav-links {
       display: flex;
       gap: 24px;
-      margin: 0 auto
+      margin: 0 auto;
+      align-items: center
     }
 
     .spy-link {
@@ -602,17 +607,29 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      flex: none
+      flex: 0 0 auto;
+      /* Pins the controls flush to the right edge at ALL widths (logo left,
+         controls right). Without this they drift toward the centre the
+         moment .nav-links is hidden below 1020px. */
+      margin-left: auto
     }
 
+    /* All header controls share ONE height (42px desktop) so they align on a
+       single baseline instead of the old 34/38/42px mismatch */
     .lang-btn {
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid var(--line2);
       border-radius: 999px;
-      padding: 8px 13px;
+      padding: 0 13px;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--faint);
-      transition: .2s
+      transition: .2s;
+      white-space: nowrap;
+      line-height: 1
     }
 
     .lang-btn .on {
@@ -624,8 +641,8 @@
     }
 
     .mute-btn {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1px solid var(--line2);
       display: flex;
@@ -672,6 +689,7 @@
       display: none;
       width: 42px;
       height: 42px;
+      flex: 0 0 auto;
       border-radius: 10px;
       border: 1px solid var(--line2);
       flex-direction: column;
@@ -4566,8 +4584,8 @@
       }
 
       #heroInner {
-        /* Clearance below the fixed 74px mobile nav */
-        padding: 118px 16px 60px
+        /* Clearance below the fixed 92px mobile nav */
+        padding: 136px 16px 60px
       }
 
       #hero h1 {
@@ -4645,12 +4663,17 @@
         grid-template-columns: 1fr
       }
 
-      /* Logo keeps its previous phone size; the taller bar (74px) keeps it fully visible */
-      .brand svg,
-      .brand img {
-        height: 55px;
-        max-width: 168px
+      /* Header alignment (mobile): controls pinned flush-right at a unified
+         40px height; logo stays left and vertically centered in the 92px bar */
+      #topnav .container { gap: 14px }
+      .nav-right { gap: 8px; margin-left: auto }
+      .nav-right .lang-btn {
+        height: 40px;
+        padding: 0 11px;
+        font-size: 11px
       }
+      .mute-btn { width: 40px; height: 40px }
+      #menuBtn { width: 40px; height: 40px }
 
       .sr-card svg {
         height: 116px
@@ -5140,7 +5163,7 @@
   <header id="topnav">
     <div class="container">
       <a class="brand" href="#hero" aria-label="Trivaan Entertainment — home">
-        <img src="/logo.png" alt="Trivaan Entertainment" loading="lazy" width="260" height="226">
+        <img src="/logo.png" alt="Trivaan Entertainment" loading="lazy" width="280" height="173">
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="spy-link" href="#about" data-spy="about" data-i18n="nav_about">About Us</a>
