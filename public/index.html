@@ -1524,6 +1524,315 @@
       font-style: normal
     }
 
+    /* ===== About & Services intro — editorial redesign ===== */
+    .about-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px
+    }
+
+    .about-eyebrow::before,
+    .about-eyebrow::after {
+      content: "";
+      height: 1px;
+      width: 46px;
+      flex: 0 0 auto
+    }
+
+    .about-eyebrow::before {
+      background: linear-gradient(90deg, transparent, var(--pink-hot))
+    }
+
+    .about-eyebrow::after {
+      background: linear-gradient(90deg, var(--pink-hot), transparent)
+    }
+
+    .about-title {
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.14;
+      letter-spacing: -.01em;
+      margin-top: 20px;
+      text-align: center
+    }
+
+    .about-title .grad {
+      background: linear-gradient(92deg, var(--pink-hot), var(--amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      font-style: italic
+    }
+
+    .about-hook {
+      max-width: 640px;
+      margin: 26px auto 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(19px, 2.4vw, 24px);
+      line-height: 1.55;
+      color: var(--text);
+      text-align: center
+    }
+
+    .about-rule {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 240px;
+      margin: 38px auto 0
+    }
+
+    .about-rule::before,
+    .about-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line2), transparent)
+    }
+
+    .about-rule i {
+      width: 7px;
+      height: 7px;
+      background: var(--pink-hot);
+      transform: rotate(45deg);
+      box-shadow: 0 0 12px rgba(255, 77, 126, .8)
+    }
+
+    .about-story {
+      max-width: 800px;
+      margin: 42px auto 0;
+      text-align: left
+    }
+
+    .about-story p {
+      font-size: clamp(15.5px, 1.6vw, 17px);
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 22px
+    }
+
+    .about-story p:last-of-type {
+      margin-bottom: 0
+    }
+
+    .about-story strong {
+      color: #fff;
+      font-weight: 700
+    }
+
+    .about-story .hl {
+      color: var(--amber);
+      font-weight: 700
+    }
+
+    .about-diff {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 36px 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.6vw, 26px);
+      line-height: 1.3;
+      color: #fff
+    }
+
+    .about-diff::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line2), transparent)
+    }
+
+    .about-diff .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-hot), var(--amber));
+      flex: 0 0 auto;
+      box-shadow: 0 0 12px rgba(255, 77, 126, .7)
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 38px
+    }
+
+    .about-pillar {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: left;
+      transition: transform .3s, border-color .3s
+    }
+
+    .about-pillar:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 77, 126, .45)
+    }
+
+    .about-pillar .num {
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: .24em;
+      color: var(--pink-hot);
+      font-weight: 700
+    }
+
+    .about-pillar b {
+      display: block;
+      margin: 11px 0 7px;
+      font-size: 15.5px;
+      line-height: 1.35;
+      color: #fff
+    }
+
+    .about-pillar span {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted)
+    }
+
+    #about .stats {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(28px, 4vw, 42px) clamp(16px, 4vw, 44px);
+      margin: 52px auto 0
+    }
+
+    .about-quote {
+      max-width: 800px;
+      margin: 58px auto 0;
+      padding: clamp(30px, 4vw, 46px);
+      border: 1px solid rgba(255, 77, 126, .28);
+      border-radius: 24px;
+      background: radial-gradient(540px 230px at 50% 0%, rgba(232, 48, 94, .15), transparent 70%), var(--surface);
+      text-align: center
+    }
+
+    .about-quote-mark {
+      display: block;
+      font-family: var(--serif);
+      font-size: 46px;
+      line-height: .5;
+      color: var(--pink-hot);
+      margin-bottom: 20px
+    }
+
+    .about-quote p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.42;
+      color: #fff
+    }
+
+    .about-quote .grad {
+      background: linear-gradient(92deg, var(--pink-hot), var(--amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent
+    }
+
+    .about-actions {
+      margin-top: 38px;
+      text-align: center
+    }
+
+    #services .split-head {
+      margin-bottom: 30px
+    }
+
+    .svc-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: clamp(26px, 4vw, 50px);
+      align-items: start;
+      margin-bottom: 46px
+    }
+
+    .svc-intro-text {
+      font-size: clamp(15.5px, 1.6vw, 17px);
+      line-height: 1.88;
+      color: var(--muted);
+      border-left: 3px solid var(--pink);
+      padding-left: clamp(16px, 2.4vw, 24px)
+    }
+
+    .svc-intro-text strong {
+      color: #fff
+    }
+
+    .svc-steps {
+      list-style: none;
+      display: grid;
+      gap: 12px
+    }
+
+    .svc-steps li {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 17px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      transition: border-color .3s, transform .3s
+    }
+
+    .svc-steps li:hover {
+      border-color: rgba(255, 77, 126, .45);
+      transform: translateX(4px)
+    }
+
+    .svc-steps .chk {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(232, 48, 94, .16);
+      color: var(--pink-hot)
+    }
+
+    @media(max-width:760px) {
+      .about-pillars {
+        grid-template-columns: 1fr
+      }
+
+      .svc-intro {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:480px) {
+      .about-eyebrow {
+        font-size: 10px;
+        letter-spacing: .22em;
+        gap: 10px
+      }
+
+      .about-eyebrow::before,
+      .about-eyebrow::after {
+        width: 26px
+      }
+
+      .about-story {
+        margin-top: 34px
+      }
+    }
+
     /* split head */
     .split-head {
       display: grid;
@@ -5380,21 +5689,42 @@
     <!-- ABOUT -->
     <section id="about" class="sec">
       <div class="container">
-        <p class="eyebrow rv" style="--d:.02s">About Trivaan · Event Management · Kolkata</p>
-        <h2 class="h2 rv" style="--d:.08s;text-align:center;margin-bottom:32px">Extraordinary Experiences.<br>Unbelievable Value.</h2>
-        <p class="lead rv" style="--d:.14s;text-align:center;margin-bottom:48px;max-width:720px;margin-left:auto;margin-right:auto;font-size:clamp(16px,2vw,18px);color:var(--text)">Why settle for ordinary when your event can be extraordinary?</p>
+        <p class="eyebrow about-eyebrow rv" style="--d:.02s">About Trivaan · Event Management · Kolkata</p>
+        <h2 class="h2 about-title rv" style="--d:.08s">Extraordinary Experiences.<br><span class="grad">Unbelievable Value.</span></h2>
+        <p class="about-hook rv" style="--d:.14s">Why settle for ordinary when your event can be extraordinary?</p>
+        <div class="about-rule rv" style="--d:.18s" aria-hidden="true"><i></i></div>
 
-        <p class="about-paragraph" style="font-size:16px;line-height:1.8;color:var(--text);margin-bottom:24px">At TRIVAAN ENTERTAINMENT, we are a new-age event management company powered by some of India's most creative, technologically driven and energetic young minds. We bring together fresh ideas, innovative thinking, professional expertise and passionate execution to transform your vision into spectacular experiences.</p>
+        <div class="about-story rv" style="--d:.2s">
+          <p><strong>At TRIVAAN ENTERTAINMENT</strong>, we are a new-age event management company powered by some of India's most creative, technologically driven and energetic young minds. We bring together <span class="hl">fresh ideas</span>, innovative thinking, professional expertise and passionate execution to transform your vision into spectacular experiences.</p>
+          <h3 class="about-diff"><span class="dot" aria-hidden="true"></span>What makes us different?</h3>
+          <p>We believe luxury shouldn't come with an unreasonable price tag. Our strength lies in delivering <strong>breathtaking experiences</strong>, premium aesthetics and exceptional attention to detail at budgets that genuinely surprise you. With us, you get <span class="hl">more creativity, more value</span> and more reasons to celebrate — without compromising on quality.</p>
+        </div>
 
-        <p class="about-paragraph" style="font-size:16px;line-height:1.8;color:var(--text);margin-bottom:24px">What makes us different? We believe luxury shouldn't come with an unreasonable price tag. Our strength lies in delivering breathtaking experiences, premium aesthetics and exceptional attention to detail at budgets that genuinely surprise you. With us, you get more creativity, more value and more reasons to celebrate — without compromising on quality.</p>
+        <div class="about-pillars">
+          <div class="about-pillar rv" style="--d:.06s">
+            <span class="num">01</span>
+            <b>Creative, young &amp; tech-driven</b>
+            <span>Fresh ideas and innovative thinking from India's most energetic event minds.</span>
+          </div>
+          <div class="about-pillar rv" style="--d:.12s">
+            <span class="num">02</span>
+            <b>Luxury, honestly priced</b>
+            <span>Breathtaking experiences and premium aesthetics at budgets that genuinely surprise you.</span>
+          </div>
+          <div class="about-pillar rv" style="--d:.18s">
+            <span class="num">03</span>
+            <b>Quality, never compromised</b>
+            <span>Exceptional attention to detail on every event — more reasons to celebrate, always.</span>
+          </div>
+        </div>
 
-        <div class="stats rv" style="--d:.24s;margin:0 auto 40px">
+        <div class="stats rv" style="--d:.24s">
           <div class="stat"><b data-count="400" data-suffix="+">0</b><span data-i18n="stat_events">Events Delivered</span></div>
           <div class="stat"><b data-count="10" data-suffix="">0</b><span data-i18n="stat_years">Years of Craft</span></div>
           <div class="stat"><b data-count="26" data-suffix="">0</b><span data-i18n="stat_cities">Cities Covered</span></div>
         </div>
 
-        <div class="video-wrap rv" style="--d:.28s" id="videoWrap" role="button" tabindex="0" aria-label="Play the company showreel">
+        <div class="video-wrap rv" style="--d:.28s;margin-top:48px" id="videoWrap" role="button" tabindex="0" aria-label="Play the company showreel">
           <div class="ph" id="aboutPhoto"><span class="art-hint">Preview art</span></div>
           <video id="showreelVid" src="/best-event-showreel.mp4" preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none"></video>
           <span class="vcap" data-i18n="video_cap">Company Showreel · 2026</span>
@@ -5402,9 +5732,12 @@
           <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.6 0-2.1L8.8 3.8C8 3.3 7 3.9 7 4.8z" /></svg></span>
         </div>
 
-        <div class="about-highlight" style="text-align:center;margin:56px auto 0;max-width:720px;font-family:var(--serif);font-size:clamp(26px,4vw,36px);line-height:1.35;color:#fff;font-style:italic">"Your vision. Our creativity. One unforgettable experience."</div>
+        <div class="about-quote rv" style="--d:.3s">
+          <span class="about-quote-mark" aria-hidden="true">&ldquo;</span>
+          <p>Your vision. Our creativity. <span class="grad">One unforgettable experience.</span></p>
+        </div>
 
-        <div style="text-align:center;margin-top:36px">
+        <div class="about-actions">
           <button class="btn btn-white" data-quote><span>Start Planning With Us</span></button>
         </div>
         <p class="about-cred rv" style="--d:.36s" data-i18n="about_cred">In-house production · <em>400+ events</em> · trusted by families, brands &amp; institutions</p>
@@ -5419,7 +5752,14 @@
           <p class="lead rv" style="--d:.1s" data-i18n="svc_para">Six specialist verticals, one production team. Pick a
             service to tell us about your event — we'll shape the rest around it.</p>
         </div>
-        <p class="rv" style="--d:.14s;max-width:820px;font-size:16px;line-height:1.8;color:var(--text);margin:0 0 40px">From extravagant celebrations and luxury weddings to corporate events and grand entertainment productions, our team takes care of everything — from concept and creative design to planning, production and flawless execution.</p>
+        <div class="svc-intro">
+          <p class="svc-intro-text rv" style="--d:.12s">From extravagant celebrations and luxury weddings to corporate events and grand entertainment productions, our team takes care of <strong>everything</strong> — from concept and creative design to planning, production and <strong>flawless execution</strong>.</p>
+          <ul class="svc-steps rv" style="--d:.16s">
+            <li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Concept &amp; creative design</li>
+            <li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Planning &amp; production</li>
+            <li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Flawless execution</li>
+          </ul>
+        </div>
         <div class="svc-grid rv" id="svcGrid" style="--d:.06s"></div>
       </div>
     </section>
