@@ -39,7 +39,6 @@
       --gut: 24px;
       --rad: 16px;
       --shadow-pink: 0 10px 34px rgba(232, 48, 94, .35);
-      --trans-dur: 0.9s;
       --trans-ease: cubic-bezier(.23, 1, .32, 1);
       --sp-1: 8px;
       --sp-2: 16px;
@@ -63,7 +62,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
       scrollbar-gutter: stable
     }
 
@@ -651,9 +650,12 @@
       left: 0;
       bottom: -2px;
       height: 2px;
-      width: 0;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
       background: linear-gradient(90deg, var(--pink-hot), var(--amber));
-      border-radius: 2px
+      border-radius: 2px;
+      will-change: transform
     }
 
     #menuBtn {
@@ -4394,239 +4396,6 @@
       transform: none
     }
 
-    /* ===== Section transitions (nav-click wipe + cinematic per-section entrances) ===== */
-    #transOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 140;
-      pointer-events: none;
-      opacity: 0;
-      visibility: hidden;
-      background: var(--bg);
-      transition: opacity .5s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)), visibility .5s
-    }
-
-    #transOverlay.wiping {
-      opacity: 1;
-      visibility: visible
-    }
-
-    .trans-layer {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, var(--sec-glow, rgba(142, 34, 66, .25)), transparent);
-      opacity: 0;
-      transition: opacity .45s var(--trans-ease, cubic-bezier(.23, 1, .32, 1))
-    }
-
-    #transOverlay.wiping .trans-layer {
-      opacity: 1
-    }
-
-    /* Base entrance state — every animating section starts hidden */
-    .sec.trans-in,
-    #contacts.trans-in,
-    #hero.trans-in,
-    .cta-band.trans-in {
-      opacity: 0;
-      filter: blur(14px);
-      transform: translateY(34px)
-    }
-
-    .sec.trans-in.in,
-    #contacts.trans-in.in,
-    #hero.trans-in.in,
-    .cta-band.trans-in.in {
-      opacity: 1;
-      filter: blur(0);
-      transform: none
-    }
-
-    /* Per-section entrance flavors (applied via the .in trigger; duration uses --trans-dur) */
-    #about.trans-in {
-      transform: translateY(34px)
-    }
-
-    #about.trans-in.in {
-      animation: aboutEnter .9s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    @keyframes aboutEnter {
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none
-      }
-    }
-
-    #services.trans-in {
-      transform: translateY(30px) rotateX(12deg)
-    }
-
-    #services.trans-in.in {
-      animation: servicesEnter .9s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    @keyframes servicesEnter {
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none
-      }
-    }
-
-    #events.trans-in {
-      transform: translateY(40px) scale(.96)
-    }
-
-    #events.trans-in.in {
-      animation: eventsEnter .9s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    @keyframes eventsEnter {
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none
-      }
-    }
-
-    #packages.trans-in {
-      transform: translateY(34px) scale(.93)
-    }
-
-    #packages.trans-in.in {
-      animation: packagesEnter 1s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    @keyframes packagesEnter {
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none
-      }
-    }
-
-    #gallery.trans-in {
-      transform: translateY(50px) rotate(-2deg)
-    }
-
-    #gallery.trans-in.in {
-      animation: galleryEnter .9s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    @keyframes galleryEnter {
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none
-      }
-    }
-
-    #testimonials.trans-in {
-      transform: translateX(-30px) translateY(34px)
-    }
-
-    #testimonials.trans-in.in {
-      animation: testiEnter .9s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    @keyframes testiEnter {
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none
-      }
-    }
-
-    #process.trans-in {
-      transform: translateY(34px) scale(.94)
-    }
-
-    #process.trans-in.in {
-      animation: processEnter .9s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    @keyframes processEnter {
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none
-      }
-    }
-
-    .cta-band.trans-in {
-      transform: translateY(40px)
-    }
-
-    .cta-band.trans-in.in {
-      animation: ctaEnter .8s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    @keyframes ctaEnter {
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none
-      }
-    }
-
-    #contacts.trans-in {
-      transform: translateY(34px)
-    }
-
-    #contacts.trans-in.in {
-      animation: contactsEnter .9s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    @keyframes contactsEnter {
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none
-      }
-    }
-
-    #hero.trans-in {
-      transform: translateY(34px)
-    }
-
-    #hero.trans-in.in {
-      animation: heroEnter .9s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    @keyframes heroEnter {
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none
-      }
-    }
-
-    /* Stagger children within sections on entrance — use each section's existing --d delays */
-    .sec.trans-in.in .rv,
-    #contacts.trans-in.in .rv,
-    #hero.trans-in.in .rv,
-    .cta-band.trans-in.in .rv {
-      opacity: 0;
-      transform: translateY(16px);
-      animation: transChild .6s var(--trans-ease, cubic-bezier(.23, 1, .32, 1)) forwards
-    }
-
-    .sec.trans-in.in .rv:not([style*="--d"]),
-    #contacts.trans-in.in .rv:not([style*="--d"]),
-    #hero.trans-in.in .rv:not([style*="--d"]),
-    .cta-band.trans-in.in .rv:not([style*="--d"]) {
-      animation-delay: .15s
-    }
-
-    @keyframes transChild {
-      to {
-        opacity: 1;
-        transform: none
-      }
-    }
-
     /* responsive */
     /* ===== Responsive breakpoints ===== */
     /* 1020px — tablet landscape: hide desktop nav, stack grids */
@@ -5501,11 +5270,6 @@
     <div style="padding:16px;text-align:center;background:#8E2242;color:#fff;font-weight:700">Please enable JavaScript
       to experience the Trivaan Entertainment site.</div>
   </noscript>
-
-  <!-- Section transition overlay — wipes in on nav clicks, target section fades in as it wipes out -->
-  <div id="transOverlay" aria-hidden="true">
-    <div class="trans-layer"></div>
-  </div>
 
   <header id="topnav">
     <div class="container">
@@ -6874,42 +6638,124 @@
     menuBtn.addEventListener("click", () => { toggleMenu(); uiTick(); });
     $$("#mobilePanel .spy-link").forEach(a => a.addEventListener("click", () => toggleMenu(false)));
 
-    /* ============ section transition (nav click -> wipe -> scroll -> wipe-out) ============ */
-    const trans = $("#transOverlay"), transDur = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--trans-dur")) || 0.9) * 1000;
-    let transing = false;
-    function goSection(targetId) {
-      const target = document.getElementById(targetId); if (!target) return;
-      const navOff = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 72) + 12;
-      const top = target.getBoundingClientRect().top + window.scrollY - navOff;
-      setActive(targetId);
-      if (!target.classList.contains("trans-in")) target.classList.add("trans-in", "in");
-      history.replaceState(null, "", "#" + targetId);
-      /* Reduced motion / overlay unavailable → jump straight to anchor (scroll-margin-top applies) */
-      if (reduced || !trans) { window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" }); return; }
-      /* If a wipe is already running, just retarget the scroll instead of dropping the click */
-      if (transing) { window.scrollTo({ top, behavior: "smooth" }); return; }
-      transing = true;
-      trans.classList.add("wiping");
-      setTimeout(() => {
-        window.scrollTo({ top, behavior: "smooth" });
-        setTimeout(() => { trans.classList.remove("wiping"); transing = false; }, transDur);
-      }, Math.min(transDur / 2, 450));
-      /* Safety net: never leave the overlay covering the page */
-      setTimeout(() => { trans.classList.remove("wiping"); transing = false; }, transDur + 800);
+    /* ===== FAST NAVIGATION ENGINE ===== */
+    // Cached DOM for performance
+    const spyLinks = $$(".spy-link");
+    const scrollProgress = $("#scrollProgress");
+    const heroMedia = $("#heroMedia");
+    const heroInner = $("#heroInner");
+    const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 72;
+    const navOffset = navHeight + 12;
+
+    // Eased scroll with interrupt on user input
+    let scrollRAF = null;
+    let isScrolling = false;
+
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function smoothScrollTo(targetY, duration) {
+      if (reduced) { window.scrollTo({ top: targetY, behavior: "auto" }); return; }
+      if (scrollRAF) cancelAnimationFrame(scrollRAF);
+      const startY = window.scrollY;
+      const delta = targetY - startY;
+      if (Math.abs(delta) < 5) { isScrolling = false; return; }
+      isScrolling = true;
+      const startTime = performance.now();
+
+      function step(now) {
+        if (!isScrolling) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutCubic(progress);
+        window.scrollTo(0, startY + delta * eased);
+        if (progress < 1) {
+          scrollRAF = requestAnimationFrame(step);
+        } else {
+          isScrolling = false;
+          scrollRAF = null;
+        }
+      }
+
+      scrollRAF = requestAnimationFrame(step);
     }
+
+    // Interrupt on any user scroll input
+    ["wheel", "touchstart", "keydown"].forEach(ev => {
+      addEventListener(ev, () => { if (isScrolling) { isScrolling = false; if (scrollRAF) cancelAnimationFrame(scrollRAF); } }, { passive: true });
+    });
+    addEventListener("keydown", e => { if (e.key === "Escape") toggleMenu(false); });
+
+    function goSection(targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      const targetY = target.getBoundingClientRect().top + window.scrollY - navOffset;
+      setActive(targetId);
+      history.replaceState(null, "", "#" + targetId);
+
+      // Distance-scaled duration: 350ms min, 700ms max
+      const distance = Math.abs(targetY - window.scrollY);
+      const duration = Math.min(Math.max(350, distance * 0.3), 700);
+
+      smoothScrollTo(targetY, duration);
+    }
+
+    // Unified click handler for ALL nav links (desktop, mobile, brand, back-to-top)
     document.addEventListener("click", e => {
-      const a = e.target.closest(".spy-link");
-      if (!a || !a.dataset.spy) return;
+      const a = e.target.closest(".spy-link, .brand, .top-link");
+      if (!a) return;
+      const targetId = a.dataset.spy || a.getAttribute("href")?.replace("#", "");
+      if (!targetId) return;
       e.preventDefault();
       toggleMenu(false);
-      goSection(a.dataset.spy);
+      goSection(targetId);
     });
+
+    function setActive(id) {
+      spyLinks.forEach(a => a.classList.toggle("active", a.dataset.spy === id));
+    }
     fab.addEventListener("click", (e) => { e.stopPropagation(); });
-    function setActive(id) { $$(".spy-link").forEach(a => a.classList.toggle("active", a.dataset.spy === id)); }
-    const spy = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) setActive(e.target.id === "hero" ? "" : e.target.id); }); }, { rootMargin: "-38% 0px -55% 0px" });
-    ["hero", "about", "services", "events", "packages", "gallery", "testimonials", "contacts"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+    const spy = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) setActive(e.target.id === "hero" ? "" : e.target.id);
+      });
+    }, { rootMargin: "-38% 0px -55% 0px" });
+
+    ["hero", "about", "services", "events", "packages", "gallery", "testimonials", "contacts"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+
     let scrollTick = false;
-    addEventListener("scroll", () => { if (scrollTick) return; scrollTick = true; requestAnimationFrame(() => { scrollTick = false; const y = scrollY, dh = document.documentElement.scrollHeight - innerHeight; nav.classList.toggle("scrolled", y > 30); fab.classList.toggle("show", y > 600); $("#scrollProgress").style.width = (dh > 0 ? y / dh * 100 : 0) + "%"; if (y + innerHeight > document.documentElement.scrollHeight - 70) setActive("contacts"); if (!reduced && y < innerHeight * 1.2) { $("#heroMedia").style.transform = `translateY(${y * 0.18}px)`; const hi = $("#heroInner"); hi.style.transform = `translateY(${y * 0.12}px)`; hi.style.opacity = clamp(1 - y / (innerHeight * 0.85), 0, 1); } }); }, { passive: true });
+    addEventListener("scroll", () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        scrollTick = false;
+        const y = scrollY;
+        const dh = document.documentElement.scrollHeight - innerHeight;
+
+        nav.classList.toggle("scrolled", y > 30);
+        fab.classList.toggle("show", y > 600);
+
+        // GPU-accelerated progress bar via transform
+        if (scrollProgress) {
+          const pct = dh > 0 ? y / dh : 0;
+          scrollProgress.style.transform = `scaleX(${pct})`;
+        }
+
+        if (y + innerHeight > document.documentElement.scrollHeight - 70) setActive("contacts");
+
+        if (!reduced && y < innerHeight * 1.2) {
+          if (heroMedia) heroMedia.style.transform = `translateY(${y * 0.18}px)`;
+          if (heroInner) {
+            heroInner.style.transform = `translateY(${y * 0.12}px)`;
+            heroInner.style.opacity = clamp(1 - y / (innerHeight * 0.85), 0, 1);
+          }
+        }
+      });
+    }, { passive: true });
 
     /* ============ delegations ============ */
     document.addEventListener("click", e => {
