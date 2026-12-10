@@ -36,6 +36,7 @@
       --serif: Georgia, 'Times New Roman', 'Noto Serif Bengali', 'Bangla MN', 'Nirmala UI', serif;
       --sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, 'Noto Sans Bengali', 'Bangla MN', 'Nirmala UI', 'Vrinda', sans-serif;
       --nav-h: 72px;
+      --nav-h-mobile: 58px;
       --gut: 24px;
       --rad: 16px;
       --shadow-pink: 0 10px 34px rgba(232, 48, 94, .35);
@@ -440,7 +441,7 @@
       left: 0;
       right: 0;
       min-height: var(--nav-h);
-      height: auto;
+      height: var(--nav-h);
       z-index: 100;
       display: flex;
       align-items: center;
@@ -450,61 +451,115 @@
     }
 
     #topnav.scrolled {
-      background: rgba(13, 9, 18, .9);
+      background: rgba(13, 9, 18, .92);
       backdrop-filter: blur(14px);
       border-bottom-color: var(--line)
     }
 
     #topnav .container {
       width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
-      gap: 22px
+      gap: 22px;
+      padding-left: var(--gut);
+      padding-right: var(--gut)
     }
 
     .brand {
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       gap: 0;
-      flex: none;
-      animation: brandFloat 4.2s ease-in-out infinite;
-      transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+      flex: 0 1 auto;
+      min-width: 0;
       overflow: visible;
-      padding: 4px 0;
+      padding: 0;
+      line-height: 0
     }
 
     .brand:hover {
-      transform: translateY(-2px) scale(1.02);
+      transform: translateY(-1px) scale(1.02);
       filter: drop-shadow(0 6px 20px rgba(255, 175, 46, .35)) drop-shadow(0 4px 16px rgba(232, 48, 94, .45))
     }
 
     .brand img,
     .brand svg {
-      height: 90px;
+      /* fluid desktop logo: never taller than the nav bar minus safe padding */
+      height: calc(var(--nav-h) - 22px);
+      max-height: calc(var(--nav-h) - 22px);
       width: auto;
+      max-width: min(220px, 38vw);
+      object-fit: contain;
       display: block;
-      filter: drop-shadow(0 4px 10px rgba(232, 48, 94, .3)) drop-shadow(0 0 14px rgba(255, 175, 46, .3)) drop-shadow(0 1px 4px rgba(0, 0, 0, .35));
-      transition: filter .3s ease, transform .3s cubic-bezier(.2, .8, .2, 1);
-      max-height: 100%;
+      filter: drop-shadow(0 3px 8px rgba(232, 48, 94, .28)) drop-shadow(0 0 10px rgba(255, 175, 46, .28)) drop-shadow(0 1px 4px rgba(0, 0, 0, .35));
+      transition: filter .3s ease, transform .3s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    .brand svg {
+      width: auto
     }
 
     .brand img:hover,
     .brand:hover img {
-      filter: drop-shadow(0 6px 16px rgba(255, 175, 46, .4)) drop-shadow(0 0 22px rgba(255, 175, 46, .35)) drop-shadow(0 3px 8px rgba(0, 0, 0, .4));
-      transform: translateY(-4px) scale(1.05)
+      filter: drop-shadow(0 5px 12px rgba(255, 175, 46, .38)) drop-shadow(0 0 16px rgba(255, 175, 46, .32)) drop-shadow(0 2px 6px rgba(0, 0, 0, .4));
+      transform: translateY(-1px) scale(1.03)
     }
 
+    /* Tablet */
     @media (max-width: 768px) {
+      :root { --nav-h: 64px; --gut: 18px; }
       .brand img,
-      .brand svg { height: 70px; }
+      .brand svg {
+        height: calc(var(--nav-h) - 20px);
+        max-height: calc(var(--nav-h) - 20px);
+        max-width: min(150px, 36vw)
+      }
+      #topnav .container { gap: 14px }
     }
+
+    /* Phone — small logo, generous left/right space, fully inside header */
+    @media (max-width: 640px) {
+      :root { --nav-h: 58px; --gut: 16px; }
+      .brand img,
+      .brand svg {
+        height: calc(var(--nav-h) - 16px);
+        max-height: calc(var(--nav-h) - 16px);
+        max-width: min(118px, 34vw)
+      }
+      #topnav .container { gap: 10px }
+      .brand { padding-top: 2px }
+      .nav-right .lang-btn { padding: 7px 10px; font-size: 10.5px }
+      .mute-btn { width: 34px; height: 34px }
+      #menuBtn { width: 38px; height: 38px }
+    }
+
     @media (max-width: 480px) {
+      :root { --nav-h: 58px; --gut: 16px; }
       .brand img,
-      .brand svg { height: 55px; }
+      .brand svg {
+        height: calc(var(--nav-h) - 16px);
+        max-height: calc(var(--nav-h) - 16px);
+        max-width: min(120px, 34vw)
+      }
+      #topnav .container { gap: 10px }
+      .brand { padding-top: 2px }
     }
+
+    /* Very small phones */
     @media (max-width: 360px) {
+      :root { --gut: 14px; }
       .brand img,
-      .brand svg { height: 48px; }
+      .brand svg {
+        height: 36px;
+        max-height: 36px;
+        max-width: 104px
+      }
+    }
+
+    /* No float animation that pushed the logo off the top edge on scroll/mobile */
+    @media (prefers-reduced-motion: reduce) {
+      .brand { animation: none }
     }
 
     @keyframes brandFloat {
@@ -512,12 +567,12 @@
       0%,
       100% {
         transform: translateY(0);
-        filter: drop-shadow(0 4px 12px rgba(232, 48, 94, .35))
+        filter: drop-shadow(0 3px 8px rgba(232, 48, 94, .28))
       }
 
       50% {
-        transform: translateY(-3px);
-        filter: drop-shadow(0 8px 20px rgba(232, 48, 94, .52))
+        transform: translateY(-1px);
+        filter: drop-shadow(0 5px 12px rgba(232, 48, 94, .38))
       }
     }
 
@@ -4530,8 +4585,8 @@
       }
 
       #heroInner {
-        /* Extra top padding nudges the whole hero text block down on phones */
-        padding: 190px 16px 60px
+        /* Comfortable clearance below the fixed compact mobile nav */
+        padding: 104px 16px 60px
       }
 
       #hero h1 {
@@ -4609,8 +4664,13 @@
         grid-template-columns: 1fr
       }
 
+      /* Brand sizing is governed by the nav variable rules above — keep it inside the bar */
       .brand svg,
-      .brand img { height: 70px; }
+      .brand img {
+        height: calc(var(--nav-h) - 16px);
+        max-height: calc(var(--nav-h) - 16px);
+        max-width: min(120px, 34vw)
+      }
 
       .sr-card svg {
         height: 116px
