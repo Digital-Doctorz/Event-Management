@@ -3,13 +3,6 @@
   <desc id="desc">TRIVAAN in white serif, ENTERTAINMENT in gold beneath.</desc>
 
   <defs>
-    <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFE9A8"/>
-      <stop offset="32%" stop-color="#F5C542"/>
-      <stop offset="58%" stop-color="#C9932B"/>
-      <stop offset="100%" stop-color="#FFD76A"/>
-    </linearGradient>
-
     <linearGradient id="wordmarkFill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FFFFFF"/>
       <stop offset="62%" stop-color="#FFF8FB"/>
@@ -33,25 +26,13 @@
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-
-    <filter id="popGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feComposite in="blur" in2="SourceAlpha" operator="out"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
   </defs>
-
-  <!-- Outer glow aura for pop effect -->
-  <ellipse cx="210" cy="92" rx="180" ry="65" fill="#FFD76A" opacity="0.08" filter="url(#popGlow)"/>
 
   <!-- TRIVAAN wordmark (exact old styling, burgundy keyline for light backgrounds) -->
   <text x="210" y="68" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="8" fill="#12060D" opacity="0.78" filter="url(#softShadow)">TRIVAAN</text>
   <text x="210" y="65" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="8" fill="url(#wordmarkFill)" stroke="#3D081D" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round" filter="url(#strongGlow)">TRIVAAN</text>
 
-  <!-- ENTERTAINMENT (no glow) -->
+  <!-- ENTERTAINMENT (gold text, no glow) -->
   <text x="210" y="120" text-anchor="middle" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="11.5" fill="#12060D" opacity="0.72">ENTERTAINMENT</text>
   <text x="210" y="117.5" text-anchor="middle" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="11.5" fill="url(#goldText)" stroke="#3D081D" stroke-width="2" paint-order="stroke" stroke-linejoin="round">ENTERTAINMENT</text>
 </svg>
