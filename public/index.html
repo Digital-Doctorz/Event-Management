@@ -63,7 +63,10 @@
 
     html {
       scroll-behavior: auto;
-      scrollbar-gutter: stable
+      scrollbar-gutter: stable;
+      /* Prevent phone browsers from widening the layout viewport when a
+         decorative element overflows past the right edge. */
+      overflow-x: clip
     }
 
     body {
@@ -981,7 +984,7 @@
       font-size: clamp(42px, 7.2vw, 84px);
       line-height: 1.08;
       font-weight: 400;
-      margin: 32px 0 36px;
+      margin: 24px 0 24px;
       color: #fff;
       text-shadow: 0 0 4px rgba(255, 255, 255, .95), 0 0 20px rgba(255, 255, 255, .5), 0 0 40px rgba(255, 77, 126, .8), 0 0 80px rgba(232, 48, 94, .6), 0 0 120px rgba(139, 92, 246, .5), 0 14px 60px rgba(0, 0, 0, .7);
       letter-spacing: -.01em
@@ -1054,7 +1057,6 @@
       color: #FFD76A;
       text-shadow: 0 0 18px rgba(255, 175, 46, 1), 0 0 44px rgba(255, 175, 46, .65)
     }
-    }
 
     .hero-meta .hm-loc {
       display: block;
@@ -1067,7 +1069,7 @@
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
-      margin-top: 36px
+      margin-top: 26px
     }
 
     /* Equal-height hero buttons: primary CTA + showreel pill */
@@ -1222,11 +1224,11 @@
 
       #hero h1 {
         font-size: clamp(38px, 6.5vw, 72px);
-        margin: 28px 0 30px
+        margin: 24px 0 22px
       }
 
       .hero-ctas {
-        margin-top: 36px
+        margin-top: 26px
       }
 
       .hero-meta {
@@ -1338,7 +1340,6 @@
         width: 20px;
         height: 20px;
         font-size: 9.5px
-      }
       }
 
       .trust-stars {
@@ -1452,12 +1453,21 @@
     }
 
     .ent {
-      opacity: 0;
-      transform: translateY(26px);
-      animation: ent .9s cubic-bezier(.2, .7, .2, 1) forwards
+      /* Base state is visible so content never stays hidden if animations are
+         disabled (e.g. prefers-reduced-motion). The keyframes provide the
+         entrance; fill-mode "both" applies the hidden "from" state during any
+         animation-delay. */
+      opacity: 1;
+      transform: none;
+      animation: ent .9s cubic-bezier(.2, .7, .2, 1) both
     }
 
     @keyframes ent {
+      from {
+        opacity: 0;
+        transform: translateY(26px)
+      }
+
       to {
         opacity: 1;
         transform: none
@@ -4652,6 +4662,14 @@
       .testi-grid {
         grid-template-columns: 1fr
       }
+
+      /* Keep the full video frame on phones: no zoom drift, so the top of
+         the footage is never cropped by the scale/translate animation. */
+      #heroMedia .hero-video {
+        object-position: center top;
+        transform: none;
+        animation: none
+      }
     }
 
     /* 640px — mobile: section padding, row stack, countdown compact, grids 1-col */
@@ -4681,17 +4699,16 @@
         /* Clearance below the fixed 92px mobile nav; increased top/bottom
            padding so the whole hero block (eyebrow → title → meta → ctas →
            trust pill) sits centered with even breathing room top and bottom. */
-        padding: 150px 20px 100px
+        padding: 180px 20px 100px
       }
 
       /* Mobile hero title block — slightly larger for impact, still fits 360px screens. */
       #hero h1 {
         font-size: clamp(28px, 9vw, 36px);
         line-height: 1.12;
-        /* Balanced vertical rhythm: comfortable space between eyebrow and
-           title above, and generous space pushing the meta/buttons/trust
-           block down below so nothing feels cramped. */
-        margin: 14px 0 46px
+        /* Tighter space after the title on mobile so the meta + CTA block
+           sits closer to the headline. */
+        margin: 14px 0 30px
       }
 
       .hero-eyebrow {
@@ -4898,14 +4915,15 @@
     /* 480px — small mobile: hero title + meta smaller, fits narrow screens */
     @media(max-width:480px) {
       #heroInner {
-        padding: 130px 16px 70px
+        padding: 160px 16px 70px
       }
 
       #hero h1 {
         font-size: clamp(25px, 8.5vw, 32px);
         line-height: 1.15;
-        /* Extra space after the title on small phones (meta block pushed down) */
-        margin: 12px 0 40px
+        /* Extra space after the title on small phones, but keep the meta
+           block close to the headline. */
+        margin: 12px 0 26px
       }
 
       .hero-eyebrow {
@@ -4962,7 +4980,7 @@
         align-items: center;
         width: 100%;
         gap: 12px;
-        margin-top: 24px
+        margin-top: 20px
       }
 
       .hero-ctas .btn,
@@ -5061,12 +5079,12 @@
     /* 400px — smallest phones: trust pill wraps, hero trust compact */
     @media(max-width:400px) {
       #heroInner {
-        padding: 110px 12px 60px
+        padding: 140px 12px 60px
       }
 
       #hero h1 {
         font-size: clamp(22px, 8vw, 28px);
-        margin: 10px 0 34px
+        margin: 10px 0 20px
       }
 
       .hero-eyebrow {
@@ -5142,8 +5160,8 @@
       }
 
       .hero-ctas {
-        /* A little more gap between the meta lines and the buttons */
-        margin-top: 22px;
+        /* Keep the buttons close to the meta lines above */
+        margin-top: 18px;
         gap: 8px
       }
 
@@ -5172,8 +5190,6 @@
       .hero-reel .pr {
         width: 30px;
         height: 30px
-      }
-    }
       }
 
       .hero-ctas .btn,
