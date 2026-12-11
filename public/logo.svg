@@ -22,20 +22,41 @@
       <stop offset="100%" stop-color="#D99A2B"/>
     </linearGradient>
 
-    <filter id="softShadow" x="-18%" y="-18%" width="136%" height="145%">
-      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#150812" flood-opacity="0.62"/>
+    <filter id="softShadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#150812" flood-opacity="0.7"/>
     </filter>
 
-    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="0" stdDeviation="2.4" flood-color="#FFC96E" flood-opacity="0.48"/>
+    <filter id="strongGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#FFD76A" flood-opacity="0.6"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#FFC96E" flood-opacity="0.4"/>
+    </filter>
+
+    <filter id="popGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="blur" in2="SourceAlpha" operator="out"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
   </defs>
 
+  <!-- Outer glow aura for pop effect -->
+  <ellipse cx="210" cy="92" rx="180" ry="65" fill="#FFD76A" opacity="0.08" filter="url(#popGlow)"/>
+
   <!-- TRIVAAN wordmark (exact old styling, burgundy keyline for light backgrounds) -->
   <text x="210" y="68" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="8" fill="#12060D" opacity="0.78" filter="url(#softShadow)">TRIVAAN</text>
-  <text x="210" y="65" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="8" fill="url(#wordmarkFill)" stroke="#3D081D" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">TRIVAAN</text>
+  <text x="210" y="65" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="8" fill="url(#wordmarkFill)" stroke="#3D081D" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round" filter="url(#strongGlow)">TRIVAAN</text>
 
-  <!-- ENTERTAINMENT -->
+  <!-- ENTERTAINMENT with gold glow -->
   <text x="210" y="120" text-anchor="middle" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="11.5" fill="#12060D" opacity="0.72">ENTERTAINMENT</text>
-  <text x="210" y="117.5" text-anchor="middle" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="11.5" fill="url(#goldText)" stroke="#3D081D" stroke-width="2" paint-order="stroke" stroke-linejoin="round">ENTERTAINMENT</text>
+  <text x="210" y="117.5" text-anchor="middle" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="11.5" fill="url(#goldText)" stroke="#3D081D" stroke-width="2" paint-order="stroke" stroke-linejoin="round" filter="url(#goldGlow)">ENTERTAINMENT</text>
 </svg>
