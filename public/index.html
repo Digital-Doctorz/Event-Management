@@ -4618,7 +4618,9 @@
       #hero h1 {
         font-size: clamp(24px, 8vw, 32px);
         line-height: 1.12;
-        margin: 16px 0 12px
+        /* More breathing room below the title on mobile: the meta/buttons/
+           review block is pushed down as one unit, away from the title. */
+        margin: 16px 0 26px
       }
 
       .hero-eyebrow {
@@ -4814,7 +4816,8 @@
       #hero h1 {
         font-size: clamp(23px, 7.5vw, 30px);
         line-height: 1.14;
-        margin: 14px 0 10px
+        /* Extra space after the title on small phones (meta block pushed down) */
+        margin: 14px 0 24px
       }
 
       .hero-eyebrow {
@@ -4888,7 +4891,7 @@
       }
 
       .hero-trust {
-        margin-top: 24px
+        margin-top: 30px
       }
 
       .trust-summary {
@@ -4985,7 +4988,8 @@
       }
 
       .hero-ctas {
-        margin-top: 18px;
+        /* A little more gap between the meta lines and the buttons */
+        margin-top: 24px;
         gap: 8px
       }
 
@@ -5398,7 +5402,7 @@
   <header id="topnav">
     <div class="container">
       <a class="brand" href="#hero" aria-label="Trivaan Entertainment — home">
-        <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="420" height="120">
+        <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="420" height="148">
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="spy-link" href="#about" data-spy="about" data-i18n="nav_about">About Us</a>
@@ -5730,7 +5734,7 @@
     <div class="foot-bottom rv" style="--d:.1s">
       <div class="container">
         <span class="fb-brand">
-          <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="420" height="120">
+          <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="420" height="148">
           <span class="fb-copy" data-i18n="copyright">© 2026 Trivaan Entertainment. All rights reserved.</span>
         </span>
         <div class="foot-social">

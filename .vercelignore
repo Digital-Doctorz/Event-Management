@@ -1,0 +1,21 @@
+# Vercel ignore file - prevents these from being deployed
+.env
+.env.local
+.env.production
+.env.development
+node_modules
+.vercel
+.git
+.gitignore
+README.md
+GUIDE-EMAIL-SETUP.md
+logo.png
+*.log
+.DS_Store
+Thumbs.db
+coverage
+*.tmp
+*.temp
+data/enquiries.json
+.opencode/
+opencode.json
