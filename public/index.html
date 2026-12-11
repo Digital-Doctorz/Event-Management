@@ -944,7 +944,7 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      padding: 180px 24px 100px;
+      padding: 200px 24px 120px;
       max-width: 940px;
       will-change: transform, opacity
     }
@@ -952,39 +952,39 @@
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: .42em;
+      gap: 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: .48em;
       text-transform: uppercase;
-      color: #FFD3E0;
-      text-shadow: 0 0 10px rgba(255, 77, 126, .9), 0 0 30px rgba(232, 48, 94, .6)
+      color: #FFE1EA;
+      text-shadow: 0 0 14px rgba(255, 77, 126, 1), 0 0 40px rgba(232, 48, 94, .8)
     }
 
     .hero-eyebrow::before,
     .hero-eyebrow::after {
       content: "";
-      flex: 0 0 48px;
+      flex: 0 0 60px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 77, 126, .8), transparent);
-      max-width: 80px
+      background: linear-gradient(90deg, transparent, rgba(255, 77, 126, .9), transparent);
+      max-width: 100px
     }
 
     .hero-eyebrow svg {
-      height: 24px;
+      height: 28px;
       width: auto;
-      filter: drop-shadow(0 0 10px rgba(255, 77, 126, .8)) drop-shadow(0 0 22px rgba(255, 175, 46, .42))
+      filter: drop-shadow(0 0 14px rgba(255, 77, 126, .9)) drop-shadow(0 0 30px rgba(255, 175, 46, .5))
     }
 
     #hero h1 {
       font-family: var(--serif);
-      font-size: clamp(38px, 6.8vw, 76px);
-      line-height: 1.06;
-      font-weight: 450;
-      margin: 28px 0 20px;
+      font-size: clamp(42px, 7.2vw, 84px);
+      line-height: 1.08;
+      font-weight: 400;
+      margin: 32px 0 36px;
       color: #fff;
-      text-shadow: 0 0 2px rgba(255, 255, 255, .9), 0 0 16px rgba(255, 255, 255, .45), 0 0 32px rgba(255, 77, 126, .7), 0 0 64px rgba(232, 48, 94, .55), 0 0 100px rgba(139, 92, 246, .45), 0 10px 50px rgba(0, 0, 0, .6);
-      letter-spacing: -.015em
+      text-shadow: 0 0 4px rgba(255, 255, 255, .95), 0 0 20px rgba(255, 255, 255, .5), 0 0 40px rgba(255, 77, 126, .8), 0 0 80px rgba(232, 48, 94, .6), 0 0 120px rgba(139, 92, 246, .5), 0 14px 60px rgba(0, 0, 0, .7);
+      letter-spacing: -.01em
     }
 
     #hero h1 .roll-wrap {
@@ -1005,7 +1005,7 @@
       grid-area: roll;
       white-space: nowrap;
       color: #fff;
-      text-shadow: 0 0 2px rgba(255, 255, 255, .9), 0 0 16px rgba(255, 255, 255, .45), 0 0 32px rgba(255, 77, 126, .7), 0 0 64px rgba(232, 48, 94, .55), 0 0 100px rgba(139, 92, 246, .45), 0 10px 50px rgba(0, 0, 0, .6);
+      text-shadow: 0 0 4px rgba(255, 255, 255, .95), 0 0 20px rgba(255, 255, 255, .5), 0 0 40px rgba(255, 77, 126, .8), 0 0 80px rgba(232, 48, 94, .6), 0 0 120px rgba(139, 92, 246, .5), 0 14px 60px rgba(0, 0, 0, .7);
       background: transparent !important;
       box-shadow: none !important;
       border: none !important;
@@ -1013,33 +1013,47 @@
     }
 
     .hero-meta {
-      color: #E6D6E0;
-      font-size: 13px;
-      letter-spacing: .14em;
+      color: #F0DDE6;
+      font-size: 15px;
+      letter-spacing: .16em;
       text-transform: uppercase;
       font-weight: 600;
-      line-height: 1.7;
-      text-shadow: 0 0 16px rgba(255, 255, 255, .22);
+      line-height: 1.8;
+      text-shadow: 0 0 20px rgba(255, 255, 255, .25);
       margin-bottom: 0;
       /* Centered under #hero h1 in the same text column: same center axis,
          balanced line breaks instead of one orphaned tail word. */
       text-align: center;
       text-wrap: balance;
-      max-width: 42em;
+      max-width: 44em;
       margin-inline: auto
     }
 
     .hero-meta em {
-      color: #FFC96E;
+      color: #FFD76A;
       font-style: normal;
-      text-shadow: 0 0 12px rgba(255, 175, 46, .95), 0 0 32px rgba(255, 175, 46, .55)
+      text-shadow: 0 0 16px rgba(255, 175, 46, 1), 0 0 40px rgba(255, 175, 46, .6)
     }
 
     /* Structured meta lines: line 1 = services, line 2 = location (gold).
        On mobile these are forced onto their own lines so the block reads
        as two clean, centered rows instead of balanced-wrap fragments. */
     .hero-meta .hm-line {
-      display: block
+      display: block;
+      text-wrap: balance;
+      margin-bottom: 4px
+    }
+
+    .hero-meta .hm-loc {
+      display: block;
+      white-space: nowrap;
+      font-size: 1.05em;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-indent: .03em;
+      color: #FFD76A;
+      text-shadow: 0 0 18px rgba(255, 175, 46, 1), 0 0 44px rgba(255, 175, 46, .65)
+    }
     }
 
     .hero-meta .hm-loc {
@@ -1202,16 +1216,32 @@
 
     /* Responsive breakpoints */
     @media (max-width:960px) {
+      #heroInner {
+        padding: 180px 24px 100px
+      }
+
+      #hero h1 {
+        font-size: clamp(38px, 6.5vw, 72px);
+        margin: 28px 0 30px
+      }
+
       .hero-ctas {
-        margin-top: 32px
+        margin-top: 36px
       }
 
       .hero-meta {
-        margin-bottom: 0
+        margin-bottom: 0;
+        font-size: 14px;
+        letter-spacing: .14em;
+        line-height: 1.75
+      }
+
+      .hero-meta .hm-line {
+        margin-bottom: 5px
       }
 
       .hero-trust {
-        margin-top: 38px
+        margin-top: 42px
       }
       
       .trust-summary {
@@ -1221,52 +1251,94 @@
     }
 
     @media (max-width:640px) {
+      #heroInner {
+        padding: 160px 20px 80px
+      }
+
+      #hero h1 {
+        font-size: clamp(32px, 8vw, 48px);
+        margin: 20px 0 36px
+      }
+
+      .hero-eyebrow {
+        font-size: 12px;
+        letter-spacing: .4em;
+        gap: 12px
+      }
+
+      .hero-eyebrow::before,
+      .hero-eyebrow::after {
+        flex: 0 0 50px;
+        max-width: 80px
+      }
+
+      .hero-eyebrow svg {
+        height: 26px
+      }
+
+      .hero-meta {
+        font-size: 13.5px;
+        letter-spacing: .12em;
+        line-height: 1.7;
+        max-width: 400px
+      }
+
+      .hero-meta .hm-line {
+        margin-bottom: 5px
+      }
+
+      .hero-meta .hm-loc {
+        font-size: 1em;
+        letter-spacing: .035em
+      }
+
       .hero-ctas {
-        margin-top: 22px;
-        gap: 10px
+        margin-top: 28px;
+        gap: 12px
       }
 
       .hero-ctas .btn {
-        padding: 0 22px;
-        min-height: 48px;
-        font-size: 13px
+        padding: 0 28px;
+        min-height: 52px;
+        font-size: 14px
       }
 
       .hero-ctas .hero-reel {
-        padding: 5px 20px 5px 5px;
-        gap: 8px;
-        min-height: 48px
+        padding: 6px 24px 6px 6px;
+        gap: 10px;
+        min-height: 52px
       }
 
       .hero-ctas .hero-reel .pr {
-        width: 36px;
-        height: 36px
+        width: 38px;
+        height: 38px
       }
 
       .hero-reel {
-        font-size: 12.5px;
-        padding: 12px 10px
+        font-size: 13.5px;
+        padding: 14px 12px
       }
 
       .hero-reel .pr {
-        width: 36px;
-        height: 36px
+        width: 38px;
+        height: 38px
       }
 
       .hero-trust {
-        margin-top: 28px
+        margin-top: 34px
       }
 
       .trust-summary {
-        gap: 7px;
-        padding: 9px 14px;
-        font-size: clamp(10.5px, 1.8vw, 12px)
+        gap: 8px;
+        padding: 10px 16px;
+        font-size: clamp(11px, 1.9vw, 12.5px)
       }
 
       .trust-icon {
-        width: 18px;
-        height: 18px;
-        font-size: 8.5px
+        width: 20px;
+        height: 20px;
+        font-size: 9.5px
+      }
       }
 
       .trust-stars {
@@ -4606,19 +4678,18 @@
       }
 
       #heroInner {
-        /* Clearance below the fixed 92px mobile nav; reduced top/bottom
-           padding + smaller title block so the hero fits instead of
-           stretching the fold. */
-        padding: 118px 16px 44px
+        /* Clearance below the fixed 92px mobile nav; increased top/bottom
+           padding for better vertical centering and breathing room. */
+        padding: 140px 20px 80px
       }
 
       /* Mobile hero title block — slightly larger for impact, still fits 360px screens. */
       #hero h1 {
-        font-size: clamp(26px, 8.5vw, 34px);
-        line-height: 1.1;
-        /* More breathing room below the title on mobile: the meta/buttons/
-           review block is pushed down as one unit, away from the title. */
-        margin: 16px 0 28px
+        font-size: clamp(28px, 9vw, 36px);
+        line-height: 1.12;
+        /* Significantly more breathing room below the title on mobile:
+           the meta/buttons/review block is pushed down as one unit. */
+        margin: 12px 0 40px
       }
 
       .hero-eyebrow {
@@ -4632,15 +4703,17 @@
         align-items: center;
         text-align: center;
         white-space: normal;
-        font-size: 10.5px;
-        letter-spacing: .11em;
-        text-indent: .11em;
-        line-height: 1.9;
-        gap: 6px 12px;
+        font-size: 12px;
+        letter-spacing: .14em;
+        text-indent: .14em;
+        line-height: 2.1;
+        gap: 8px 16px;
         max-width: 360px;
         margin-inline: auto;
-        font-weight: 700;
-        margin-bottom: 18px
+        font-weight: 800;
+        margin-bottom: 24px;
+        color: #FFE1EA;
+        text-shadow: 0 0 14px rgba(255, 77, 126, 1), 0 0 40px rgba(232, 48, 94, .8)
       }
 
       .hero-eyebrow > span {
@@ -4655,36 +4728,42 @@
       }
 
       .hero-eyebrow svg {
-        height: 28px;
-        flex: none
+        height: 32px;
+        flex: none;
+        filter: drop-shadow(0 0 14px rgba(255, 77, 126, .9)) drop-shadow(0 0 30px rgba(255, 175, 46, .5))
       }
 
       .hero-meta {
         /* Bigger, highly legible mobile meta in exactly two centered lines:
            services on line 1, location on line 2 — no balanced-wrap fragments. */
-        font-size: 12.5px;
-        letter-spacing: .025em;
-        line-height: 1.6;
+        font-size: 14px;
+        letter-spacing: .03em;
+        line-height: 1.7;
         text-align: center;
         text-wrap: normal;
-        max-width: 350px;
+        max-width: 380px;
         margin-inline: auto;
-        margin-bottom: 20px
+        margin-bottom: 28px;
+        color: #F0DDE6;
+        text-shadow: 0 0 20px rgba(255, 255, 255, .25)
       }
 
       .hero-meta .hm-line {
         display: block;
         text-wrap: balance;
-        margin-bottom: 4px
+        margin-bottom: 6px;
+        font-weight: 600
       }
 
       .hero-meta .hm-loc {
         display: block;
         white-space: nowrap;
-        font-size: 1em;
-        font-weight: 700;
-        letter-spacing: .03em;
-        text-indent: .02em
+        font-size: 1.05em;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-indent: .03em;
+        color: #FFD76A;
+        text-shadow: 0 0 16px rgba(255, 175, 46, 1), 0 0 40px rgba(255, 175, 46, .6)
       }
 
       #hero h1 .roll-wrap {
@@ -4816,35 +4895,62 @@
 
     /* 480px — small mobile: hero title + meta smaller, fits narrow screens */
     @media(max-width:480px) {
+      #heroInner {
+        padding: 120px 16px 60px
+      }
+
       #hero h1 {
-        font-size: clamp(25px, 8vw, 32px);
-        line-height: 1.12;
+        font-size: clamp(25px, 8.5vw, 32px);
+        line-height: 1.15;
         /* Extra space after the title on small phones (meta block pushed down) */
-        margin: 14px 0 26px
+        margin: 10px 0 36px
       }
 
       .hero-eyebrow {
-        font-size: 10px;
-        letter-spacing: .1em;
-        text-indent: .1em;
+        font-size: 11px;
+        letter-spacing: .12em;
+        text-indent: .12em;
         max-width: 320px;
-        line-height: 1.85;
-        margin-bottom: 16px
+        line-height: 2;
+        margin-bottom: 20px;
+        color: #FFE1EA;
+        text-shadow: 0 0 12px rgba(255, 77, 126, 1), 0 0 36px rgba(232, 48, 94, .8)
       }
 
       .hero-eyebrow svg {
-        height: 28px
+        height: 30px;
+        filter: drop-shadow(0 0 12px rgba(255, 77, 126, .9)) drop-shadow(0 0 26px rgba(255, 175, 46, .5))
       }
 
       .hero-meta {
-        font-size: 11.5px;
-        letter-spacing: .02em;
-        line-height: 1.55;
+        font-size: 12.5px;
+        letter-spacing: .025em;
+        line-height: 1.65;
         text-align: center;
         text-wrap: normal;
         max-width: 330px;
         margin-inline: auto;
-        margin-bottom: 18px
+        margin-bottom: 24px;
+        color: #F0DDE6;
+        text-shadow: 0 0 18px rgba(255, 255, 255, .25)
+      }
+
+      .hero-meta .hm-line {
+        display: block;
+        text-wrap: balance;
+        margin-bottom: 5px;
+        font-weight: 600
+      }
+
+      .hero-meta .hm-loc {
+        display: block;
+        white-space: nowrap;
+        font-size: 1em;
+        font-weight: 800;
+        letter-spacing: .035em;
+        text-indent: .025em;
+        color: #FFD76A;
+        text-shadow: 0 0 14px rgba(255, 175, 46, 1), 0 0 36px rgba(255, 175, 46, .6)
       }
 
       .hero-ctas {
@@ -4853,7 +4959,8 @@
         justify-content: center;
         align-items: center;
         width: 100%;
-        gap: 12px
+        gap: 12px;
+        margin-top: 24px
       }
 
       .hero-ctas .btn,
@@ -4897,7 +5004,7 @@
       }
 
       .hero-trust {
-        margin-top: 30px
+        margin-top: 28px
       }
 
       .trust-summary {
@@ -4951,6 +5058,45 @@
 
     /* 400px — smallest phones: trust pill wraps, hero trust compact */
     @media(max-width:400px) {
+      #heroInner {
+        padding: 100px 12px 50px
+      }
+
+      #hero h1 {
+        font-size: clamp(22px, 8vw, 28px);
+        margin: 8px 0 30px
+      }
+
+      .hero-eyebrow {
+        font-size: 10px;
+        letter-spacing: .1em;
+        text-indent: .1em;
+        max-width: 280px;
+        line-height: 1.9;
+        margin-bottom: 18px;
+      }
+
+      .hero-eyebrow svg {
+        height: 28px
+      }
+
+      .hero-meta {
+        font-size: 11.5px;
+        letter-spacing: .02em;
+        line-height: 1.6;
+        max-width: 290px;
+        margin-bottom: 20px
+      }
+
+      .hero-meta .hm-line {
+        margin-bottom: 4px
+      }
+
+      .hero-meta .hm-loc {
+        font-size: .95em;
+        letter-spacing: .03em
+      }
+
       .trust-summary {
         flex-wrap: nowrap;
         justify-content: center;
@@ -4990,13 +5136,42 @@
       }
 
       .hero-trust {
-        margin-top: 28px
+        margin-top: 26px
       }
 
       .hero-ctas {
         /* A little more gap between the meta lines and the buttons */
-        margin-top: 26px;
-        gap: 10px
+        margin-top: 22px;
+        gap: 8px
+      }
+
+      .hero-ctas .btn {
+        padding: 0 16px;
+        min-height: 42px;
+        font-size: 11.5px
+      }
+
+      .hero-ctas .hero-reel {
+        padding: 3px 14px 3px 3px;
+        gap: 5px;
+        min-height: 42px
+      }
+
+      .hero-ctas .hero-reel .pr {
+        width: 30px;
+        height: 30px
+      }
+
+      .hero-reel {
+        font-size: 11px;
+        padding: 8px 6px
+      }
+
+      .hero-reel .pr {
+        width: 30px;
+        height: 30px
+      }
+    }
       }
 
       .hero-ctas .btn,
