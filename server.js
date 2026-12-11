@@ -234,8 +234,9 @@ app.post('/api/enquiry', async (req, res) => {
   let emailed = false;
   try {
     emailed = await sendEnquiryEmail(enquiry);
+    console.log('[enquiry] email send result:', emailed);
   } catch (err) {
-    console.error(`[email] Failed to email enquiry ${enquiry.id} to ${NOTIFY_EMAIL}:`, err.message);
+    console.error(`[email] Failed to email enquiry ${enquiry.id} to ${NOTIFY_EMAIL}:`, err.message, err.stack);
   }
 
   res.status(201).json({ ok: true, id: enquiry.id, receivedAt: enquiry.receivedAt, emailed });
@@ -271,8 +272,13 @@ if (!isVercel) {
 }
 
 app.use((err, _req, res, _next) => {
-  console.error(err);
-  res.status(500).json({ ok: false, error: 'Internal server error' });
+  // Malformed JSON from body-parser should be a 400, not a 500.
+  if (err && (err.type === 'entity.parse.failed' || err instanceof SyntaxError && err.status === 400)) {
+    return res.status(400).json({ ok: false, error: 'Invalid JSON in request body.' });
+  }
+  const status = (err && (err.status || err.statusCode)) || 500;
+  if (status >= 500) console.error('[server] error:', err && err.message ? err.message : err);
+  res.status(status).json({ ok: false, error: status === 400 ? (err.message || 'Bad request') : 'Internal server error' });
 });
 
 function startListening() {
