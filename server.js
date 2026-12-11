@@ -1,13 +1,12 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-const net = require('net');
 const nodemailer = require('nodemailer');
 
 // Local dev only: load .env if present. On Vercel these vars come from the
-// dashboard (Project → Settings → Environment Variables) — no file needed.
+// dashboard (Project â†’ Settings â†’ Environment Variables) â€” no file needed.
 if (!process.env.VERCEL) {
-  try { process.loadEnvFile(path.join(__dirname, '.env')); } catch { /* no .env — fine */ }
+  try { process.loadEnvFile(path.join(__dirname, '.env')); } catch { /* no .env â€” fine */ }
 }
 
 const app = express();
@@ -29,7 +28,7 @@ if (!isVercel) {
 
 // --- Enquiry storage -------------------------------------------------------
 // Locally this persists to data/enquiries.json. On Vercel the filesystem is
-// read-only/ephemeral, so writes are skipped gracefully — the enquiry still
+// read-only/ephemeral, so writes are skipped gracefully â€” the enquiry still
 // returns success (and the visitor's details go to WhatsApp regardless).
 function ensureStore() {
   if (isVercel) return;
@@ -103,7 +102,7 @@ function enforceMaxEnquiries(list, max = 5000) {
 // --- Email notifications ---------------------------------------------------
 // Every new enquiry is emailed straight away to ENQUIRY_NOTIFY_EMAIL
 // (trivaan.info@gmail.com by default) via Gmail SMTP. Credentials come from
-// env vars only — never commit them. If email is not configured or fails, the
+// env vars only â€” never commit them. If email is not configured or fails, the
 // enquiry is still saved and the visitor still gets WhatsApp + confirmation.
 const NOTIFY_EMAIL = process.env.ENQUIRY_NOTIFY_EMAIL || 'trivaan.info@gmail.com';
 const GMAIL_USER = process.env.GMAIL_USER || '';
@@ -125,43 +124,43 @@ function escapeHtml(value) {
 }
 
 function formatBudget(value) {
-  if (!value) return '—';
-  const known = { '<1': 'Under ₹1 Lakh', '1-3': '₹1–3 Lakh', '3-8': '₹3–8 Lakh', '8+': '₹8 Lakh+', 'ns': 'Not sure yet' };
+  if (!value) return 'â€”';
+  const known = { '<1': 'Under â‚¹1 Lakh', '1-3': 'â‚¹1â€“3 Lakh', '3-8': 'â‚¹3â€“8 Lakh', '8+': 'â‚¹8 Lakh+', 'ns': 'Not sure yet' };
   return known[value] || value;
 }
 
 async function sendEnquiryEmail(enquiry) {
   if (!mailTransporter) {
-    console.warn('[email] Skipped — set GMAIL_USER and GMAIL_APP_PASSWORD (see GUIDE-EMAIL-SETUP.md).');
+    console.warn('[email] Skipped â€” set GMAIL_USER and GMAIL_APP_PASSWORD (see GUIDE-EMAIL-SETUP.md).');
     return false;
   }
   const rows = [
     ['Enquiry ID', enquiry.id],
     ['Name', enquiry.name],
     ['Phone', enquiry.phone],
-    ['Email', enquiry.email || '—'],
+    ['Email', enquiry.email || 'â€”'],
     ['Event type', enquiry.type],
-    ['Event date', enquiry.date || '—'],
-    ['Guests', enquiry.guests || '—'],
+    ['Event date', enquiry.date || 'â€”'],
+    ['Guests', enquiry.guests || 'â€”'],
     ['City', enquiry.city],
     ['Budget', formatBudget(enquiry.budget)],
     ['Submitted at', enquiry.receivedAt]
   ];
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n')
-    + `\n\nMessage:\n${enquiry.message || '—'}`
+    + `\n\nMessage:\n${enquiry.message || 'â€”'}`
     + `\n\nSource: ${enquiry.source}`;
   const html = '<h2 style="font-family:Arial,sans-serif">New enquiry from the Trivaan website</h2>'
     + '<table style="font-family:Arial,sans-serif;border-collapse:collapse">'
     + rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#666"><b>${escapeHtml(k)}</b></td><td style="padding:6px 0">${escapeHtml(v)}</td></tr>`).join('')
     + '</table>'
-    + `<p style="font-family:Arial,sans-serif"><b>Message:</b><br>${escapeHtml(enquiry.message || '—').replaceAll('\n', '<br>')}</p>`
-    + `<p style="font-family:Arial,sans-serif;color:#888">Source: ${escapeHtml(enquiry.source)} · ID: ${escapeHtml(enquiry.id)}</p>`;
+    + `<p style="font-family:Arial,sans-serif"><b>Message:</b><br>${escapeHtml(enquiry.message || 'â€”').replaceAll('\n', '<br>')}</p>`
+    + `<p style="font-family:Arial,sans-serif;color:#888">Source: ${escapeHtml(enquiry.source)} Â· ID: ${escapeHtml(enquiry.id)}</p>`;
 
   await mailTransporter.sendMail({
     from: `"Trivaan Website" <${GMAIL_USER}>`,
     to: NOTIFY_EMAIL,
     replyTo: enquiry.email || undefined,
-    subject: `New enquiry ${enquiry.id} — ${enquiry.name} (${enquiry.type})`,
+    subject: `New enquiry ${enquiry.id} â€” ${enquiry.name} (${enquiry.type})`,
     text,
     html
   });
@@ -223,7 +222,7 @@ app.post('/api/enquiry', async (req, res) => {
     list.unshift(enquiry);
     writeEnquiries(enforceMaxEnquiries(list));
   } catch (err) {
-    // Storage is best-effort (e.g. read-only on Vercel) — never fail the visitor.
+    // Storage is best-effort (e.g. read-only on Vercel) â€” never fail the visitor.
     console.error('[enquiry] storage failed:', err.message);
   }
 
@@ -231,7 +230,7 @@ app.post('/api/enquiry', async (req, res) => {
 
   // Email the enquiry to trivaan.info@gmail.com right away. Awaited so the
   // send completes before the serverless function freezes (Vercel). Failures
-  // are logged only — the enquiry is already saved and the visitor proceeds.
+  // are logged only â€” the enquiry is already saved and the visitor proceeds.
   let emailed = false;
   try {
     emailed = await sendEnquiryEmail(enquiry);
@@ -244,7 +243,7 @@ app.post('/api/enquiry', async (req, res) => {
 
 app.get('/api/enquiries', (req, res) => {
   // Local admin backup only. On Vercel nothing is persisted to disk, so this
-  // returns an empty list — enquiries reach the business via WhatsApp.
+  // returns an empty list â€” enquiries reach the business via WhatsApp.
   // When ADMIN_KEY is set (recommended on Vercel), require it so enquiry data
   // is never publicly readable: pass ?key=YOUR_KEY or header x-admin-key.
   const adminKey = process.env.ADMIN_KEY || '';
@@ -259,7 +258,7 @@ app.get('/api/enquiries', (req, res) => {
 });
 
 // Local-only conveniences (on Vercel these are served as static files instead):
-// /admin → public/admin.html, and any unmatched non-API path → the landing page.
+// /admin â†’ public/admin.html, and any unmatched non-API path â†’ the landing page.
 if (!isVercel) {
   app.get('/admin', (_req, res) => {
     res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
@@ -276,27 +275,11 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ ok: false, error: 'Internal server error' });
 });
 
-function portIsServing(port, timeoutMs = 600) {
-  return new Promise((resolve) => {
-    const sock = new net.Socket();
-    let done = false;
-    const finish = (v) => { if (!done) { done = true; try { sock.destroy(); } catch (_) {} resolve(v); } };
-    sock.once('connect', () => finish(true));
-    sock.once('error', () => finish(false));
-    sock.setTimeout(timeoutMs, () => finish(false));
-    sock.connect(port, '127.0.0.1');
-  });
-}
-
-async function startListening() {
-  const already = await portIsServing(PORT);
-  if (already) {
-    console.log('');
-    console.log(`Trivaan site already running at http://localhost:${PORT}`);
-    console.log('Open that URL, or use a different port:  $env:PORT=3211; npm run dev');
-    process.exit(0);
-    return;
-  }
+function startListening() {
+  // Just try to listen. A pre-flight port probe can false-positive on a
+  // dying/restarting (--watch) socket and exit without ever serving, which
+  // left `npm run dev` looking started while localhost refused connections.
+  // EADDRINUSE below is the reliable "already running" signal.
   const s = app.listen(PORT, () => {
     ensureStore();
     console.log(`Trivaan site running at http://localhost:${PORT}`);
@@ -304,7 +287,7 @@ async function startListening() {
     if (mailTransporter) {
       console.log(`Email: new enquiries will be sent to ${NOTIFY_EMAIL}`);
     } else {
-      console.log('Email: NOT configured — set GMAIL_USER + GMAIL_APP_PASSWORD (see GUIDE-EMAIL-SETUP.md). Enquiries still save + go to WhatsApp.');
+      console.log('Email: NOT configured â€” set GMAIL_USER + GMAIL_APP_PASSWORD (see GUIDE-EMAIL-SETUP.md). Enquiries still save + go to WhatsApp.');
     }
   });
   s.on('error', (err) => {
