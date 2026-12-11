@@ -489,10 +489,8 @@
 
     .brand img,
     .brand svg {
-      /* Desktop 92px in a 112px bar = 10px clearance above/below, never clipped at top.
-         logo.svg (320x240) is drawn edge-to-edge, so this height is the
-         actual visible crest height. At 92px it renders ~106px wide. */
-      height: 92px;
+      /* Desktop 64px in a 112px bar — wordmark-only logo (420x120), centered. */
+      height: 64px;
       width: auto;
       max-width: 280px;
       object-fit: contain;
@@ -508,34 +506,34 @@
       transform-origin: left center
     }
 
-    /* Tablet — logo 96px in a 100px bar (2px clearance top/bottom) */
+    /* Tablet — wordmark logo 60px in a 100px bar */
     @media (max-width: 768px) {
       :root { --nav-h: 100px; --gut: 18px; }
       .brand img,
-      .brand svg { height: 96px; max-width: 260px }
+      .brand svg { height: 60px; max-width: 260px }
     }
 
-    /* Phone — logo 88px in a 92px bar (2px clearance top/bottom). */
+    /* Phone — wordmark logo 56px in a 92px bar. */
     @media (max-width: 640px) {
       :root { --nav-h: 92px; --gut: 16px; }
       .brand img,
-      .brand svg { height: 88px; max-width: 260px }
+      .brand svg { height: 56px; max-width: 260px }
       #topnav .container { gap: 14px }
     }
 
     @media (max-width: 480px) {
       :root { --nav-h: 88px; }
       .brand img,
-      .brand svg { height: 80px; max-width: 220px }
+      .brand svg { height: 52px; max-width: 220px }
       #topnav .container { gap: 12px }
     }
 
-    /* Very small phones — logo 72px in a 80px bar; max-width keeps it from
+    /* Very small phones — wordmark 46px in a 80px bar; max-width keeps it from
        crowding the controls on a 320px screen */
     @media (max-width: 360px) {
       :root { --nav-h: 80px; --gut: 14px; }
       .brand img,
-      .brand svg { height: 72px; max-width: 180px }
+      .brand svg { height: 46px; max-width: 180px }
       #topnav .container { gap: 10px }
     }
 
@@ -3413,7 +3411,8 @@
       justify-content: center
     }
 
-    .fb-brand svg {
+    .fb-brand svg,
+    .fb-brand img {
       height: 30px;
       width: auto
     }
@@ -5399,7 +5398,7 @@
   <header id="topnav">
     <div class="container">
       <a class="brand" href="#hero" aria-label="Trivaan Entertainment — home">
-        <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="320" height="240">
+        <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="420" height="120">
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="spy-link" href="#about" data-spy="about" data-i18n="nav_about">About Us</a>
@@ -5446,37 +5445,6 @@
       <div class="hero-scrim" aria-hidden="true"></div>
       <div id="heroInner">
         <div class="hero-eyebrow ent" style="animation-delay:.1s">
-          <svg viewBox="0 0 200 136" aria-hidden="true">
-            <defs>
-              <linearGradient id="lgHeroGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FFE9A8" />
-                <stop offset="35%" stop-color="#F5C542" />
-                <stop offset="62%" stop-color="#C9932B" />
-                <stop offset="100%" stop-color="#FFD76A" />
-              </linearGradient>
-              <linearGradient id="lgHeroRail" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#C21E4F" />
-                <stop offset="50%" stop-color="#FF4D7E" />
-                <stop offset="100%" stop-color="#C21E4F" />
-              </linearGradient>
-            </defs>
-            <path d="M100 31 C89 55 69 67 46 72 C39 73.5 33 74 29 73.5 L49 119 L151 119 L171 73.5 C167 74 161 73.5 154 72 C131 67 111 55 100 31 Z" fill="#fff" />
-            <path d="M92 53 Q100 39 108 53" fill="none" stroke="#FFD76A" stroke-width="2.2" stroke-linecap="round" />
-            <rect x="91" y="55" width="18" height="34" rx="9" fill="#6E102F" />
-            <path d="M97 86 L103 86 L102.3 117 L97.7 117 Z" fill="#6E102F" />
-            <rect x="88" y="114" width="24" height="3.6" rx="1.8" fill="#6E102F" />
-            <rect x="91" y="64" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="103.5" y="64" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="91" y="69.5" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="103.5" y="69.5" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="91" y="75" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="103.5" y="75" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="42" y="112" width="116" height="2.4" rx="1.2" fill="url(#lgHeroGold)" opacity=".78" />
-            <path d="M100 10 L101.8 16 L107.3 17.4 L101.8 18.8 L100 24.5 L98.2 18.8 L92.7 17.4 L98.2 16 Z" fill="#FFD76A" />
-            <circle cx="42" cy="54" r="2" fill="#FFD76A" />
-            <circle cx="158" cy="54" r="2" fill="#FFD76A" />
-            <rect x="14" y="117" width="172" height="7" rx="3.5" fill="url(#lgHeroRail)" opacity=".96" />
-          </svg>
           <span data-i18n="hero_eyebrow">Trivaan Entertainment · Event Management</span>
         </div>
         <h1 class="ent" style="animation-delay:.25s" data-i18n="hero_title">We Make Events <span
@@ -5762,29 +5730,7 @@
     <div class="foot-bottom rv" style="--d:.1s">
       <div class="container">
         <span class="fb-brand">
-          <svg viewBox="0 0 200 136" aria-hidden="true">
-            <defs>
-              <linearGradient id="lgFbGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FFE9A8" />
-                <stop offset="35%" stop-color="#F5C542" />
-                <stop offset="62%" stop-color="#C9932B" />
-                <stop offset="100%" stop-color="#FFD76A" />
-              </linearGradient>
-            </defs>
-            <path d="M100 31 C89 55 69 67 46 72 C39 73.5 33 74 29 73.5 L49 119 L151 119 L171 73.5 C167 74 161 73.5 154 72 C131 67 111 55 100 31 Z" fill="#fff" />
-            <path d="M92 53 Q100 39 108 53" fill="none" stroke="#FFD76A" stroke-width="2.2" stroke-linecap="round" />
-            <rect x="91" y="55" width="18" height="34" rx="9" fill="#6E102F" />
-            <path d="M97 86 L103 86 L102.3 117 L97.7 117 Z" fill="#6E102F" />
-            <rect x="88" y="114" width="24" height="3.6" rx="1.8" fill="#6E102F" />
-            <rect x="91" y="64" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="103.5" y="64" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="91" y="69.5" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="103.5" y="69.5" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="91" y="75" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="103.5" y="75" width="5.5" height="2.5" rx="1.25" fill="#fff" />
-            <rect x="42" y="112" width="116" height="2.4" rx="1.2" fill="url(#lgFbGold)" opacity=".82" />
-            <rect x="14" y="117" width="172" height="7" rx="3.5" fill="#F5C542" />
-          </svg>
+          <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="420" height="120">
           <span class="fb-copy" data-i18n="copyright">© 2026 Trivaan Entertainment. All rights reserved.</span>
         </span>
         <div class="foot-social">
