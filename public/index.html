@@ -1572,38 +1572,6 @@
       background: #fff
     }
 
-    .upload-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 18px;
-      flex-wrap: wrap
-    }
-
-    .upload-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      border: 1px dashed var(--line2);
-      border-radius: 999px;
-      padding: 9px 18px;
-      transition: .2s;
-      cursor: pointer
-    }
-
-    .upload-btn:hover {
-      color: var(--pink-hot);
-      border-color: var(--pink-hot)
-    }
-
-    .upload-btn svg {
-      width: 15px;
-      height: 15px
-    }
-
     #about .btn {
       margin-top: 34px
     }
@@ -5806,7 +5774,7 @@
       svc: ["photo-1501281668745-f7f57925c3b4", "photo-1519741497674-611481863552", "photo-1540575467063-178a50c2df87", "photo-1492684223066-81342ee5ff30", "photo-1508700115892-45ecd05ae2ad", "photo-1470225620780-dba8ba36b745"],
       reel: ["photo-1470229722913-7c0e2dbbafd3", "photo-1519741497674-611481863552", "photo-1540575467063-178a50c2df87", "photo-1492684223066-81342ee5ff30", "photo-1508700115892-45ecd05ae2ad", "photo-1516450360452-9312f5e86fc7"]
     };
-    /* Put your own hosted showreel URL here (or use the in-page "Use your showreel" button): */
+    /* Fixed hosted showreel URL (no in-page upload feature): */
     window.TRIVAAN_VIDEO = window.TRIVAAN_VIDEO || "/best-event-showreel.mp4";
     const REMOTE_VIDEOS = [
       "https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4",
@@ -5822,7 +5790,6 @@
         about_eyebrow: "About Us · Since 2016 · Kolkata, India", about_title: "The Story of Trivaan Entertainment",
         about_para: "Trivaan Entertainment began in 2016 with one stage in Kolkata and one belief: every celebration deserves world-class production. Today we're a full-stack event house — we design, produce and deliver concerts, weddings, corporate summits and cultural festivals across Eastern India, with in-house sound, lighting, staging and artist management. One team. One contract. Zero hand-offs. From the first mood-board to the final teardown.",
         stat_events: "Events Delivered", stat_years: "Years of Craft", stat_cities: "Cities Covered", video_cap: "Company Showreel · 2026",
-        up_video: "Use your showreel (MP4)", up_photos: "Add your event photos",
         about_cta: "Start Planning With Us", about_cred: "In-house production · <em>400+ events</em> · trusted by families, brands &amp; institutions",
         svc_eyebrow: "Our Services", svc_title: "What We Do,<br><span class='grad'>End to End</span>", svc_para: "Six specialist verticals, one production team. Pick the service that matches your event — we shape everything else around it.", svc_cta: "Get a quote",
         pkg_eyebrow: "Transparent Starting Points", pkg_title: "Packages &amp; <span class='grad'>Pricing</span>", pkg_para: "Every event is custom. These starting points help you budget — final quotes depend on scale, venue and production design.",
@@ -5842,7 +5809,7 @@
         q_done_t: "Request received!", q_done_p: "We've opened WhatsApp with your details pre-filled — just tap Send to confirm your request. A producer will also call you within 24 hours.",
         q_wa: "WhatsApp us now", q_done: "Done", q_summary: "Your brief",
         err_name: "Please enter your name (min 2 characters).", err_phone: "Please enter a valid 10-digit mobile number.", err_type: "Please choose an event type.",
-        toast_quote: "Quote request sent — we'll be in touch!", toast_media: "Your media is live on this page (this session).",
+        toast_quote: "Quote request sent — we'll be in touch!",
         pl_t: "Trivaan Entertainment — Showreel", pl_s: "2026 · sound on", pl_cap: "A decade of concerts, weddings, corporate & cultural productions across Eastern India.",
         privacy_t: "Privacy Policy", faq_t: "Frequently Asked Questions",
         type_concert: "Concert / Live Show", type_wedding: "Wedding / Sangeet", type_corporate: "Corporate / Conference", type_festival: "Cultural Festival", type_private: "Private Party", type_artist: "Artist Management", type_other: "Other"
@@ -5855,7 +5822,6 @@
         about_eyebrow: "আমাদের কথা · ২০১৬ থেকে · কলকাতা", about_title: "ত্রিভান এন্টারটেইনমেন্টের গল্প",
         about_para: "২০১৬ সালে কলকাতার একটি মঞ্চ দিয়ে ত্রিভানের শুরু — একটি বিশ্বাস নিয়ে: প্রতিটি উদযাপনই বিশ্বমানের প্রযোজনার দাবি রাখে। আজ আমরা একটি সম্পূর্ণ ইভেন্ট ম্যানেজমেন্ট হাউস: পূর্ব ভারতজুড়ে কনসার্ট, বিয়ে, কর্পোরেট সামিট ও সাংস্কৃতিক উৎসব ডিজাইন, প্রযোজনা ও ডেলিভার করি — নিজস্ব সাউন্ড, লাইট, স্টেজ ও শিল্পী ব্যবস্থাপনা সহ। এক টিম, এক চুক্তি, কোনো হ্যান্ড-অফ নেই।",
         stat_events: "ইভেন্ট ডেলিভার", stat_years: "বছরের অভিজ্ঞতা", stat_cities: "শহর", video_cap: "কোম্পানি শোরিল · 2026",
-        up_video: "আপনার শোরিল (MP4) দিন", up_photos: "আপনার ইভেন্টের ছবি যোগ করুন",
         about_cta: "আমাদের সাথে প্ল্যান শুরু করুন", about_cred: "নিজস্ব প্রযোজনা · <em>৪০০+ ইভেন্ট</em> · পরিবার, ব্র্যান্ড ও প্রতিষ্ঠানের আস্থা",
         svc_eyebrow: "আমাদের সেবা", svc_title: "আমরা যা করি,<br><span class='grad'>শুরু থেকে শেষ</span>", svc_para: "ছয়টি বিশেষ বিভাগ, এক প্রযোজনা টিম। আপনার ইভেন্টের কথা জানাতে একটি সেবা বাছুন।", svc_cta: "কোটেশন নিন",
         pkg_eyebrow: "স্বচ্ছ শুরুর মূল্য", pkg_title: "প্যাকেজ ও <span class='grad'>মূল্য</span>", pkg_para: "প্রতিটি ইভেন্ট কাস্টম, তবে এই শুরুর মূল্য বাজেটে সাহায্য করবে। চূড়ান্ত কোটেশন স্কেল, ভেন্যু ও ডিজাইনের উপর নির্ভর করে।",
@@ -5875,7 +5841,7 @@
         q_done_t: "অনুরোধ পাওয়া গেছে!", q_done_p: "আপনার বিবরণে হোয়াটসঅ্যাপ খুলেছি — শুধু Send ট্যাপ করে নিশ্চিত করুন। একজন প্রযোজকও ২৪ ঘণ্টায় কল করবেন।",
         q_wa: "এখনই হোয়াটসঅ্যাপ", q_done: "সম্পন্ন", q_summary: "আপনার ব্রিফ",
         err_name: "নাম লিখুন (কমপক্ষে ২ অক্ষর)।", err_phone: "সঠিক ১০-সংখ্যার নম্বর দিন।", err_type: "ইভেন্টের ধরন বাছুন।",
-        toast_quote: "কোটেশন অনুরোধ পাঠানো হয়েছে!", toast_media: "আপনার মিডিয়া এই পেজে লাইভ (এই সেশনে)।",
+        toast_quote: "কোটেশন অনুরোধ পাঠানো হয়েছে!",
         pl_t: "ত্রিভান এন্টারটেইনমেন্ট — শোরিল", pl_s: "2026 · সাউন্ড অন", pl_cap: "পূর্ব ভারতজুড়ে এক দশকের কনসার্ট, বিয়ে, কর্পোরেট ও সাংস্কৃতিক প্রযোজনা।",
         privacy_t: "প্রাইভেসি নীতি", faq_t: "সাধারণ প্রশ্নোত্তর",
         type_concert: "কনসার্ট / লাইভ শো", type_wedding: "বিয়ে / সangeet", type_corporate: "কর্পোরেট / কনফারেন্স", type_festival: "সাংস্কৃতিক উৎসব", type_private: "প্রাইভেট পার্টি", type_artist: "শিল্পী ব্যবস্থাপনা", type_other: "অন্যান্য"
@@ -5888,7 +5854,6 @@
         about_eyebrow: "हमारे बारे में · 2016 से · कोलकाता, भारत", about_title: "त्रिवान एंटरटेनमेंट की कहानी",
         about_para: "त्रिवान एंटरटेनमेंट की शुरुआत 2016 में कोलकाता के एक मंच से हुई — एक विश्वास के साथ: हर जश्न विश्वस्तरीय प्रोडक्शन का हकदार है। आज हम एक पूर्ण इवेंट हाउस हैं — पूर्वी भारत भर में कॉन्सर्ट, शादी, कॉर्पोरेट समिट और सांस्कृतिक महोत्सव डिज़ाइन, प्रोड्यूस और डिलीवर करते हैं, अपने इन-हाउस साउंड, लाइटिंग, स्टेज और आर्टिस्ट मैनेजमेंट के साथ। एक टीम। एक कॉन्ट्रैक्ट। कोई हैंड-ऑफ़ नहीं। पहले मूड-बोर्ड से आखिरी teardown तक।",
         stat_events: "इवेंट डिलीवर", stat_years: "साल का अनुभव", stat_cities: "शहर", video_cap: "कंपनी शो-reel · 2026",
-        up_video: "अपना शो-reel (MP4) डालें", up_photos: "अपने इवेंट की तस्वीरें जोड़ें",
         about_cta: "हमारे साथ प्लानिंग शुरू करें", about_cred: "इन-हाउस प्रोडक्शन · <em>400+ इवेंट</em> · परिवारों, ब्रांडों और संस्थानों का भरोसा",
         svc_eyebrow: "हमारी सेवाएँ", svc_title: "हम क्या करते हैं,<br><span class=\'grad\'>शुरू से अंत तक</span>", svc_para: "छह विशेष verticals, एक प्रोडक्शन टीम। अपने इवेंट से मेल खाने वाली सेवा चुनें — बाकी सब हम उसी के इर्द-गिर्द आकार देंगे।", svc_cta: "कोटेशन लें",
         pkg_eyebrow: "पारदर्शी शुरुआती दाम", pkg_title: "पैकेज और <span class=\'grad\'>कीमत</span>", pkg_para: "हर इवेंट कस्टम होता है। ये शुरुआती दाम बजट बनाने में मदद करते हैं — अंतिम कोटेशन स्केल, वेन्यू और प्रोडक्शन डिज़ाइन पर निर्भर करता है।",
@@ -5908,7 +5873,7 @@
         q_done_t: "अनुरोध मिल गया!", q_done_p: "आपकी जानकारी के साथ WhatsApp खोल दिया है — बस Send दबाकर कन्फर्म करें। एक प्रोड्यूसर भी 24 घंटों के भीतर कॉल करेगा।",
         q_wa: "अभी WhatsApp करें", q_done: "हो गया", q_summary: "आपकी जानकारी",
         err_name: "कृपया अपना नाम डालें (कम से कम 2 अक्षर)।", err_phone: "कृपया सही 10-अंकीय मोबाइल नंबर डालें।", err_type: "कृपया इवेंट का प्रकार चुनें।",
-        toast_quote: "कोटेशन अनुरोध भेज दिया गया — हम संपर्क करेंगे!", toast_media: "आपका मीडिया इस पेज पर लाइव है (इस सत्र के लिए)।",
+        toast_quote: "कोटेशन अनुरोध भेज दिया गया — हम संपर्क करेंगे!",
         pl_t: "त्रिवान एंटरटेनमेंट — शो-reel", pl_s: "2026 · साउंड ऑन", pl_cap: "पूर्वी भारत भर में एक दशक के कॉन्सर्ट, शादी, कॉर्पोरेट और सांस्कृतिक प्रोडक्शन।",
         privacy_t: "गोपनीयता नीति", faq_t: "अक्सर पूछे जाने वाले प्रश्न",
         type_concert: "कॉन्सर्ट / लाइव शो", type_wedding: "शादी / संगीत", type_corporate: "कॉर्पोरेट / कॉन्फ़्रेंस", type_festival: "सांस्कृतिक महोत्सव", type_private: "प्राइवेट पार्टी", type_artist: "आर्टिस्ट मैनेजमेंट", type_other: "अन्य"
@@ -6059,11 +6024,10 @@
       { card: 1, h: "Let's craft yours", p: "trivaan.info@gmail.com" }];
 
     /* ============ state ============ */
-    let galFilter = "all", galList = [], galPos = 0, userVideoURL = null;
+    let galFilter = "all", galList = [], galPos = 0;
 
     /* ============ video resolution ============ */
     function resolveVideo(cb) {
-      if (userVideoURL) return cb(userVideoURL);
       if (window.TRIVAAN_VIDEO) return cb(window.TRIVAAN_VIDEO);
       let i = 0;
       const tryNext = () => {
@@ -6552,13 +6516,11 @@
       <button class="icon-btn" id="plFs" aria-label="Fullscreen">${IC.fs}</button>
       <button class="mute-btn" aria-label="Toggle sound" aria-pressed="${soundOn}"></button>
     </div>
-    <div class="pl-foot"><span class="pl-capline">${t("pl_cap")}</span>
-      <label class="upload-btn" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M6.5 10.5L12 16l5.5-5.5M4 19.5h16"/></svg><span data-i18n="up_video">Use your showreel (MP4)</span><input type="file" id="plUp" accept="video/*" hidden></label>
-    </div>`,
+    <div class="pl-foot"><span class="pl-capline">${t("pl_cap")}</span></div>`,
         () => { stopMusic(); if (pl.anim) { removeAnimator(pl.anim); pl.anim = null; } if (pl.video) { pl.video.pause(); pl.video.src = ""; } pl.video = null; pl.mode = null; }, 1040);
       syncMuteUI();
       $$(".mute-btn", sheet).forEach(b => b.addEventListener("click", () => setSound(!soundOn)));
-      $("#plUp").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; userVideoURL = URL.createObjectURL(f); toast(t("toast_media")); closeModal(true); openShowreel(); });
+
       $("#plPlay").addEventListener("click", togglePl);
       $("#plFs").addEventListener("click", () => { const st = $("#plStage"); if (document.fullscreenElement) document.exitFullscreen(); else if (st.requestFullscreen) st.requestFullscreen(); });
       $("#plProg").addEventListener("click", e => {
@@ -6777,7 +6739,7 @@
     $("#videoWrap").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openShowreel(); } });
     $("#heroReel").addEventListener("click", openShowreel);
     $$(".lang-btn").forEach(b => b.addEventListener("click", () => { lang = lang === "en" ? "bn" : lang === "bn" ? "hi" : "en"; store.set("tv_lang", lang); uiTick(); applyLang(); heroRoll(); }));
-    /* upload UI removed — video below uses the fixed /best-event-showreel.mp4 */
+    /* showreel upload feature removed — player uses the fixed /best-event-showreel.mp4 */
 
     /* ============ tilt ============ */
     function bindTilt() {
