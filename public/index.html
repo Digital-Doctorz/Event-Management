@@ -5234,6 +5234,28 @@
       }
     }
 
+    /* Fluid mobile hero offset: the whole block (eyebrow → title → meta →
+       CTAs → trust pill) slides down together as the screen gets taller.
+       Using svh keeps it stable while mobile browser bars collapse, and the
+       clamp caps keep clear space above the scroll hint on short phones. */
+    @media(max-width:400px) {
+      #heroInner {
+        padding-top: clamp(140px, calc(100svh * .26), 200px)
+      }
+    }
+
+    @media(min-width:401px) and (max-width:480px) {
+      #heroInner {
+        padding-top: clamp(160px, calc(100svh * .26), 220px)
+      }
+    }
+
+    @media(min-width:481px) and (max-width:640px) {
+      #heroInner {
+        padding-top: clamp(180px, calc(100svh * .26), 240px)
+      }
+    }
+
     /* reduced motion */
     @media(prefers-reduced-motion:reduce) {
       html {
