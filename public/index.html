@@ -4612,36 +4612,35 @@
         padding: 118px 16px 44px
       }
 
-      /* Mobile hero title block — scaled down so it doesn't dominate the
-         viewport. Cap (32px) < longest roll word "UNFORGETTABLE" so it fits
-         a 360px screen; tighter margins reclaim vertical space. */
+      /* Mobile hero title block — slightly larger for impact, still fits 360px screens. */
       #hero h1 {
-        font-size: clamp(24px, 8vw, 32px);
-        line-height: 1.12;
+        font-size: clamp(26px, 8.5vw, 34px);
+        line-height: 1.1;
         /* More breathing room below the title on mobile: the meta/buttons/
            review block is pushed down as one unit, away from the title. */
-        margin: 16px 0 26px
+        margin: 16px 0 28px
       }
 
       .hero-eyebrow {
         /* Stacked, centered eyebrow for mobile (same center axis as the h1):
            crest icon on its own line, then the text centered below it —
            wraps cleanly instead of running off the right edge. Heavier weight
-           for stronger brand presence on small screens. */
+           for stronger brand presence on small screens. Slightly larger. */
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
         text-align: center;
         white-space: normal;
-        font-size: 9.5px;
-        letter-spacing: .12em;
-        text-indent: .12em;
-        line-height: 1.85;
-        gap: 5px 10px;
-        max-width: 340px;
+        font-size: 10.5px;
+        letter-spacing: .11em;
+        text-indent: .11em;
+        line-height: 1.9;
+        gap: 6px 12px;
+        max-width: 360px;
         margin-inline: auto;
-        font-weight: 700
+        font-weight: 700;
+        margin-bottom: 18px
       }
 
       .hero-eyebrow > span {
@@ -4663,24 +4662,28 @@
       .hero-meta {
         /* Bigger, highly legible mobile meta in exactly two centered lines:
            services on line 1, location on line 2 — no balanced-wrap fragments. */
-        font-size: 11.5px;
-        letter-spacing: .02em;
-        line-height: 1.55;
+        font-size: 12.5px;
+        letter-spacing: .025em;
+        line-height: 1.6;
         text-align: center;
         text-wrap: normal;
-        max-width: 340px;
-        margin-inline: auto
+        max-width: 350px;
+        margin-inline: auto;
+        margin-bottom: 20px
       }
 
       .hero-meta .hm-line {
         display: block;
-        text-wrap: balance
+        text-wrap: balance;
+        margin-bottom: 4px
       }
 
       .hero-meta .hm-loc {
         display: block;
         white-space: nowrap;
-        font-size: .96em;
+        font-size: 1em;
+        font-weight: 700;
+        letter-spacing: .03em;
         text-indent: .02em
       }
 
@@ -4814,31 +4817,34 @@
     /* 480px — small mobile: hero title + meta smaller, fits narrow screens */
     @media(max-width:480px) {
       #hero h1 {
-        font-size: clamp(23px, 7.5vw, 30px);
-        line-height: 1.14;
+        font-size: clamp(25px, 8vw, 32px);
+        line-height: 1.12;
         /* Extra space after the title on small phones (meta block pushed down) */
-        margin: 14px 0 24px
+        margin: 14px 0 26px
       }
 
       .hero-eyebrow {
-        font-size: 9px;
+        font-size: 10px;
         letter-spacing: .1em;
         text-indent: .1em;
-        max-width: 310px
+        max-width: 320px;
+        line-height: 1.85;
+        margin-bottom: 16px
       }
 
       .hero-eyebrow svg {
-        height: 30px
+        height: 28px
       }
 
       .hero-meta {
-        font-size: 11px;
-        letter-spacing: .015em;
-        line-height: 1.5;
+        font-size: 11.5px;
+        letter-spacing: .02em;
+        line-height: 1.55;
         text-align: center;
         text-wrap: normal;
-        max-width: 320px;
-        margin-inline: auto
+        max-width: 330px;
+        margin-inline: auto;
+        margin-bottom: 18px
       }
 
       .hero-ctas {
@@ -4984,44 +4990,44 @@
       }
 
       .hero-trust {
-        margin-top: 20px
+        margin-top: 28px
       }
 
       .hero-ctas {
         /* A little more gap between the meta lines and the buttons */
-        margin-top: 24px;
-        gap: 8px
+        margin-top: 26px;
+        gap: 10px
       }
 
       .hero-ctas .btn,
       .hero-ctas .hero-reel {
-        max-width: calc(50% - 4px)
+        max-width: calc(50% - 5px)
       }
 
       .hero-ctas .btn {
-        padding: 0 16px;
-        min-height: 42px;
-        font-size: 12px
+        padding: 0 18px;
+        min-height: 44px;
+        font-size: 12.5px
       }
 
       .hero-ctas .hero-reel {
-        padding: 3px 14px 3px 3px;
-        gap: 6px;
-        min-height: 42px
+        padding: 4px 16px 4px 4px;
+        gap: 7px;
+        min-height: 44px
       }
 
       .hero-ctas .hero-reel .pr {
-        width: 32px;
-        height: 32px
+        width: 34px;
+        height: 34px
       }
 
       .hero-reel {
-        font-size: 11.5px
+        font-size: 12px
       }
 
       .hero-reel .pr {
-        width: 32px;
-        height: 32px
+        width: 34px;
+        height: 34px
       }
 
       /* roll-wrap responsive on smallest phones */
@@ -5402,7 +5408,7 @@
   <header id="topnav">
     <div class="container">
       <a class="brand" href="#hero" aria-label="Trivaan Entertainment — home">
-        <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="420" height="148">
+        <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="320" height="240">
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="spy-link" href="#about" data-spy="about" data-i18n="nav_about">About Us</a>
@@ -5734,7 +5740,7 @@
     <div class="foot-bottom rv" style="--d:.1s">
       <div class="container">
         <span class="fb-brand">
-          <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="420" height="148">
+          <img src="/logo.svg" alt="Trivaan Entertainment" loading="lazy" width="320" height="240">
           <span class="fb-copy" data-i18n="copyright">© 2026 Trivaan Entertainment. All rights reserved.</span>
         </span>
         <div class="foot-social">
