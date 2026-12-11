@@ -1039,6 +1039,18 @@
       text-shadow: 0 0 12px rgba(255, 175, 46, .95), 0 0 32px rgba(255, 175, 46, .55)
     }
 
+    /* Structured meta lines: line 1 = services, line 2 = location (gold).
+       On mobile these are forced onto their own lines so the block reads
+       as two clean, centered rows instead of balanced-wrap fragments. */
+    .hero-meta .hm-line {
+      display: block
+    }
+
+    .hero-meta .hm-loc {
+      display: block;
+      white-space: nowrap
+    }
+
     .hero-ctas {
       display: flex;
       gap: 16px;
@@ -4650,15 +4662,27 @@
       }
 
       .hero-meta {
-        font-size: 9.5px;
-        letter-spacing: .04em;
-        line-height: 1.45;
+        /* Bigger, highly legible mobile meta in exactly two centered lines:
+           services on line 1, location on line 2 — no balanced-wrap fragments. */
+        font-size: 11.5px;
+        letter-spacing: .02em;
+        line-height: 1.55;
         text-align: center;
-        text-wrap: balance;
-        /* Same centered column as the h1 — slightly narrower than the
-           title so the block reads as one aligned unit, never edge-to-edge. */
-        max-width: 32ch;
+        text-wrap: normal;
+        max-width: 340px;
         margin-inline: auto
+      }
+
+      .hero-meta .hm-line {
+        display: block;
+        text-wrap: balance
+      }
+
+      .hero-meta .hm-loc {
+        display: block;
+        white-space: nowrap;
+        font-size: .96em;
+        text-indent: .02em
       }
 
       #hero h1 .roll-wrap {
@@ -4808,12 +4832,12 @@
       }
 
       .hero-meta {
-        font-size: 9px;
-        letter-spacing: .03em;
-        line-height: 1.4;
+        font-size: 11px;
+        letter-spacing: .015em;
+        line-height: 1.5;
         text-align: center;
-        text-wrap: balance;
-        max-width: 30ch;
+        text-wrap: normal;
+        max-width: 320px;
         margin-inline: auto
       }
 
@@ -5416,8 +5440,7 @@
         </div>
         <h1 class="ent" style="animation-delay:.25s" data-i18n="hero_title">We Make Events <span
               class="roll-wrap" id="heroRollWrap"><span class="roll-item roll-active">UNFORGETTABLE</span></span></h1>
-        <p class="hero-meta ent" style="animation-delay:.4s" data-i18n="hero_meta">Concerts · Weddings · Corporate ·
-          Cultural Festivals — <em>Kolkata &amp; beyond</em></p>
+        <p class="hero-meta ent" style="animation-delay:.4s" data-i18n="hero_meta"><span class="hm-line">Concerts · Weddings · Corporate · Cultural Festivals</span> <em class="hm-loc">Kolkata &amp; Eastern India</em></p>
         <div class="hero-ctas ent" style="animation-delay:.6s">
           <button class="btn btn-pink" data-quote><span data-i18n="hero_cta">Plan Your Event</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
@@ -5785,7 +5808,7 @@
       en: {
         nav_about: "About Us", nav_services: "Services", nav_packages: "Packages", nav_gallery: "Gallery", nav_contacts: "Contact", nav_cta: "Get a Quote",
         hero_eyebrow: "Trivaan Entertainment · Kolkata Event Management", hero_title: "We Make Events <span class='roll-wrap' id='heroRollWrap'><span class='roll-item roll-active'>UNFORGETTABLE</span></span>",
-        hero_meta: "Concerts · Weddings · Corporate · Cultural Festivals — <em>Kolkata &amp; Eastern India</em>",
+        hero_meta: "<span class='hm-line'>Concerts · Weddings · Corporate · Cultural Festivals</span> <em class='hm-loc'>Kolkata &amp; Eastern India</em>",
         hero_cta: "Plan Your Event", hero_reel: "Watch Our Showreel", hero_scroll: "Scroll",
         about_eyebrow: "About Us · Since 2016 · Kolkata, India", about_title: "The Story of Trivaan Entertainment",
         about_para: "Trivaan Entertainment began in 2016 with one stage in Kolkata and one belief: every celebration deserves world-class production. Today we're a full-stack event house — we design, produce and deliver concerts, weddings, corporate summits and cultural festivals across Eastern India, with in-house sound, lighting, staging and artist management. One team. One contract. Zero hand-offs. From the first mood-board to the final teardown.",
@@ -5817,7 +5840,7 @@
       bn: {
         nav_about: "আমাদের কথা", nav_services: "সেবা", nav_packages: "প্যাকেজ", nav_gallery: "গ্যালারি", nav_contacts: "যোগাযোগ", nav_cta: "কোটেশন নিন",
         hero_eyebrow: "ত্রিভান এন্টারটেইনমেন্ট · ইভেন্ট ম্যানেজমেন্ট", hero_title: "আমরা ইভেন্ট বানাই <span class='roll-wrap' id='heroRollWrap'><span class='roll-item roll-active'>অবিস্মরণীয়</span></span>",
-        hero_meta: "কনসার্ট · বিয়ে · কর্পোরেট · সাংস্কৃতিক উৎসব — <em>কলকাতা ও তার বাইরে</em>",
+        hero_meta: "<span class='hm-line'>কনসার্ট · বিয়ে · কর্পোরেট · সাংস্কৃতিক উৎসব</span> <em class='hm-loc'>কলকাতা ও তার বাইরে</em>",
         hero_cta: "আপনার ইভেন্ট প্ল্যান করুন", hero_reel: "শোরিল দেখুন", hero_scroll: "স্ক্রল",
         about_eyebrow: "আমাদের কথা · ২০১৬ থেকে · কলকাতা", about_title: "ত্রিভান এন্টারটেইনমেন্টের গল্প",
         about_para: "২০১৬ সালে কলকাতার একটি মঞ্চ দিয়ে ত্রিভানের শুরু — একটি বিশ্বাস নিয়ে: প্রতিটি উদযাপনই বিশ্বমানের প্রযোজনার দাবি রাখে। আজ আমরা একটি সম্পূর্ণ ইভেন্ট ম্যানেজমেন্ট হাউস: পূর্ব ভারতজুড়ে কনসার্ট, বিয়ে, কর্পোরেট সামিট ও সাংস্কৃতিক উৎসব ডিজাইন, প্রযোজনা ও ডেলিভার করি — নিজস্ব সাউন্ড, লাইট, স্টেজ ও শিল্পী ব্যবস্থাপনা সহ। এক টিম, এক চুক্তি, কোনো হ্যান্ড-অফ নেই।",
@@ -5849,7 +5872,7 @@
       hi: {
         nav_about: "हमारे बारे में", nav_services: "सेवाएँ", nav_packages: "पैकेज", nav_gallery: "गैलरी", nav_contacts: "संपर्क", nav_cta: "कोटेशन लें",
         hero_eyebrow: "त्रिवान एंटरटेनमेंट · कोलकाता इवेंट मैनेजमेंट", hero_title: "हम इवेंट बनाते हैं <span class=\'roll-wrap\' id=\'heroRollWrap\'><span class=\'roll-item roll-active\'>अविस्मरणीय</span></span>",
-        hero_meta: "कॉन्सर्ट · शादी · कॉर्पोरेट · सांस्कृतिक महोत्सव — <em>कोलकाता और पूर्वी भारत</em>",
+        hero_meta: "<span class='hm-line'>कॉन्सर्ट · शादी · कॉर्पोरेट · सांस्कृतिक महोत्सव</span> <em class='hm-loc'>कोलकाता और पूर्वी भारत</em>",
         hero_cta: "अपना इवेंट प्लान करें", hero_reel: "हमारा शो-reel देखें", hero_scroll: "स्क्रॉल",
         about_eyebrow: "हमारे बारे में · 2016 से · कोलकाता, भारत", about_title: "त्रिवान एंटरटेनमेंट की कहानी",
         about_para: "त्रिवान एंटरटेनमेंट की शुरुआत 2016 में कोलकाता के एक मंच से हुई — एक विश्वास के साथ: हर जश्न विश्वस्तरीय प्रोडक्शन का हकदार है। आज हम एक पूर्ण इवेंट हाउस हैं — पूर्वी भारत भर में कॉन्सर्ट, शादी, कॉर्पोरेट समिट और सांस्कृतिक महोत्सव डिज़ाइन, प्रोड्यूस और डिलीवर करते हैं, अपने इन-हाउस साउंड, लाइटिंग, स्टेज और आर्टिस्ट मैनेजमेंट के साथ। एक टीम। एक कॉन्ट्रैक्ट। कोई हैंड-ऑफ़ नहीं। पहले मूड-बोर्ड से आखिरी teardown तक।",
