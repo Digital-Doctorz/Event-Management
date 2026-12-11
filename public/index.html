@@ -508,36 +508,34 @@
       transform-origin: left center
     }
 
-    /* Tablet — logo 80px in a 100px bar (10px clearance top/bottom) */
+    /* Tablet — logo 96px in a 100px bar (2px clearance top/bottom) */
     @media (max-width: 768px) {
       :root { --nav-h: 100px; --gut: 18px; }
       .brand img,
-      .brand svg { height: 80px; max-width: 240px }
+      .brand svg { height: 96px; max-width: 260px }
     }
 
-    /* Phone — logo 72px in a 92px bar (10px clearance top/bottom).
-       ≥280px wide at 72px tall: it reads big but never collides with the
-       right-side controls thanks to margin-left:auto on .nav-right. */
+    /* Phone — logo 88px in a 92px bar (2px clearance top/bottom). */
     @media (max-width: 640px) {
       :root { --nav-h: 92px; --gut: 16px; }
       .brand img,
-      .brand svg { height: 72px; max-width: 240px }
+      .brand svg { height: 88px; max-width: 260px }
       #topnav .container { gap: 14px }
     }
 
     @media (max-width: 480px) {
       :root { --nav-h: 88px; }
       .brand img,
-      .brand svg { height: 68px; max-width: 200px }
+      .brand svg { height: 80px; max-width: 220px }
       #topnav .container { gap: 12px }
     }
 
-    /* Very small phones — logo 60px in a 80px bar; max-width keeps it from
+    /* Very small phones — logo 72px in a 80px bar; max-width keeps it from
        crowding the controls on a 320px screen */
     @media (max-width: 360px) {
       :root { --nav-h: 80px; --gut: 14px; }
       .brand img,
-      .brand svg { height: 60px; max-width: 150px }
+      .brand svg { height: 72px; max-width: 180px }
       #topnav .container { gap: 10px }
     }
 
@@ -4541,7 +4539,7 @@
       }
 
       .hero-reel {
-        display: none
+        display: inline-flex
       }
 
       .pkg-note {
@@ -4657,7 +4655,7 @@
       }
 
       .hero-eyebrow svg {
-        height: 17px;
+        height: 28px;
         flex: none
       }
 
@@ -4828,7 +4826,7 @@
       }
 
       .hero-eyebrow svg {
-        height: 15px
+        height: 30px
       }
 
       .hero-meta {
@@ -4842,16 +4840,25 @@
       }
 
       .hero-ctas {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
         width: 100%;
-        gap: 8px
+        gap: 12px
       }
 
       .hero-ctas .btn,
       .hero-ctas .hero-reel {
-        width: fit-content;
-        max-width: 100%
+        flex: 1 1 0;
+        width: auto;
+        max-width: 176px;
+        white-space: nowrap;
+        justify-content: center
+      }
+
+      .hero-ctas .hero-reel {
+        font-size: 11.5px
       }
 
       .hero-ctas .btn {
@@ -4886,20 +4893,33 @@
       }
 
       .trust-summary {
-        gap: 6px;
-        padding: 8px 12px;
-        font-size: 10px
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 10px 16px;
+        font-size: 10.5px;
+        min-width: 0;
+        overflow: hidden
       }
 
       .trust-icon {
-        width: 16px;
-        height: 16px;
-        font-size: 8px
+        width: 18px;
+        height: 18px;
+        font-size: 9px;
+        flex-shrink: 0
+      }
+
+      .trust-label {
+        flex-shrink: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
       }
 
       .trust-stars {
-        font-size: 12px;
-        gap: 1px
+        font-size: 13px;
+        gap: 1px;
+        flex-shrink: 0
       }
 
       /* roll-wrap responsive on small mobile */
@@ -4924,30 +4944,41 @@
     /* 400px — smallest phones: trust pill wraps, hero trust compact */
     @media(max-width:400px) {
       .trust-summary {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         justify-content: center;
-        gap: 5px;
-        padding: 7px 10px;
-        border-radius: 12px;
-        font-size: 9.5px
+        gap: 6px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 10px;
+        max-width: calc(100vw - 48px)
       }
 
       .trust-icon {
-        width: 15px;
-        height: 15px;
-        font-size: 7.5px
+        width: 16px;
+        height: 16px;
+        font-size: 8px
       }
 
       .trust-label {
-        order: 3;
-        width: 100%;
-        text-align: center;
-        padding-top: 3px
+        order: 0;
+        width: auto;
+        flex: 0 1 auto;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: left;
+        padding-top: 0
       }
 
       .trust-stars {
         gap: 0;
         font-size: 11px
+      }
+
+      .hero-ctas .btn,
+      .hero-ctas .hero-reel {
+        max-width: calc(50% - 4px)
       }
 
       .hero-trust {
@@ -4956,17 +4987,22 @@
 
       .hero-ctas {
         margin-top: 18px;
-        gap: 7px
+        gap: 8px
+      }
+
+      .hero-ctas .btn,
+      .hero-ctas .hero-reel {
+        max-width: calc(50% - 4px)
       }
 
       .hero-ctas .btn {
-        padding: 0 18px;
+        padding: 0 16px;
         min-height: 42px;
         font-size: 12px
       }
 
       .hero-ctas .hero-reel {
-        padding: 3px 16px 3px 3px;
+        padding: 3px 14px 3px 3px;
         gap: 6px;
         min-height: 42px
       }
