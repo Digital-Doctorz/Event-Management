@@ -1,38 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 148" width="840" height="296" role="img" aria-labelledby="trivaan-logo-title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 156" width="920" height="312" role="img" aria-labelledby="trivaan-logo-title trivaan-logo-desc">
   <title id="trivaan-logo-title">Trivaan Entertainment</title>
-  <desc id="desc">TRIVAAN in white serif, ENTERTAINMENT in gold beneath.</desc>
+  <desc id="trivaan-logo-desc">3D architectural wordmark: TRIVAAN in sculpted white Roman serif framed by twin bevelled crimson-rose stage rails, above ENTERTAINMENT in metallic amber-gold.</desc>
 
   <defs>
-    <linearGradient id="wordmarkFill" x1="0" y1="0" x2="0" y2="1">
+    <!-- Shared vector glyph paths (font-independent across all devices) -->
+    <path id="trivaanWord" d="M30.44 35.67L69.37 35.67Q72.05 35.67 73.83 34.99L74.93 34.99L75.23 48.04L74.17 48.04Q73.34 42.29 71.35 40.72Q69.37 39.15 66.50 39.15L56.10 39.15L56.10 83.07Q56.10 85.27 56.59 86.80Q57.08 88.33 58.59 89.30Q60.11 90.26 63.02 90.26L63.02 91.35L36.79 91.35L36.79 90.26Q41.14 90.26 42.42 88.29Q43.71 86.33 43.71 83.07L43.71 39.15L33.31 39.15Q30.66 39.15 29.00 40.84Q27.34 42.52 25.75 48.04L24.58 48.04L24.88 34.99L25.98 34.99Q27.75 35.67 30.44 35.67ZM102.08 65.25L100.30 65.25L100.30 83.07Q100.30 86.25 101.25 87.82Q102.19 89.39 103.55 89.83Q104.91 90.26 107.18 90.34L107.18 91.35L81.03 91.35L81.03 90.26Q85.42 90.26 86.66 88.30Q87.91 86.33 87.91 83.08L87.91 44.06Q87.91 40.05 86.29 38.41Q84.66 36.77 81.03 36.77L81.03 35.67L109.92 35.67Q115.63 35.67 119.95 37.45Q124.26 39.22 126.53 42.47Q128.80 45.72 128.80 49.91Q128.80 53.31 127.36 55.96Q125.92 58.60 123.48 60.30Q121.05 62.00 118.06 62.91Q121.95 65.37 125.62 71.61L132.28 82.92Q133.98 85.83 135.41 87.44Q136.85 89.05 137.95 89.56Q139.04 90.07 140.33 90.26L140.33 91.35L122.37 91.35Q119.76 86.62 118.36 83.83Q113.89 75.09 111.85 71.68Q109.80 68.28 107.63 66.76Q105.45 65.25 102.08 65.25ZM103.33 38.77L100.30 38.77L100.30 62.15L102.84 62.15Q109.35 62.15 112.65 59.04Q115.94 55.92 115.94 50.06Q115.94 46.44 114.52 43.92Q113.10 41.41 110.28 40.09Q107.46 38.77 103.33 38.77ZM147.33 36.68L147.33 35.67L173.48 35.67L173.48 36.75Q169.13 36.75 167.87 38.74Q166.60 40.73 166.60 43.98L166.60 83.08Q166.60 84.93 166.94 86.40Q167.28 87.88 168.73 89.07Q170.19 90.26 173.18 90.26L173.48 90.26L173.48 91.35L147.33 91.35L147.33 90.26Q151.64 90.26 152.92 88.30Q154.21 86.33 154.21 83.08L154.21 43.98Q154.21 40.12 152.53 38.40Q150.84 36.68 147.33 36.68ZM236.89 35.67L236.89 36.77Q233.82 37.22 231.61 39.13Q229.40 41.04 227.05 47.69L211.25 91.96L209.77 91.96L190.79 44.14Q189.43 40.51 187.45 38.77Q185.46 37.03 181.68 36.77L181.68 35.67L207.13 35.67L207.13 36.77Q205.24 36.88 204.06 37.39Q202.89 37.90 202.89 39.94Q202.89 41.37 203.88 43.83L214.73 71.29L223.38 46.96Q224.48 44.06 224.48 41.71Q224.48 40.39 223.46 38.77Q222.44 37.14 218.85 36.77L218.85 35.67ZM270.60 35.13L289.33 83.29Q290.84 87.00 292.88 88.38Q294.92 89.76 297.91 90.25L297.91 91.35L271.51 91.35L271.51 90.25Q276.92 89.95 276.92 86.85Q276.92 86.36 276.75 85.47Q276.58 84.58 276.29 83.58Q276.01 82.57 275.93 82.35L271.28 70.52L254.64 70.52L250.66 81.89Q249.91 83.94 249.91 85.60Q249.91 88.17 251.42 89.06Q252.93 89.95 255.01 90.25L255.01 91.35L238.29 91.35L238.29 90.25Q240.90 89.98 243.17 87.81Q245.44 85.64 247.56 79.81L263.37 35.13ZM255.92 66.80L269.81 66.80L262.62 48.06ZM336.02 35.13L354.75 83.29Q356.26 87.00 358.31 88.38Q360.35 89.76 363.34 90.25L363.34 91.35L336.93 91.35L336.93 90.25Q342.34 89.95 342.34 86.85Q342.34 86.36 342.17 85.47Q342.00 84.58 341.72 83.58Q341.43 82.57 341.36 82.35L336.70 70.52L320.06 70.52L316.09 81.89Q315.33 83.94 315.33 85.60Q315.33 88.17 316.84 89.06Q318.36 89.95 320.44 90.25L320.44 91.35L303.71 91.35L303.71 90.25Q306.32 89.98 308.59 87.81Q310.86 85.64 312.98 79.81L328.80 35.13ZM321.35 66.80L335.23 66.80L328.04 48.06ZM390.54 35.67L424.52 71.52L424.52 46.06Q424.52 41.03 422.48 39.20Q420.44 37.37 416.24 36.77L416.24 35.67L435.42 35.67L435.42 36.77Q432.25 37.11 430.70 38.49Q429.15 39.87 428.69 41.72Q428.24 43.57 428.24 46.07L428.24 91.96L426.85 91.96L386.11 49.07L386.11 80.42Q386.11 84.35 387.80 87.13Q389.48 89.91 394.01 90.25L394.01 91.35L374.12 91.35L374.12 90.25Q382.47 89.57 382.40 82.05L382.40 45.19Q382.17 45.04 381.79 44.67Q381.45 44.33 380.66 43.57Q379.86 42.81 379.22 42.21Q374.15 37.33 370.34 36.77L370.34 35.67Z"/>
+    <path id="entWord" d="M71.55 138.35L71.55 141.50L58.86 141.50L58.86 124.30L71.37 124.30L71.37 127.45L63.15 127.45L63.15 131.06L70.99 131.06L70.99 134.21L63.15 134.21L63.15 138.35ZM100.95 124.30L100.95 141.50L97.36 141.50L87.84 130.48L87.84 141.50L83.55 141.50L83.55 124.30L87.48 124.30L96.66 134.81L96.66 124.30ZM129.70 124.30L129.70 127.45L123.47 127.45L123.47 141.50L119.18 141.50L119.18 127.45L112.95 127.45L112.95 124.30ZM153.58 138.35L153.58 141.50L140.90 141.50L140.90 124.30L153.40 124.30L153.40 127.45L145.18 127.45L145.18 131.06L153.03 131.06L153.03 134.21L145.18 134.21L145.18 138.35ZM165.58 124.30L173.25 124.30Q175.75 124.30 177.31 125.75Q178.87 127.20 178.87 129.25Q178.87 132.10 175.91 133.47Q177.22 134.04 178.38 136.63Q179.55 139.21 180.64 141.50L175.95 141.50Q175.52 140.65 174.47 138.26Q173.42 135.87 172.68 135.19Q171.94 134.51 171.09 134.51L169.87 134.51L169.87 141.50L165.58 141.50ZM169.87 127.45L169.87 131.36L172.12 131.36Q173.20 131.36 173.83 130.85Q174.46 130.34 174.46 129.39Q174.46 127.45 172.02 127.45ZM209.98 124.30L209.98 127.45L203.75 127.45L203.75 141.50L199.47 141.50L199.47 127.45L193.24 127.45L193.24 124.30ZM231.48 124.30L239.10 141.50L234.50 141.50L233.08 138.10L225.41 138.10L224.12 141.50L219.58 141.50L226.50 124.30ZM231.83 135.09L229.05 128.41L226.54 135.09ZM256.59 124.30L256.59 141.50L252.30 141.50L252.30 124.30ZM287.19 124.30L287.19 141.50L283.60 141.50L274.08 130.48L274.08 141.50L269.79 141.50L269.79 124.30L273.72 124.30L282.91 134.81L282.91 124.30ZM309.04 130.67L314.55 124.30L318.30 124.30L318.30 141.50L314.02 141.50L314.02 130.76L309.35 136.15L308.74 136.15L304.08 130.76L304.08 141.50L299.79 141.50L299.79 124.30L303.53 124.30ZM342.99 138.35L342.99 141.50L330.30 141.50L330.30 124.30L342.81 124.30L342.81 127.45L334.59 127.45L334.59 131.06L342.44 131.06L342.44 134.21L334.59 134.21L334.59 138.35ZM372.39 124.30L372.39 141.50L368.80 141.50L359.28 130.48L359.28 141.50L354.99 141.50L354.99 124.30L358.92 124.30L368.10 134.81L368.10 124.30ZM401.14 124.30L401.14 127.45L394.91 127.45L394.91 141.50L390.62 141.50L390.62 127.45L384.39 127.45L384.39 124.30Z"/>
+
+    <!-- Twin architectural rails: deep maroon ends, website pink body, hot-pink stage sheen -->
+    <linearGradient id="railFace" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#690D2C"/>
+      <stop offset="16%" stop-color="#AC1947"/>
+      <stop offset="40%" stop-color="#E8305E"/>
+      <stop offset="56%" stop-color="#FF4D7E"/>
+      <stop offset="78%" stop-color="#D11F50"/>
+      <stop offset="100%" stop-color="#690D2C"/>
+    </linearGradient>
+
+    <linearGradient id="railTopSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF94B4" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFE0EA" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#FF94B4" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <linearGradient id="railDepth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A0820"/>
+      <stop offset="100%" stop-color="#19030B"/>
+    </linearGradient>
+
+    <!-- Ivory-pearl sculpted face for TRIVAAN with subtle metallic lower bevel -->
+    <linearGradient id="trivaanFace" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="62%" stop-color="#FFF8FB"/>
-      <stop offset="100%" stop-color="#E8D9E2"/>
+      <stop offset="55%" stop-color="#FCF6FA"/>
+      <stop offset="86%" stop-color="#EEDEE8"/>
+      <stop offset="100%" stop-color="#D4BCCB"/>
     </linearGradient>
 
-    <linearGradient id="goldText" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#D99A2B"/>
-      <stop offset="50%" stop-color="#FFD76A"/>
-      <stop offset="100%" stop-color="#D99A2B"/>
+    <!-- Crisp brushed metallic amber-gold face for ENTERTAINMENT (matches amber & amber-deep) -->
+    <linearGradient id="amberFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE89E"/>
+      <stop offset="35%" stop-color="#FFC24A"/>
+      <stop offset="72%" stop-color="#FF9D24"/>
+      <stop offset="100%" stop-color="#D66D14"/>
     </linearGradient>
 
-    <filter id="softShadow" x="-25%" y="-25%" width="150%" height="160%">
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#150812" flood-opacity="0.7"/>
+    <!-- Crisp architectural wall drop shadow -->
+    <filter id="wallShadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="3.2" stdDeviation="2.8" flood-color="#09030B" flood-opacity="0.68"/>
     </filter>
 
-    <filter id="strongGlow" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <!-- Controlled crimson-amber stage rim on the architectural rails -->
+    <filter id="railGlow" x="-10%" y="-40%" width="120%" height="190%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.8" flood-color="#FF4D7E" flood-opacity="0.32"/>
+      <feDropShadow dx="0" dy="1.2" stdDeviation="3.6" flood-color="#FFAF2E" flood-opacity="0.16"/>
     </filter>
   </defs>
 
-  <!-- TRIVAAN wordmark (exact old styling, burgundy keyline for light backgrounds) -->
-  <text x="210" y="68" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="8" fill="#12060D" opacity="0.78" filter="url(#softShadow)">TRIVAAN</text>
-  <text x="210" y="65" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" letter-spacing="8" fill="url(#wordmarkFill)" stroke="#3D081D" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round" filter="url(#strongGlow)">TRIVAAN</text>
+  <!-- TOP ARCHITECTURAL CRIMSON RAIL -->
+  <g filter="url(#railGlow)">
+    <rect x="14.8" y="19.6" width="428.0" height="6.4" rx="1.7" fill="url(#railDepth)"/>
+    <rect x="16.0" y="16.6" width="428.0" height="6.4" rx="1.7" fill="url(#railFace)" stroke="#380618" stroke-width="0.6"/>
+    <line x1="17.8" y1="17.5" x2="442.2" y2="17.5" stroke="url(#railTopSheen)" stroke-width="1.05" stroke-linecap="round"/>
+  </g>
 
-  <!-- ENTERTAINMENT (gold text, no glow) -->
-  <text x="210" y="120" text-anchor="middle" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="11.5" fill="#12060D" opacity="0.72">ENTERTAINMENT</text>
-  <text x="210" y="117.5" text-anchor="middle" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="11.5" fill="url(#goldText)" stroke="#3D081D" stroke-width="2" paint-order="stroke" stroke-linejoin="round">ENTERTAINMENT</text>
+  <!-- TRIVAAN 3D SCULPTED ROMAN WORDMARK -->
+  <g filter="url(#wallShadow)">
+    <!-- Fine edge definition so white letters stay crisp on both light and dark surfaces -->
+    <use href="#trivaanWord" fill="none" stroke="#2D0C1D" stroke-width="1.25" stroke-linejoin="round" opacity="0.58"/>
+    <use href="#trivaanWord" transform="translate(-1.80, 4.05)" fill="none" stroke="#1E0713" stroke-width="1.8" stroke-linejoin="round" opacity="0.62"/>
+    <use href="#trivaanWord" transform="translate(-1.80,4.05)" fill="#13060F" stroke="#13060F" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#trivaanWord" transform="translate(-1.60,3.60)" fill="#13060F" stroke="#13060F" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#trivaanWord" transform="translate(-1.40,3.15)" fill="#190A14" stroke="#190A14" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#trivaanWord" transform="translate(-1.20,2.70)" fill="#220F1C" stroke="#220F1C" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#trivaanWord" transform="translate(-1.00,2.25)" fill="#2C1525" stroke="#2C1525" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#trivaanWord" transform="translate(-0.80,1.80)" fill="#371E2F" stroke="#371E2F" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#trivaanWord" transform="translate(-0.60,1.35)" fill="#44283A" stroke="#44283A" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#trivaanWord" transform="translate(-0.40,0.90)" fill="#523547" stroke="#523547" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#trivaanWord" transform="translate(-0.20,0.45)" fill="#614556" stroke="#614556" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#trivaanWord" fill="url(#trivaanFace)" stroke="#FFFFFF" stroke-width="0.28" stroke-linejoin="round"/>
+  </g>
+
+  <!-- BOTTOM ARCHITECTURAL CRIMSON RAIL -->
+  <g filter="url(#railGlow)">
+    <rect x="14.8" y="106.8" width="428.0" height="6.4" rx="1.7" fill="url(#railDepth)"/>
+    <rect x="16.0" y="103.8" width="428.0" height="6.4" rx="1.7" fill="url(#railFace)" stroke="#380618" stroke-width="0.6"/>
+    <line x1="17.8" y1="104.7" x2="442.2" y2="104.7" stroke="url(#railTopSheen)" stroke-width="1.05" stroke-linecap="round"/>
+  </g>
+
+  <!-- ENTERTAINMENT 3D METALLIC AMBER SUBTITLE (crisp, zero yellow blur) -->
+  <g filter="url(#wallShadow)">
+    <use href="#entWord" fill="none" stroke="#2D0A16" stroke-width="1.0" stroke-linejoin="round" opacity="0.62"/>
+    <use href="#entWord" transform="translate(-0.55,1.90)" fill="#17060A" stroke="#17060A" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#entWord" transform="translate(-0.44,1.52)" fill="#260C09" stroke="#260C09" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#entWord" transform="translate(-0.33,1.14)" fill="#3A170A" stroke="#3A170A" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#entWord" transform="translate(-0.22,0.76)" fill="#54260C" stroke="#54260C" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#entWord" transform="translate(-0.11,0.38)" fill="#753B11" stroke="#753B11" stroke-width="0.55" stroke-linejoin="round"/>
+    <use href="#entWord" fill="url(#amberFace)" stroke="#FFECAD" stroke-width="0.18" stroke-linejoin="round"/>
+  </g>
 </svg>
